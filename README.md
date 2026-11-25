@@ -25,5 +25,8 @@ Design: `code_agent_handoff.md`. Context: `handoff.md`.
 | `src/age_module.py` | Shared age module: age head + optional dataset adversary (GRL, gradient reversal layer) |
 | `docs/sccobra_training_loop.md` | How scCobra trains, and where the age module plugs in (scCobra-Age) |
 | `scripts/install_tools.sh` | Install the GitHub-only tools |
+| `src/combine.py`, `scripts/build_combined.py` | Combined dataset: ≤ 5,000 cells per donor, 3,000 HVG, raw counts → `<data>/processed/combined_hvg.h5ad` |
+| `src/baselines.py`, `scripts/run_local_baselines.py` | No integration (PCA) and Harmony (laptop) → `<data>/processed/embeddings/` |
+| `src/gpu_baselines.py`, `notebooks/02_gpu_baselines_colab.ipynb` | scVI, scCobra, CellANOVA on Colab (GPU) |
 | `notebooks/00_metadata_audit.ipynb` | Step 0: audit table, figure 1, donor splits |
 | `results/` | Tables and figures (committed); data and models are not committed |
