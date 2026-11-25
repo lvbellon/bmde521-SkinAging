@@ -17,10 +17,10 @@ Design: `code_agent_handoff.md`. Context: `handoff.md`.
 
 | Path | Content |
 |---|---|
-| `src/config.py` | Paths, age-group thresholds (young < 40, old ≥ 60), seed |
+| `src/config.py` | Paths, age groups (pediatric < 18, young 18–39, middle 40–59, old ≥ 60), masked datasets, seed |
 | `src/io_utils.py` | Read `obs` / `var` / matrix rows of large h5ad files without loading them |
 | `src/audit.py` | Metadata audit (step 0) |
-| `src/splits.py` | Fixed donor splits (train / validation / test by donor) |
+| `src/splits.py` | Fixed donor splits (train / test by donor; tuning by leave-one-dataset-out), age coverage (wide / some / none) |
 | `src/age_module.py` | Shared age module: age head + optional dataset adversary (GRL, gradient reversal layer) |
 | `notebooks/00_metadata_audit.ipynb` | Step 0: audit table, figure 1, donor splits |
 | `results/` | Tables and figures (committed); data and models are not committed |
