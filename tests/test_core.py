@@ -37,7 +37,7 @@ def test_age_module_masks_and_trains():
 def test_age_parsing_and_groups():
     assert parse_age("34") == 34 and np.isnan(parse_age("unknown"))
     assert parse_age_range("40-49") == (40.0, 49.0)
-    assert [age_group(a) for a in (25, 45, 70, np.nan)] == ["young", "middle", "old", "unknown"]
+    assert [age_group(a) for a in (0, 25, 45, 70, np.nan)] == ["pediatric", "young", "middle", "old", "unknown"]
 
 
 def test_splits_are_by_donor_and_stratified():
@@ -52,4 +52,19 @@ def test_splits_are_by_donor_and_stratified():
     for g in ("young", "old"):
         assert (a[a.age_group == g]["split"] == "test").sum() == 1
     assert s.loc[s.age_group == "unknown", "split"].eq("train").all()
+    assert not (s["split"] == "val").any()          # no fixed validation split
+    assert s.loc[s.age_group == "unknown", "age_label_ok"].eq(False).all()
     assert wide_age_datasets(donors) == ["A"]
+
+
+def test_age_coverage_levels_and_exclusion():
+    from src import config
+    from src.splits import age_coverage
+    ex = config.AGE_LABEL_EXCLUDED_DATASETS[0]
+    donors = pd.DataFrame({
+        "dataset": ["W"] * 4 + ["S"] * 2 + [ex] * 4,
+        "age_group": ["young", "young", "old", "old", "young", "old"] + ["young", "young", "old", "old"],
+    })
+    donors["donor_key"] = donors["dataset"] + "|" + donors.index.astype(str)
+    cov = age_coverage(donors)
+    assert cov["W"] == "wide" and cov["S"] == "some" and cov[ex] == "none"
