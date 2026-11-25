@@ -1,0 +1,16 @@
+# skin-main environment (Python 3.12). CPU torch locally; GPU on Colab.
+torch
+scanpy
+anndata
+scvi-tools
+harmonypy
+scikit-learn
+scib-metrics
+matplotlib
+seaborn
+pydeseq2
+decoupler
+gseapy
+pyarrow
+jupyter
+ipykernel

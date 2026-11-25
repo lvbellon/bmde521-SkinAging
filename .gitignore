@@ -1,0 +1,12 @@
+# Data lives outside OneDrive (see src/config.py); never commit h5ad files
+data/
+*.h5ad
+*.zip
+*.h5
+*.pt
+*.ckpt
+models/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+lightning_logs/
