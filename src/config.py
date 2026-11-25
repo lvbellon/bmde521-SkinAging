@@ -15,8 +15,26 @@ FIG_DIR = RESULTS_DIR / "figures"
 TABLE_DIR = RESULTS_DIR / "tables"
 
 # Age groups (code_agent_handoff.md, section 6b): donors aged 40-59 are masked.
-YOUNG_MAX = 40   # young: age < 40
+ADULT_MIN = 18   # pediatric: age < 18 (neonatal foreskin in Skin Explorer), masked
+YOUNG_MAX = 40   # young: 18 <= age < 40
 OLD_MIN = 60     # old: age >= 60
+
+# Datasets whose age labels are masked in the main analysis (decision 2026-11-25):
+# skin next to a squamous cell carcinoma (Ji) or removed in Mohs skin-cancer
+# surgery (Boothby); all donors are old, so "old" would be confounded with
+# tumour-adjacent skin. Their cells are still used for integration.
+# A sensitivity analysis re-includes them.
+AGE_LABEL_EXCLUDED_DATASETS = [
+    "Ji_Khavari_Cell_2020",
+    "Boothby_Rosenblum_Nature_2021",
+]
+
+# Age coverage of a dataset (young / old = donors with a usable age label)
+WIDE_AGE_MIN = 2   # wide-age: >= 2 young AND >= 2 old donors (main evaluation)
+SOME_AGE_MIN = 1   # some-age: >= 1 young AND >= 1 old donor (extra evaluation only)
+
+# A dataset enters the fibroblast analysis only with at least this many fibroblasts
+MIN_FIBROBLASTS = 100
 
 SEED = 0
 
