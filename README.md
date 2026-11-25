@@ -9,6 +9,7 @@ Design: `code_agent_handoff.md`. Context: `handoff.md`.
 | Step | Command |
 |---|---|
 | Environment (Python 3.12, CPU torch) | `python -m venv ~/.venvs/skin-main` then `pip install torch --index-url https://download.pytorch.org/whl/cpu` and `pip install -r requirements.txt` |
+| scCobra, scGALA, CellANOVA | `bash scripts/install_tools.sh` (clones them to `~/bmde521_tools`, pinned commits) |
 | Data location | Default `~/bmde521_data` (outside OneDrive, ~20 GB). Override with `SKIN_DATA_DIR` |
 | Data download | Zenodo record 15784080 → `h5ad formatted datasets.zip` → unzip into `<data>/raw/` |
 | Tests | `python -m pytest tests` |
@@ -22,5 +23,7 @@ Design: `code_agent_handoff.md`. Context: `handoff.md`.
 | `src/audit.py` | Metadata audit (step 0) |
 | `src/splits.py` | Fixed donor splits (train / test by donor; tuning by leave-one-dataset-out), age coverage (wide / some / none) |
 | `src/age_module.py` | Shared age module: age head + optional dataset adversary (GRL, gradient reversal layer) |
+| `docs/sccobra_training_loop.md` | How scCobra trains, and where the age module plugs in (scCobra-Age) |
+| `scripts/install_tools.sh` | Install the GitHub-only tools |
 | `notebooks/00_metadata_audit.ipynb` | Step 0: audit table, figure 1, donor splits |
 | `results/` | Tables and figures (committed); data and models are not committed |

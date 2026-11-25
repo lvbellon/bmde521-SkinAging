@@ -3,7 +3,7 @@ torch
 scanpy
 anndata
 scvi-tools
-harmonypy
+harmonypy==0.0.10   # newer versions need a C++ compiler on Windows
 scikit-learn
 scib-metrics
 matplotlib
@@ -14,3 +14,8 @@ gseapy
 pyarrow
 jupyter
 ipykernel
+# Dependencies of the GitHub-only tools (scripts/install_tools.sh)
+torch_optimizer   # scCobra (AdaBelief)
+torch_geometric   # scGALA
+POT               # scGALA (optimal transport)
+statsmodels       # CellANOVA
