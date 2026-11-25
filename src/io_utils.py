@@ -72,3 +72,27 @@ def matrix_shape(path: Path, loc: str = "X") -> tuple[int, int]:
         if isinstance(elem, h5py.Dataset):
             return tuple(elem.shape)
         return tuple(elem.attrs["shape"])
+
+
+def read_csr_rows(path: Path, loc: str, rows: np.ndarray, cols: np.ndarray | None = None,
+                  chunk_rows: int = 20000):
+    """Rows `rows` (sorted int array) of a CSR matrix stored at `loc`, optionally
+    only columns `cols`, as a scipy CSR matrix. Reads the file in row chunks, so
+    memory stays at one chunk + the result."""
+    import scipy.sparse as sp
+    rows = np.asarray(rows, dtype=np.int64)
+    assert np.all(np.diff(rows) > 0), "rows must be sorted and unique"
+    parts = []
+    with h5py.File(path, "r") as f:
+        g = f[loc]
+        assert g.attrs["encoding-type"] == "csr_matrix", f"{loc} is not CSR"
+        n_cols = int(g.attrs["shape"][1])
+        indptr = g["indptr"][:]
+        for start in range(0, len(rows), chunk_rows):
+            r = rows[start:start + chunk_rows]
+            a, b = int(r[0]), int(r[-1]) + 1
+            lo, hi = indptr[a], indptr[b]
+            block = sp.csr_matrix((g["data"][lo:hi], g["indices"][lo:hi], indptr[a:b + 1] - lo),
+                                  shape=(b - a, n_cols))[r - a]
+            parts.append(block[:, cols] if cols is not None else block)
+    return sp.vstack(parts, format="csr")

@@ -68,3 +68,19 @@ def test_age_coverage_levels_and_exclusion():
     donors["donor_key"] = donors["dataset"] + "|" + donors.index.astype(str)
     cov = age_coverage(donors)
     assert cov["W"] == "wide" and cov["S"] == "some" and cov[ex] == "none"
+
+
+def test_read_csr_rows_matches_anndata(tmp_path):
+    import anndata as ad
+    import scipy.sparse as sp
+    from src.io_utils import read_csr_rows
+    rng = np.random.default_rng(0)
+    X = sp.random(300, 50, density=0.2, format="csr", random_state=0, dtype=np.float32)
+    a = ad.AnnData(X)
+    a.layers["raw_counts"] = X.copy()
+    f = tmp_path / "x.h5ad"
+    a.write_h5ad(f)
+    rows = np.sort(rng.choice(300, 40, replace=False))
+    cols = np.array([3, 0, 49, 10])
+    got = read_csr_rows(f, "layers/raw_counts", rows, cols, chunk_rows=7)
+    assert abs(got - X[rows][:, cols]).sum() == 0
