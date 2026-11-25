@@ -1,1 +1,26 @@
-# bmde521-Skin_Aging_Single-Cell_Integration
+# Age-preserving integration of healthy-skin scRNA-seq (BMDE 521)
+
+Can an **age module** added to integration models (scVI → **scVI-Age**, scCobra → **scCobra-Age**) keep the
+**age signal** better than state-of-the-art integration methods, without damaging cell-type signals?
+Design: `code_agent_handoff.md`. Context: `handoff.md`.
+
+## Setup
+
+| Step | Command |
+|---|---|
+| Environment (Python 3.12, CPU torch) | `python -m venv ~/.venvs/skin-main` then `pip install torch --index-url https://download.pytorch.org/whl/cpu` and `pip install -r requirements.txt` |
+| Data location | Default `~/bmde521_data` (outside OneDrive, ~20 GB). Override with `SKIN_DATA_DIR` |
+| Data download | Zenodo record 15784080 → `h5ad formatted datasets.zip` → unzip into `<data>/raw/` |
+| Tests | `python -m pytest tests` |
+
+## Layout
+
+| Path | Content |
+|---|---|
+| `src/config.py` | Paths, age-group thresholds (young < 40, old ≥ 60), seed |
+| `src/io_utils.py` | Read `obs` / `var` / matrix rows of large h5ad files without loading them |
+| `src/audit.py` | Metadata audit (step 0) |
+| `src/splits.py` | Fixed donor splits (train / validation / test by donor) |
+| `src/age_module.py` | Shared age module: age head + optional dataset adversary (GRL, gradient reversal layer) |
+| `notebooks/00_metadata_audit.ipynb` | Step 0: audit table, figure 1, donor splits |
+| `results/` | Tables and figures (committed); data and models are not committed |
