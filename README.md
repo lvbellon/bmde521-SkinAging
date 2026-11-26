@@ -28,5 +28,6 @@ Design: `code_agent_handoff.md`. Context: `handoff.md`.
 | `src/combine.py`, `scripts/build_combined.py` | Combined dataset: ≤ 5,000 cells per donor, 3,000 HVG, raw counts → `<data>/processed/combined_hvg.h5ad` |
 | `src/baselines.py`, `scripts/run_local_baselines.py` | No integration (PCA) and Harmony (laptop) → `<data>/processed/embeddings/` |
 | `src/gpu_baselines.py`, `notebooks/02_gpu_baselines_colab.ipynb` | scVI, scCobra, CellANOVA on Colab (GPU) |
+| `docs/handoff_baselines.md` | Handoff for the next agent: state of the baselines, decisions, open questions |
 | `notebooks/00_metadata_audit.ipynb` | Step 0: audit table, figure 1, donor splits |
 | `results/` | Tables and figures (committed); data and models are not committed |
