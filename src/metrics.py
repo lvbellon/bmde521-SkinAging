@@ -1,0 +1,178 @@
+"""Evaluation metrics for every integration method (code_agent_handoff.md, section 7).
+
+| Part | Function | Question |
+|---|---|---|
+| Batch mixing + cell-type quality | `scib_table` | Does the method mix datasets and keep cell types? (scib-metrics) |
+| Age signal | `age_signal` | Can young vs old be predicted from the embedding, within one dataset and one cell type, for donors the classifier did not see? |
+| Negative control | `age_signal(..., shuffle=True)` | Same, with donor ages shuffled inside each dataset (should be ~0.5) |
+| Positive control | `reference_embeddings` | Each wide-age dataset alone, without integration (PCA of that dataset only) |
+| Calibrated age-signal score | `calibrated_score` | (S_method - S_shuffled) / (S_reference - S_shuffled) |
+
+Age-signal design (why it looks like this):
+- **Within dataset**: dataset effects cannot help, because all cells of one fit come from one dataset.
+- **Within cell type**: a change of cell-type proportions with age cannot be counted as age signal.
+- **Held-out donors**: one young + one old donor are held out at a time. "all_donors" repeats this for every
+  young x old pair (for methods that never saw age labels); "test_donors" uses only the fixed test pair
+  (needed later for scVI-Age / scCobra-Age, which train on age labels). Leave-ONE-donor-out is not used: it
+  makes the training set unbalanced against the held-out donor's age group and pushes the AUC below 0.5.
+- **Training weights**: each donor counts equally (cells weighted 1 / n_cells of the donor), and young and old
+  count equally (so the classifier has no prior towards one age group).
+- **AUC** (area under the ROC curve) of young vs old on the cells of the held-out pair, mean over pairs.
+  0.5 = no age signal. "donor_auc" = fraction of pairs where the old donor gets the higher mean prediction.
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+from . import config
+
+BATCH_KEY = "dataset"
+LABEL_KEY = "cell_type"
+DROP_LABELS = ["Unknown"]
+MIN_CELLS_PER_DONOR = 10   # a donor enters a (dataset, cell type) fit only with >= 10 cells
+MIN_DONORS_PER_GROUP = 2   # a (dataset, cell type) needs >= 2 young and >= 2 old such donors
+
+
+# ------------------------------------------------------------- batch mixing + cell-type quality
+def scib_table(obs: pd.DataFrame, embeddings: dict[str, np.ndarray], unintegrated: str = "unintegrated_pca",
+               n_jobs: int = -1) -> pd.DataFrame:
+    """scib-metrics Benchmarker on the given cells (rows of every embedding = rows of `obs`).
+    Returns one row per method; raw (not min-max scaled) metric values plus the scib aggregates."""
+    import anndata as ad
+    from scib_metrics.benchmark import Benchmarker
+
+    keep = ~obs[LABEL_KEY].astype(str).isin(DROP_LABELS).values
+    a = ad.AnnData(np.zeros((keep.sum(), 1), dtype=np.float32), obs=obs.loc[keep, [BATCH_KEY, LABEL_KEY]].copy())
+    for k in a.obs:
+        a.obs[k] = a.obs[k].astype(str).astype("category")
+    for name, z in embeddings.items():
+        a.obsm[name] = np.asarray(z[keep], dtype=np.float32)
+    bm = Benchmarker(a, batch_key=BATCH_KEY, label_key=LABEL_KEY, embedding_obsm_keys=list(embeddings),
+                     pre_integrated_embedding_obsm_key=unintegrated, n_jobs=n_jobs, progress_bar=False)
+    bm.benchmark()
+    res = bm.get_results(min_max_scale=False)
+    return res.drop(index="Metric Type", errors="ignore").apply(pd.to_numeric, errors="coerce")
+
+
+# ------------------------------------------------------------- age signal
+def _donor_weights(donors: np.ndarray) -> np.ndarray:
+    _, inv, counts = np.unique(donors, return_inverse=True, return_counts=True)
+    return 1.0 / counts[inv]
+
+
+def _balanced_weights(donors: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """Each donor counts equally, and the two age groups count equally."""
+    w = _donor_weights(donors)
+    for c in (0, 1):
+        m = y == c
+        w[m] /= len(np.unique(donors[m]))
+    return w
+
+
+def _classifier():
+    return make_pipeline(StandardScaler(), LogisticRegression(C=0.1, max_iter=2000))
+
+
+def eligible_groups(obs: pd.DataFrame, datasets: list[str]) -> pd.DataFrame:
+    """(dataset, cell type) pairs with enough young and old donors (usable age labels)."""
+    o = obs[obs[BATCH_KEY].isin(datasets) & obs["age_label_ok"].astype(bool)
+            & ~obs[LABEL_KEY].astype(str).isin(DROP_LABELS)]
+    n = o.groupby([BATCH_KEY, LABEL_KEY, "donor_key", "age_group"], observed=True).size().reset_index(name="n")
+    n = n[n.n >= MIN_CELLS_PER_DONOR]
+    g = n.groupby([BATCH_KEY, LABEL_KEY, "age_group"], observed=True).donor_key.nunique().unstack(fill_value=0)
+    g = g.reindex(columns=["young", "old"], fill_value=0)
+    ok = g[(g.young >= MIN_DONORS_PER_GROUP) & (g.old >= MIN_DONORS_PER_GROUP)]
+    return ok.reset_index().rename(columns={"young": "n_young_donors", "old": "n_old_donors"})
+
+
+def _fit_predict(z, y, donors, train_mask, test_mask, seed) -> np.ndarray:
+    clf = _classifier()
+    clf.fit(z[train_mask], y[train_mask],
+            logisticregression__sample_weight=_balanced_weights(donors[train_mask], y[train_mask]))
+    return clf.predict_proba(z[test_mask])[:, 1]
+
+
+def _pair_auc(z, y, donors, train_mask, young, old, seed) -> tuple[float, float]:
+    te = np.isin(donors, [young, old])
+    p = _fit_predict(z, y, donors, train_mask & ~te, te, seed)
+    cell_auc = roc_auc_score(y[te], p, sample_weight=_donor_weights(donors[te]))
+    d = donors[te]
+    return cell_auc, float(p[d == old].mean() > p[d == young].mean())
+
+
+def _group_auc(z, y, donors, split, scheme, seed) -> tuple[float, float]:
+    """(cell-level AUC, donor-level AUC) for one (dataset, cell type), mean over held-out pairs."""
+    if scheme == "all_donors":       # every young x old pair, trained on all other donors
+        cand, train = np.ones(len(y), bool), np.ones(len(y), bool)
+    elif scheme == "test_donors":    # the fixed test pair(s), trained on train donors only
+        cand, train = split == "test", split == "train"
+    else:
+        raise ValueError(scheme)
+    young = np.unique(donors[cand & (y == 0)])
+    old = np.unique(donors[cand & (y == 1)])
+    res = []
+    for a in young:
+        for b in old:
+            tr = train & ~np.isin(donors, [a, b])
+            if len(np.unique(y[tr])) == 2:
+                res.append(_pair_auc(z, y, donors, tr, a, b, seed))
+    if not res:
+        return np.nan, np.nan
+    return tuple(np.mean(res, axis=0))
+
+
+def age_signal(obs: pd.DataFrame, z: np.ndarray, groups: pd.DataFrame, scheme: str = "all_donors",
+               shuffle: bool = False, n_shuffles: int = 20, seed: int = config.SEED) -> pd.DataFrame:
+    """Age AUC per (dataset, cell type). `obs` rows match `z` rows.
+    shuffle=True: donor age groups are permuted inside each dataset (n_shuffles times; mean reported)."""
+    rng = np.random.default_rng(seed)
+    rows = []
+    for ds, ds_groups in groups.groupby(BATCH_KEY):
+        in_ds = (obs[BATCH_KEY].values == ds) & obs["age_label_ok"].astype(bool).values
+        donor_age = obs.loc[in_ds].drop_duplicates("donor_key").set_index("donor_key")["age_group"].astype(str)
+        perms = [donor_age] if not shuffle else [
+            pd.Series(rng.permutation(donor_age.values), index=donor_age.index) for _ in range(n_shuffles)]
+        for ct in ds_groups[LABEL_KEY]:
+            m = in_ds & (obs[LABEL_KEY].astype(str).values == ct)
+            donors = obs["donor_key"].values[m].astype(str)
+            keep = pd.Series(donors).map(pd.Series(donors).value_counts()).values >= MIN_CELLS_PER_DONOR
+            donors, zz = donors[keep], z[m][keep]
+            split = obs["split"].values[m][keep].astype(str)
+            res = []
+            for p in perms:
+                y = (p.reindex(donors).values == "old").astype(int)
+                res.append(_group_auc(zz, y, donors, split, scheme, seed))
+            cell_auc, donor_auc = np.nanmean(np.array(res, dtype=float), axis=0) if res else (np.nan, np.nan)
+            rows.append({BATCH_KEY: ds, LABEL_KEY: ct, "n_cells": int(len(donors)),
+                         "n_donors": int(len(np.unique(donors))), "cell_auc": cell_auc, "donor_auc": donor_auc})
+    return pd.DataFrame(rows)
+
+
+def reference_embeddings(adata, datasets: list[str], n_pcs: int = 50) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """Positive control: PCA of each wide-age dataset alone (no integration needed).
+    `adata` = raw counts on the 3,000 HVG. Returns {dataset: (embedding, cell names)}."""
+    import scanpy as sc
+    out = {}
+    for ds in datasets:
+        a = adata[adata.obs[BATCH_KEY].astype(str) == ds].copy()
+        sc.pp.normalize_total(a, target_sum=1e4)
+        sc.pp.log1p(a)
+        sc.pp.pca(a, n_comps=min(n_pcs, a.n_obs - 1), random_state=config.SEED)
+        out[ds] = (a.obsm["X_pca"], np.asarray(a.obs_names))
+    return out
+
+
+def summarize_age(df: pd.DataFrame, value: str = "cell_auc") -> pd.Series:
+    """Mean over cell types inside each dataset, then mean over datasets (each dataset counts equally)."""
+    per_ds = df.groupby(BATCH_KEY)[value].mean()
+    return pd.Series({"mean": per_ds.mean(), **per_ds.to_dict()})
+
+
+def calibrated_score(s_method: float, s_shuffled: float, s_reference: float) -> float:
+    """0 = no more age signal than shuffled ages; 1 = as much as the unintegrated wide-age dataset alone."""
+    return (s_method - s_shuffled) / (s_reference - s_shuffled)
