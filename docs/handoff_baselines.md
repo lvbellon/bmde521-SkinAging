@@ -16,7 +16,7 @@ and benchmark them against **baselines**: no integration, Harmony, scVI, scCobra
 | Language | English, simple. The user is not a native speaker: use **the same term every time**, explain abbreviations at first use |
 | Format | Tables and diagrams preferred. Strong ML background, weaker biology: explain biology briefly |
 | Terms | integration, age signal, wide-age datasets, over-correction, dataset, age module, scVI-Age, scCobra-Age, base models |
-| Git | Solo project: **commit directly on `main`** and push. No branches, no pull requests. Commit messages end with the co-author line used in `git log` |
+| Git | **One branch per experiment** (e.g. `baselines/mac-run`, `scvi-age/v1`), pushed to GitHub. Do not commit directly on `main`. Commit messages end with the co-author line used in `git log` |
 | Pronouns | they/them |
 | Memory | Do not restart long background jobs killed for low memory unless asked (laptop: 17 GB RAM, often ~3 GB free) |
 

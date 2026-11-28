@@ -14,6 +14,7 @@ gseapy
 pyarrow
 jupyter
 ipykernel
+pytest
 # Dependencies of the GitHub-only tools (scripts/install_tools.sh)
 torch_optimizer   # scCobra (AdaBelief)
 torch_geometric   # scGALA
