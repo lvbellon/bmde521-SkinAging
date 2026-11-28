@@ -25,14 +25,19 @@ def subsample_per_donor(adata, max_cells: int, seed: int = config.SEED):
 
 
 # ---------------------------------------------------------------- scVI
-def run_scvi(adata, smoke: bool = False, max_epochs: int | None = None):
+def run_scvi(adata, smoke: bool = False, max_epochs: int | None = None,
+             accelerator: str = "auto"):
+    """accelerator: "auto" (CUDA on Colab, Apple GPU "mps" on a Mac, else CPU) or "cpu"."""
     import scvi
+    import torch
+    if accelerator == "auto" and not torch.cuda.is_available() and torch.backends.mps.is_available():
+        accelerator = "mps"  # scvi-tools' "auto" does not pick the Apple GPU
     scvi.settings.seed = config.SEED
     a = adata.copy()
     scvi.model.SCVI.setup_anndata(a, batch_key=BATCH_KEY)
     model = scvi.model.SCVI(a, n_latent=N_LATENT, n_layers=2, gene_likelihood="nb")
     model.train(max_epochs=1 if smoke else max_epochs, early_stopping=not smoke,
-                batch_size=512 if not smoke else 128)
+                batch_size=512 if not smoke else 128, accelerator=accelerator)
     return model.get_latent_representation(), model
 
 
