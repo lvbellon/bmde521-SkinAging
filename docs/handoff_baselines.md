@@ -40,6 +40,17 @@ and benchmark them against **baselines**: no integration, Harmony, scVI, scCobra
 | No integration (PCA) | 50 PCs | `<data>/processed/embeddings/unintegrated_pca.npy` |
 | Harmony | 50 dims, batch = dataset | `<data>/processed/embeddings/harmony.npy` |
 | GPU baselines code | scVI, scCobra, CellANOVA, each tested on 4,000 cells (CPU) | `src/gpu_baselines.py`, `notebooks/02_gpu_baselines_colab.ipynb` |
+| **GPU baselines, run on the Mac (2026-11-28)** | CellANOVA 0.9 min (71,129 cells), scVI 2.1 min (Apple GPU, 19 epochs), scCobra 26.1 min (CPU, 30,000 iterations) | `<data>/processed/embeddings/{cellanova,scvi,sccobra}.npy`, `scripts/run_gpu_baselines.py`, branch `baselines/mac-run` |
+
+Sanity check (15-NN classifier, 3-fold, evaluation subset; not a benchmark result):
+
+| Method | Cell-type accuracy | Dataset accuracy (lower = more mixing) |
+|---|---|---|
+| No integration (PCA) | 0.971 | 0.741 |
+| Harmony | 0.963 | 0.298 |
+| scVI | 0.981 | 0.395 |
+| scCobra | 0.976 | 0.456 |
+| CellANOVA | 0.971 | 0.591 |
 
 Embedding format: `<method>.npy` + `<method>.obs_names.npy` (cell names) + `<method>.json` (settings, run time).
 Load with `src.baselines.load_embedding(name)`.
@@ -59,7 +70,7 @@ Load with `src.baselines.load_embedding(name)`.
 | Evaluation subset | ≤ 500 cells per donor (71,129 cells), seed 0. **All** methods are scored on it; all except CellANOVA train on all cells | `gpu_baselines.subsample_per_donor` |
 | CellANOVA control pool | Adult datasets whose known-age donors are all < 50: Alkon, Gao, Liu, Rojahn, Vorstandlechner | `gpu_baselines.cellanova_control_pool` |
 
-## 6. Current task: run the Colab notebook
+## 6. Colab notebook (not needed on the Mac: use `scripts/run_gpu_baselines.py`)
 
 `notebooks/02_gpu_baselines_colab.ipynb`, in this order: setup → evaluation subset → **CellANOVA first** (needs ~10 GB RAM) → scVI → scCobra → check.
 
