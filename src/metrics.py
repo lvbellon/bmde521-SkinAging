@@ -176,3 +176,65 @@ def summarize_age(df: pd.DataFrame, value: str = "cell_auc") -> pd.Series:
 def calibrated_score(s_method: float, s_shuffled: float, s_reference: float) -> float:
     """0 = no more age signal than shuffled ages; 1 = as much as the unintegrated wide-age dataset alone."""
     return (s_method - s_shuffled) / (s_reference - s_shuffled)
+
+
+# ------------------------------------------------------------- simulation (known age effect)
+def sim_embedding_auc(obs: pd.DataFrame, z: np.ndarray, cell_type: str, label: str = "sim_age",
+                      n_folds: int = 5, seed: int = config.SEED) -> float:
+    """AUC of simulated old vs young from the embedding, in one cell type, all datasets pooled,
+    cross-validated by **dataset** (StratifiedGroupKFold: a dataset is never in train and test). Holding out
+    donors instead lets dataset features leak: the other donors of the held-out donor's dataset have mostly the
+    opposite label, which pushes the AUC below 0.5. With whole datasets held out, a high AUC needs an age
+    direction that transfers across datasets. The AUC is computed inside each fold (test folds need old and
+    young donors) and averaged. Donors weighted equally."""
+    from sklearn.model_selection import StratifiedGroupKFold
+    m = (obs[LABEL_KEY].astype(str) == cell_type).values
+    donors = obs["donor_key"].astype(str).values[m]
+    counts = pd.Series(donors).value_counts()
+    keep = pd.Series(donors).map(counts).values >= MIN_CELLS_PER_DONOR
+    donors, zz = donors[keep], z[m][keep]
+    y = (obs[label].astype(str).values[m][keep] == "old").astype(int)
+    aucs = []
+    cv = StratifiedGroupKFold(n_splits=n_folds, shuffle=True, random_state=seed)
+    datasets = obs[BATCH_KEY].astype(str).values[m][keep]
+    for tr, te in cv.split(zz, y, datasets):
+        if len(np.unique(y[tr])) < 2 or len(np.unique(y[te])) < 2:
+            continue
+        clf = _classifier()
+        clf.fit(zz[tr], y[tr], logisticregression__sample_weight=_balanced_weights(donors[tr], y[tr]))
+        aucs.append(roc_auc_score(y[te], clf.predict_proba(zz[te])[:, 1], sample_weight=_donor_weights(donors[te])))
+    return float(np.mean(aucs)) if aucs else np.nan
+
+
+def sim_gene_recovery(pb: pd.DataFrame, donor_age: pd.Series, donor_dataset: pd.Series, true_lfc: np.ndarray,
+                      covariate: bool = False) -> dict:
+    """Gene-level recovery of the simulated effect from donor pseudobulk (donors x genes, mean log expression).
+    covariate=False: old vs young difference (Welch t). covariate=True: per-gene linear model
+    expr ~ dataset + old (t of the 'old' coefficient); not estimable when age = dataset.
+    Returns: Spearman correlation of the estimated effect with the true LFC (all genes); Pearson correlation
+    on the affected genes only (size and direction); AUROC of |t| for affected vs unaffected genes."""
+    from scipy import stats
+    old = (donor_age.reindex(pb.index).astype(str) == "old").values
+    Y = pb.values
+    if not covariate:
+        t, _ = stats.ttest_ind(Y[old], Y[~old], axis=0, equal_var=False)
+        est = Y[old].mean(0) - Y[~old].mean(0)
+    else:
+        D = pd.get_dummies(donor_dataset.reindex(pb.index).astype(str), drop_first=True).values.astype(float)
+        Xd = np.column_stack([np.ones(len(old)), old.astype(float), D])
+        if np.linalg.matrix_rank(Xd) < Xd.shape[1]:
+            return {"spearman": np.nan, "corr_affected": np.nan, "auroc": np.nan}
+        beta, _, _, _ = np.linalg.lstsq(Xd, Y, rcond=None)
+        dof = len(old) - Xd.shape[1]
+        if dof < 1:
+            return {"spearman": np.nan, "corr_affected": np.nan, "auroc": np.nan}
+        resid = Y - Xd @ beta
+        s2 = (resid ** 2).sum(0) / dof
+        var_b = np.linalg.inv(Xd.T @ Xd)[1, 1]
+        est = beta[1]
+        t = est / np.sqrt(s2 * var_b + 1e-12)
+    t = np.nan_to_num(t)
+    affected = true_lfc != 0
+    return {"spearman": stats.spearmanr(est, true_lfc).statistic,
+            "corr_affected": stats.pearsonr(est[affected], true_lfc[affected]).statistic,
+            "auroc": roc_auc_score(affected, np.abs(t))}
