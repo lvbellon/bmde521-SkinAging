@@ -65,3 +65,19 @@ def run_all():
     z = harmony(pcs, adata.obs)
     save_embedding("harmony", z, adata.obs_names, {"n_pcs": N_PCS, "batch_key": BATCH_KEY, "seconds": round(time.time() - t)})
     print(f"Harmony done {z.shape} in {time.time() - t:.0f}s", flush=True)
+
+
+def run_d10(n_dims: int = 10):
+    """10-dimension versions of the 50-dimension baselines, so every method is compared at the size of the
+    scVI / scCobra latent space (a classifier finds more age signal in more dimensions).
+    PCA and CellANOVA: first 10 PCs (identical to a 10-PC run). Harmony: rerun on the first 10 PCs."""
+    adata = load_combined()
+    pcs, names = load_embedding("unintegrated_pca")
+    save_embedding(f"unintegrated_pca_d{n_dims}", pcs[:, :n_dims], names, {"n_pcs": n_dims, "from": "unintegrated_pca"})
+    obs = adata.obs.loc[names]
+    t = time.time()
+    z = harmony(np.ascontiguousarray(pcs[:, :n_dims]), obs)
+    save_embedding(f"harmony_d{n_dims}", z, names, {"n_pcs": n_dims, "batch_key": BATCH_KEY, "seconds": round(time.time() - t)})
+    print(f"Harmony ({n_dims} PCs) done in {time.time() - t:.0f}s", flush=True)
+    z, names = load_embedding("cellanova")
+    save_embedding(f"cellanova_d{n_dims}", z[:, :n_dims], names, {"n_pcs": n_dims, "from": "cellanova", "cells": "eval_subset"})
