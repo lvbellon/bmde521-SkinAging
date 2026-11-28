@@ -46,6 +46,8 @@ def run_sccobra(adata, smoke: bool = False, max_iteration: int = 30000, outdir: 
     """scCobra with its own preprocessing (normalize, log1p, per-batch MaxAbs scaling),
     keeping all cells and our 3,000 HVG."""
     import torch
+    if "Inf" not in np.__dict__:
+        np.Inf = np.inf   # scCobra uses np.Inf, removed in numpy 2.0
     from scCobra import scCobra as sccobra_fn
     a = adata.copy()
     a.obs["batch"] = a.obs[BATCH_KEY].astype(str).astype("category")
@@ -75,10 +77,12 @@ def cellanova_control_pool(adata) -> list[str]:
     return sorted(g.index[(g["min"] >= config.ADULT_MIN) & (g["max"] < 50)].astype(str))
 
 
-def run_cellanova(adata, n_pcs: int = 50, smoke: bool = False):
+def run_cellanova(adata, n_pcs: int = 50, smoke: bool = False, control_pool: list[str] | None = None,
+                  return_denoised: bool = False):
     """Returns (embedding = PCA of the CellANOVA 'denoised' matrix, control pool).
     Memory: several dense cells x genes layers; use a subsample (~70k cells for
-    standard Colab)."""
+    standard Colab). control_pool: default = `cellanova_control_pool(adata)`.
+    return_denoised=True: also returns the denoised (corrected) expression, cells x genes, in `adata` order."""
     import types
 
     import anndata as ad
@@ -95,7 +99,7 @@ def run_cellanova(adata, n_pcs: int = 50, smoke: bool = False):
     cnova.model.ad = types.SimpleNamespace(**{k: getattr(ad, k) for k in dir(ad) if not k.startswith("__")})
     cnova.model.ad.AnnData = _AnnData
 
-    pool = cellanova_control_pool(adata)
+    pool = control_pool if control_pool is not None else cellanova_control_pool(adata)
     a = adata.copy()
     a.obs[BATCH_KEY] = a.obs[BATCH_KEY].astype(str)
     prep = cnova.model.preprocess_data(a, integrate_key=BATCH_KEY, n_hvgs=a.n_vars, hvg_only=False)
@@ -107,4 +111,7 @@ def run_cellanova(adata, n_pcs: int = 50, smoke: bool = False):
     sc.pp.pca(den, n_comps=min(n_pcs, den.n_vars - 1, den.n_obs - 1), random_state=config.SEED)
     emb = pd.DataFrame(den.obsm["X_pca"], index=den.obs_names).reindex(adata.obs_names)
     assert emb.notna().all().all(), "CellANOVA cell order could not be matched"
+    if return_denoised:
+        order = pd.Index(den.obs_names).get_indexer(adata.obs_names)
+        return emb.values, pool, den.X[order]
     return emb.values, pool
