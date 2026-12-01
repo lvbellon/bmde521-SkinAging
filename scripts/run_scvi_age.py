@@ -1,7 +1,8 @@
 """Train scVI-Age (src/scvi_age.py) for a grid of (lambda_age, lambda_adv), on the evaluation subset + external Gur data
 (combined_hvg_gur.h5ad, 86,522 cells; same data as the Gur baselines). Gur and test donors never enter the age loss.
 
-Each run is saved as <data>/processed/embeddings_gur/scvi_age_la<lambda_age>_ad<lambda_adv>[_shuffled].npy (+ .json).
+Each run is saved as <data>/processed/embeddings_gur/scvi_age[2]_la<lambda_age>_ad<lambda_adv>[_shuffled][_s<seed>].npy
+(+ .json); "scvi_age2_" = version v2.
 Usage: python scripts/run_scvi_age.py                      (default grid)
        python scripts/run_scvi_age.py --runs 100:10 100:10:shuffled 10:0@1   (@n = seed offset n)
 """
@@ -22,9 +23,9 @@ EMB = config.PROCESSED_DIR / "embeddings_gur"
 DEFAULT = ["0:0", "0:10", "0:100", "10:0", "100:0", "1000:0", "100:10", "1000:10"]
 
 
-def name(la, ad_, shuffle, seed=0):
+def name(la, ad_, shuffle, seed=0, version="v1"):
     fmt = lambda v: f"{v:g}"  # noqa: E731
-    return (f"scvi_age_la{fmt(la)}_ad{fmt(ad_)}" + ("_shuffled" if shuffle else "")
+    return (("scvi_age_" if version == "v1" else f"scvi_age{version[1:]}_") + f"la{fmt(la)}_ad{fmt(ad_)}" + ("_shuffled" if shuffle else "")
             + (f"_s{seed}" if seed else ""))
 
 
@@ -32,6 +33,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--runs", nargs="*", default=DEFAULT, help="lambda_age:lambda_adv[:shuffled]")
     p.add_argument("--smoke", action="store_true")
+    p.add_argument("--version", default="v1", choices=["v1", "v2"],
+                   help="v1: young/old, MLP head; v2: continuous age, linear head + L2, donor-balanced loss")
     args = p.parse_args()
     adata = ad.read_h5ad(DATA)
     adata.X = adata.X.tocsr()
@@ -44,10 +47,10 @@ def main():
         parts = r.split(":")
         la, ad_ = float(parts[0]), float(parts[1])
         shuffle = len(parts) > 2 and parts[2] == "shuffled"
-        n = name(la, ad_, shuffle, seed) + ("_smoke" if args.smoke else "")
+        n = name(la, ad_, shuffle, seed, args.version) + ("_smoke" if args.smoke else "")
         t = time.time()
         z, model, info = scvi_age.run_scvi_age(adata, lambda_age=la, lambda_adv=ad_, shuffle=shuffle, smoke=args.smoke,
-                                                seed=config.SEED + seed)
+                                                seed=config.SEED + seed, version=args.version)
         h = model.history
         info["seed"] = config.SEED + seed
         info.update({k: float(h[k].iloc[-1, 0]) for k in ("elbo_train", "age_loss_train", "adv_loss_train") if k in h},

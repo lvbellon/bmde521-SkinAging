@@ -21,7 +21,7 @@ def _obs():
 
 def test_age_labels_only_train_donors_with_usable_label():
     obs = _obs()
-    target, mask = scvi_age.age_labels(obs)
+    target, mask, _ = scvi_age.age_labels(obs)
     used = obs[mask > 0]
     assert set(used.split) == {"train"} and set(used.age_group) == {"young", "old"}
     assert "Gur_2022_external" not in set(used.dataset)
@@ -32,8 +32,8 @@ def test_age_labels_only_train_donors_with_usable_label():
 
 def test_shuffled_labels_keep_cells_and_balance():
     obs = _obs()
-    t0, m0 = scvi_age.age_labels(obs)
-    t1, m1 = scvi_age.age_labels(obs, shuffle=True, seed=3)
+    t0, m0, _ = scvi_age.age_labels(obs)
+    t1, m1, _ = scvi_age.age_labels(obs, shuffle=True, seed=3)
     assert (m0 == m1).all() and t0[m0 > 0].sum() == t1[m1 > 0].sum()
 
 
@@ -49,3 +49,16 @@ def test_dataset_offset_absorbs_single_age_dataset():
     loss = mod.age_loss(z, target, mask, ds)
     loss.backward()
     assert loss.item() < 1e-3 and z.grad.abs().max().item() < 1e-3
+
+
+def test_regression_labels_balanced():
+    obs = _obs()
+    obs["age_used"] = obs.age_group.map({"young": 25.0, "old": 70.0, "middle": 50.0})
+    obs.loc[obs.donor_key.str.contains("young|0"), "age_used"] += 1      # some spread
+    t, m, w = scvi_age.age_labels(obs, mode="regression", balanced=True)
+    used = obs[m > 0]
+    assert set(used.split) == {"train"} and "middle" in set(used.age_group)   # 40-59 now used
+    assert "Gur_2022_external" not in set(used.dataset)
+    assert abs(w[m > 0].mean() - 1) < 1e-6
+    per_donor = pd.Series(w[m > 0]).groupby(used.donor_key.values).sum()
+    assert np.allclose(per_donor, per_donor.iloc[0])                            # each donor counts equally

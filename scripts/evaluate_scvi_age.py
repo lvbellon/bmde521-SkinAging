@@ -7,8 +7,8 @@
 | Wide-age, TEST donors | 4 wide-age datasets | young/old AUC on the fixed held-out test pair (scheme test_donors) + shuffled control | test donors never in the age loss |
 | External | Gur 2022 (91 donors) | scripts/evaluate_gur.py: young/old AUC, continuous-age Spearman + p, Gur mixing, Gur cell type kept | Gur never in the age loss |
 
-Output: results/tables/scvi_age_v1.csv
-Usage: python scripts/evaluate_scvi_age.py [--skip-gur]
+Output: results/tables/<out>.csv (default scvi_age_v1)
+Usage: python scripts/evaluate_scvi_age.py [--skip-gur] [--prefixes scvi_age_la0_ad0 scvi_age2_] [--out scvi_age_v2]
 """
 import argparse
 import json
@@ -33,8 +33,11 @@ MARGIN = 0.02
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--skip-gur", action="store_true")
+    ap.add_argument("--prefixes", nargs="*", default=["scvi_age_"], help="which runs to score (file name prefixes)")
+    ap.add_argument("--out", default="scvi_age_v1")
     args = ap.parse_args()
-    runs = sorted(f.stem for f in EMB.glob("scvi_age_*.npy") if not f.stem.endswith((".obs_names", "_smoke")))
+    runs = sorted({f.stem for pre in args.prefixes for f in EMB.glob(f"{pre}*.npy")
+                   if not f.stem.endswith((".obs_names", "_smoke"))})
     methods = ["unintegrated_pca_d10", "scvi"] + runs
     obs_all = ad.read_h5ad(DATA, backed="r").obs.copy()
     keep = (obs_all.dataset.astype(str) != GUR).values
@@ -63,8 +66,8 @@ def main():
     # 3. external Gur
     if not args.skip_gur:
         subprocess.run([sys.executable, "-W", "ignore", str(Path(__file__).with_name("evaluate_gur.py")), "--methods",
-                        *methods, "--out", "scvi_age_v1_gur.csv", "--no-reference"], check=True)
-    gur = pd.read_csv(config.TABLE_DIR / "scvi_age_v1_gur.csv").set_index("method")
+                        *methods, "--out", f"{args.out}_gur.csv", "--no-reference"], check=True)
+    gur = pd.read_csv(config.TABLE_DIR / f"{args.out}_gur.csv").set_index("method")
     gur = gur[["cell_auc", "donor_auc", "spearman", "spearman_p", "gur_mixing", "gur_celltype_kept"]].add_prefix("gur_")
 
     tab = scib.join(age).join(gur)
@@ -74,7 +77,7 @@ def main():
     tab["shuffled"] = [info.get(m, {}).get("shuffle", False) for m in tab.index]
     b = tab.loc[BASE]
     tab["passes_rule"] = ((tab["iLISI"] >= b["iLISI"] - MARGIN) & (tab["KMeans ARI"] >= b["KMeans ARI"] - MARGIN))
-    tab.to_csv(config.TABLE_DIR / "scvi_age_v1.csv")
+    tab.to_csv(config.TABLE_DIR / f"{args.out}.csv")
     cand = tab[tab.passes_rule & ~tab.shuffled.astype(bool) & (tab.lambda_age > 0)]
     pd.set_option("display.width", 250)
     print("\n", tab.round(3).to_string())
