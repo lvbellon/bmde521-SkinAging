@@ -46,3 +46,34 @@ def test_shuffled_control_removes_signal():
 def test_calibrated_score():
     assert metrics.calibrated_score(0.5, 0.5, 0.8) == 0.0
     assert metrics.calibrated_score(0.8, 0.5, 0.8) == 1.0
+
+
+def test_exact_permutation_enumerates_all_labellings():
+    from math import comb
+    rng = np.random.default_rng(1)
+    rows = [dict(dataset="D", cell_type=ct, donor_key=f"d{i}", age_group="old" if i < 3 else "young",
+                 age_label_ok=True, split="train") for i in range(7) for ct in ["A", "B"] for _ in range(15)]
+    obs = pd.DataFrame(rows)
+    z = rng.normal(size=(len(obs), 4)) + (obs.age_group == "old").values[:, None]   # real age signal
+    groups = metrics.eligible_groups(obs, ["D"])
+    perm = metrics.exact_permutation(obs, z, groups, "D")
+    assert len(perm) == comb(7, 3) and perm.observed.sum() == 1
+    ob = perm[perm.observed].iloc[0]
+    assert ob.cell_auc > 0.8 and (perm.cell_auc >= ob.cell_auc).mean() <= 2 / len(perm)
+    p = metrics.pooled_permutation_p({"D": perm.cell_auc.values}, {"D": ob.cell_auc}, n=2000)
+    assert p < 0.05
+
+
+def test_age_regression_finds_continuous_age():
+    rng = np.random.default_rng(2)
+    ages = {f"d{i}": a for i, a in enumerate([20, 25, 30, 38, 45, 52, 61, 66, 72, 80])}
+    rows = [dict(dataset="D", cell_type="A", donor_key=d, age_used=float(a), age_group="old" if a >= 60 else
+                 ("young" if a < 40 else "middle"), age_label_ok=a < 40 or a >= 60, split="train")
+            for d, a in ages.items() for _ in range(20)]
+    obs = pd.DataFrame(rows)
+    z = rng.normal(size=(len(obs), 3)) + obs.age_used.values[:, None] / 20      # age signal in every dimension
+    groups = metrics.eligible_groups(obs, ["D"])
+    r = metrics.age_regression_permutation(obs, z, groups, "D", n_perm=50)
+    ob = r[r.observed].iloc[0]
+    assert ob.n_donors_max == 10                 # middle-aged donors are used
+    assert ob.spearman > 0.8 and (r[~r.observed].spearman >= ob.spearman).mean() < 0.05

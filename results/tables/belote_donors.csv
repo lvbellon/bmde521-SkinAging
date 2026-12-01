@@ -1,0 +1,17 @@
+,age,age_group,label_ok,sex,region,site_condition,technology,n_cells,median_counts,median_genes,Keratinocytes,Melanocytes,suffix
+FS030_LM,0.0,pediatric,False,male,Torso,healthy,Smart-seq2,251,49744.0,384.0,7,244,LM
+FS043_LM,0.0,pediatric,False,male,Torso,healthy,Smart-seq2,500,217104.0,428.0,132,367,LM
+A1021M,24.0,young,True,female,Extremities,healthy,Smart-seq2,298,164966.0,314.0,66,232,M
+A1038LM,35.0,young,True,male,Extremities,healthy,Smart-seq2,500,125856.0,272.5,132,365,LM
+A1012M,37.0,young,True,female,Extremities,healthy,Smart-seq2,116,348318.5,348.0,36,80,M
+A1022M,42.0,middle,False,male,Extremities,healthy,Smart-seq2,456,93743.5,333.0,147,309,M
+A1015LM,52.0,middle,False,female,Extremities,healthy,Smart-seq2,21,26541.0,316.0,5,16,LM
+A1025L,56.0,middle,False,male,Extremities,healthy,Smart-seq2,294,116528.5,311.0,65,228,L
+A1016LM,58.0,middle,False,male,Extremities,healthy,Smart-seq2,320,107691.5,300.0,93,227,LM
+A1020LM,60.0,old,True,female,Extremities,healthy,Smart-seq2,294,175302.0,280.5,61,232,LM
+A1033M,61.0,old,True,male,Extremities,healthy,Smart-seq2,295,212791.0,254.0,59,233,M
+A1011L,65.0,old,True,male,Extremities,healthy,Smart-seq2,500,214488.0,280.0,150,318,L
+A1026L,66.0,old,True,male,Extremities,healthy,Smart-seq2,222,193808.5,304.0,6,216,L
+A1014L,68.0,old,True,female,Extremities,healthy,Smart-seq2,264,120296.0,241.0,50,214,L
+A1046M,77.0,old,True,female,Extremities,healthy,Smart-seq2,500,169993.5,299.5,126,362,M
+A1017LM,81.0,old,True,male,Extremities,healthy,Smart-seq2,93,135043.0,284.0,42,51,LM
