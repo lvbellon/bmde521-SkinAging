@@ -63,11 +63,60 @@ def load_gtex(hvg):
     return out
 
 
-def gtex_effects(gt):
+REF_DROP = ["Unknown", "Erythrocytes"]
+
+
+def reference_profiles(adata):
+    """Mean expression (CPM over our HVG) of each cell type: mean per (dataset, cell type), then mean over datasets,
+    so no single dataset dominates. Returns genes x cell types (linear scale)."""
+    o = adata.obs
+    m = ~o.cell_type.astype(str).isin(REF_DROP).values
+    X = adata.X[m]
+    lib = np.asarray(X.sum(1)).ravel()
+    cpm = X.multiply(1e6 / lib[:, None]).tocsr()
+    key = (o.dataset.astype(str) + "|" + o.cell_type.astype(str)).values[m]
+    means = pd.DataFrame(cpm.toarray(), columns=adata.var_names).groupby(key).mean()
+    ct = [k.split("|")[1] for k in means.index]
+    return means.groupby(ct).mean().T
+
+
+def marker_genes(ref, n=25, min_cpm=10):
+    """Top n genes per cell type by log ratio to the highest other cell type."""
+    lr = np.log2(ref + 1)
+    out = []
+    for c in ref.columns:
+        score = lr[c] - lr.drop(columns=c).max(axis=1)
+        out += list(score[ref[c] >= min_cpm].sort_values(ascending=False).index[:n])
+    return list(dict.fromkeys(out))
+
+
+def deconvolve(gt_cpm_linear, ref, markers):
+    """Non-negative least squares of each bulk sample on the reference (marker genes); proportions sum to 1."""
+    from scipy.optimize import nnls
+    g = [x for x in markers if x in gt_cpm_linear.columns]
+    A = ref.loc[g].values
+    A = A / A.sum(0)                                      # each cell-type profile scaled to the same total
+    props = []
+    for _, row in gt_cpm_linear[g].iterrows():
+        w, _ = nnls(A, row.values / row.values.sum())
+        props.append(w / w.sum() if w.sum() > 0 else w)
+    return pd.DataFrame(props, index=gt_cpm_linear.index, columns=ref.columns)
+
+
+def clr(props, eps=1e-3):
+    """Centered log-ratio of proportions (drop one column: they sum to 1)."""
+    lp = np.log(props + eps)
+    lp = lp.sub(lp.mean(axis=1), axis=0)
+    return lp.drop(columns=["Keratinocytes"])
+
+
+def gtex_effects(gt, props=None):
     rows, preds = {}, []
     for name, (Xg, s) in gt.items():
         cov = np.column_stack([np.ones(len(s)), s.age, s.SEX == 2, s.SMRIN, s.SMTSISCH,
                                pd.get_dummies(s.DTHHRDY.astype(int), drop_first=True).values]).astype(float)
+        if props is not None:
+            cov = np.column_stack([cov, clr(props[name].loc[Xg.index]).values])
         rows[name] = pd.Series(ols_t(Xg.values, cov, col=1), index=Xg.columns)
         model = make_pipeline(StandardScaler(), RidgeCV(alphas=np.logspace(0, 5, 11)))
         p = cross_val_predict(model, Xg.values, s.age.values, groups=s.subject.values, cv=GroupKFold(5))
@@ -130,7 +179,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-perm", type=int, default=500)
     ap.add_argument("--n-sig", type=int, default=50)
+    ap.add_argument("--composition", action="store_true",
+                    help="adjust GTEx age effects for cell-type proportions (deconvolution with our single-cell data)")
     args = ap.parse_args()
+    sfx = "_adjusted" if args.composition else ""
     rng = np.random.default_rng(config.SEED)
     adata = ad.read_h5ad(config.PROCESSED_DIR / "combined_hvg.h5ad")
     adata = adata[np.load(baselines.EMB_DIR / "eval_subset.obs_names.npy")].copy()
@@ -138,10 +190,34 @@ def main():
 
     # G. GTEx alone
     gt = load_gtex(adata.var_names)
-    eff, pred = gtex_effects(gt)
+    props = None
+    if args.composition:
+        ref = reference_profiles(adata)
+        markers = marker_genes(ref)
+        props = {name: deconvolve(np.expm1(Xg), ref, markers) for name, (Xg, s) in gt.items()}
+        rows = []
+        for name, (Xg, s) in gt.items():
+            p = props[name]
+            for c in p.columns:
+                r = spearmanr(p[c], s.loc[p.index, "age"])
+                rows.append(dict(tissue=name, cell_type=c, mean_proportion=p[c].mean(),
+                                 spearman_with_age=r.statistic, p=r.pvalue))
+            p.assign(age=s.age.values).to_csv(T / f"external_gtex_proportions_{'sun' if 'sun-exposed (' in name else 'nonsun'}.csv")
+        comp = pd.DataFrame(rows)
+        comp.to_csv(T / "external_gtex_composition_vs_age.csv", index=False)
+        print(f"\nDeconvolution: {len(markers)} marker genes, {ref.shape[1]} cell types")
+        print(comp.pivot_table(index="cell_type", columns="tissue", values=["mean_proportion", "spearman_with_age"])
+              .round(3).to_string())
+    eff, pred = gtex_effects(gt, props)
     names = list(TISSUES)
     r_sites = spearmanr(eff[names[0]], eff[names[1]], nan_policy="omit").statistic
-    eff.to_csv(T / "external_gtex_gene_effects.csv")
+    eff.to_csv(T / f"external_gtex_gene_effects{sfx}.csv")
+    if args.composition and (T / "external_gtex_gene_effects.csv").exists():
+        raw = pd.read_csv(T / "external_gtex_gene_effects.csv", index_col=0).t_mean
+        both = pd.DataFrame({"unadjusted": raw, "adjusted": eff.t_mean}).dropna()
+        print("G. unadjusted vs adjusted age t: Spearman", round(spearmanr(both.unadjusted, both.adjusted).statistic, 3))
+        print(both.loc[[g for g in ["CDKN2A", "CD8A", "GZMB", "CXCL9", "TYR", "MLANA", "PMEL", "COL1A1", "MMP1"]
+                        if g in both.index]].round(2).to_string())
     print("\nG. GTEx ridge age prediction (held-out donors)\n", pred.round(3).to_string(index=False))
     print(f"G. agreement of gene age effects between the 2 GTEx skin sites: Spearman {r_sites:.3f}")
     print("G. genes with |t| > 4 (mean of sites):", int((eff.t_mean.abs() > 4).sum()), "of", len(eff))
@@ -157,7 +233,7 @@ def main():
     p1 = ((null >= rho).sum() + 1) / (len(null) + 1)
     top = g_t.abs().sort_values(ascending=False).index[:200]
     rho_top = spearmanr(g_t[top], obs_t[top], nan_policy="omit").statistic
-    pd.DataFrame({"gtex_t": g_t, "our_t": obs_t}).to_csv(T / "external_transfer_genes.csv")
+    pd.DataFrame({"gtex_t": g_t, "our_t": obs_t}).to_csv(T / f"external_transfer_genes{sfx}.csv")
     print(f"\nT1. {len(info)} pseudobulk samples, {info.donor_key.nunique()} donors, {info.block.nunique()} blocks")
     print(f"T1. Spearman(GTEx age t, our age t), {len(genes)} genes: {rho:.3f}; null mean {null.mean():.3f}, "
           f"p = {p1:.4f}; top 200 GTEx genes: {rho_top:.3f}")
@@ -174,7 +250,7 @@ def main():
                  p=((np.array(nulls[ds]) >= obs_sig[ds]).sum() + 1) / (args.n_perm + 1)) for ds in obs_sig]
     tab = pd.DataFrame(rows)
     pooled = metrics.pooled_permutation_p({k: np.array(v) for k, v in nulls.items()}, obs_sig)
-    tab.to_csv(T / "external_transfer_donors.csv", index=False)
+    tab.to_csv(T / f"external_transfer_donors{sfx}.csv", index=False)
     print(f"\nT2. GTEx signature ({args.n_sig} up, {args.n_sig} down) vs donor age, per dataset\n",
           tab.round(3).to_string(index=False))
     print(f"T2. mean Spearman {np.mean(list(obs_sig.values())):.3f}, pooled p = {pooled:.4f}")
