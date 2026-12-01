@@ -22,13 +22,13 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import scanpy as sc  # noqa: E402
 
-from src import baselines, config, simulate  # noqa: E402
+from src import baselines, config, scvi_age, simulate  # noqa: E402
 from src import gpu_baselines as gb  # noqa: E402
 
 N_DIMS = 10
 CELL_TYPE = "Fibroblasts"   # the affected cell type
 SIM_DIR = config.PROCESSED_DIR / "simulation"
-METHODS = ["pca", "harmony", "scvi", "cellanova", "sccobra"]
+METHODS = ["pca", "harmony", "scvi", "cellanova", "sccobra", "scvi_age"]
 STRENGTHS = {"weak": dict(n_genes=100, lfc_range=(0.5, 1.5)), "strong": dict(n_genes=300, lfc_range=(1.0, 2.5))}
 
 
@@ -127,6 +127,22 @@ def main():
                 save("cellanova", z, {"control_pool": pool})
                 pseudobulk(den, obs, fib).to_csv(out / "cellanova.pseudobulk.csv")
                 log("cellanova", f"{time.time() - t:.0f}s")
+            if "scvi_age" in args.methods:
+                # scVI-Age v2, lambda 10 (selected by the rule, scripts/robust_celltype_metrics.py). The age loss sees
+                # the SIMULATED labels of TRAIN donors only (young = 25, old = 70 years); score on test donors only
+                # (scripts/evaluate_simulation.py --test-donors).
+                t = time.time()
+                a2 = a.copy()
+                a2.obs["age_used"] = np.where(is_old, 70.0, 25.0)
+                a2.obs["age_group"] = np.where(is_old, "old", "young")
+                a2.obs["age_label_ok"] = True
+                z, model, info = scvi_age.run_scvi_age(a2, lambda_age=10, version="v2", smoke=args.smoke)
+                save("scvi_age", z, info)
+                expr = model.get_normalized_expression(indices=np.where(fib)[0], library_size=1e4,
+                                                       transform_batch=sorted(obs.dataset.unique()),
+                                                       return_numpy=True)
+                pseudobulk(np.log1p(expr), obs[fib], np.ones(fib.sum(), bool)).to_csv(out / "scvi_age.pseudobulk.csv")
+                log("scvi_age", f"{time.time() - t:.0f}s")
             if "sccobra" in args.methods:
                 t = time.time()
                 z = gb.run_sccobra(a, smoke=args.smoke, outdir=str(out / "sccobra_model"))
