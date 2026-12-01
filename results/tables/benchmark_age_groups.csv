@@ -1,0 +1,521 @@
+dataset,cell_type,n_cells,n_donors,cell_auc,donor_auc,method,scheme,control
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.2971669238915155,0.05555555555555555,unintegrated_pca_d10,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.41568512230570676,0.23809523809523808,unintegrated_pca_d10,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.6560614444773776,1.0,unintegrated_pca_d10,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.3986451828029373,0.5,unintegrated_pca_d10,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.7605716109460348,1.0,unintegrated_pca_d10,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.7484682349549381,1.0,unintegrated_pca_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5269948408495394,0.7,unintegrated_pca_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.5655838931798771,0.8,unintegrated_pca_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.32138619650518124,0.0,unintegrated_pca_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.5568146288065566,0.7,unintegrated_pca_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.4433014388131206,0.4,unintegrated_pca_d10,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.48526715488350164,0.4444444444444444,unintegrated_pca_d10,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.26458049886621315,0.0,unintegrated_pca_d10,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.2980212418564892,0.0,harmony_d10,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.3902689032412831,0.19047619047619047,harmony_d10,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.6837867833074369,1.0,harmony_d10,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.4384778991062419,0.5,harmony_d10,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.7661447524638767,1.0,harmony_d10,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.8412940976315182,1.0,harmony_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5463891464427314,0.7,harmony_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.549491800186669,0.7,harmony_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.31911548090157305,0.0,harmony_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.5616181769453945,0.7,harmony_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.4460959084211975,0.4,harmony_d10,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.488584949403851,0.4444444444444444,harmony_d10,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.2800113378684807,0.0,harmony_d10,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.27376254445249937,0.05555555555555555,scvi,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.67517959508049,0.8095238095238095,scvi,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.7060734513512791,1.0,scvi,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.6899768457923543,1.0,scvi,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.814539532425477,1.0,scvi,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.6924521901573975,1.0,scvi,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5155975580946184,0.7,scvi,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.5474048542413081,0.7,scvi,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.3693756282399859,0.25,scvi,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.5332574161828745,0.6,scvi,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.35563420906944104,0.0,scvi,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.5311769810780744,0.6666666666666666,scvi,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.6767687074829931,1.0,scvi,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.3138786616825526,0.1111111111111111,sccobra,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5062757713779374,0.5714285714285714,sccobra,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.731417367978277,1.0,sccobra,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.4795128890717131,0.5,sccobra,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.7445673293887579,1.0,sccobra,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.6614461395728513,1.0,sccobra,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5678027842933984,0.7,sccobra,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.493932110942812,0.6,sccobra,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.32322053399525646,0.125,sccobra,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.474734107346283,0.4,sccobra,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.3964102482667149,0.1,sccobra,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.5079457694566323,0.4444444444444444,sccobra,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.6916553287981859,1.0,sccobra,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.32895624531577927,0.05555555555555555,cellanova_d10,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.45541609618981405,0.5714285714285714,cellanova_d10,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.6621545280629434,0.75,cellanova_d10,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.6084054759856903,0.75,cellanova_d10,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.8300790569655776,1.0,cellanova_d10,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.7784273550619119,1.0,cellanova_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.6131133596312521,0.8,cellanova_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.60272322122349,0.8,cellanova_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.411593208043499,0.125,cellanova_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.6005279472462985,0.7,cellanova_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.40019402969255163,0.2,cellanova_d10,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.6077587398326562,0.7777777777777778,cellanova_d10,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.5884693877551019,1.0,cellanova_d10,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.16385199872150974,0.0,unintegrated_pca,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.48834484213667106,0.47619047619047616,unintegrated_pca,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.6882870278059706,1.0,unintegrated_pca,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.8023317814093218,1.0,unintegrated_pca,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.8832015245465706,1.0,unintegrated_pca,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.622174120561637,1.0,unintegrated_pca,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5117597610775964,0.6,unintegrated_pca,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.5137531619341169,0.5,unintegrated_pca,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.31923226728224097,0.125,unintegrated_pca,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.515690752033316,0.7,unintegrated_pca,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.43567779759385034,0.3,unintegrated_pca,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.6521489101221656,0.7777777777777778,unintegrated_pca,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.8723582766439909,1.0,unintegrated_pca,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.17489373026641605,0.0,harmony,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5011178556343792,0.5238095238095238,harmony,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.7239077037995078,1.0,harmony,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.8079308614736425,1.0,harmony,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.8924840786159909,1.0,harmony,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.7824269259602722,1.0,harmony,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5212949620671192,0.6,harmony,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.5323633960941905,0.5,harmony,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.3287393984181399,0.125,harmony,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.5127827284177147,0.6,harmony,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.4349810212769937,0.3,harmony,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.6452930492903748,0.7777777777777778,harmony,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.8868480725623582,1.0,harmony,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.2463451464087443,0.05555555555555555,cellanova,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.48167941267797626,0.5238095238095238,cellanova,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.7601070614170342,1.0,cellanova,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.6535317178365312,1.0,cellanova,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.8658237721457767,1.0,cellanova,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.7208913832284116,1.0,cellanova,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5370780666193417,0.9,cellanova,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.5291346663076287,0.5,cellanova,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.38635323903039415,0.25,cellanova,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.5654731354599624,0.9,cellanova,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.37519844316473877,0.1,cellanova,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.6286221377628858,0.8888888888888888,cellanova,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.8026530612244898,1.0,cellanova,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.20109497130091838,0.0,reference_d10,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.46857645058767,0.42857142857142855,reference_d10,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.5989214635782018,0.75,reference_d10,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.39440216646099047,0.0,reference_d10,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.813542183933889,1.0,reference_d10,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.6003766791639726,1.0,reference_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5198465987199167,0.7,reference_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.4605778401389949,0.5,reference_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.31490449416811134,0.0,reference_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.5719914332233687,0.7,reference_d10,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.4088850110327959,0.4,reference_d10,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.54433691470252,0.6666666666666666,reference_d10,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.6895918367346938,1.0,reference_d10,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.29465712051757037,0.16666666666666666,reference_d50,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.47013405572107236,0.42857142857142855,reference_d50,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.7604247573227316,1.0,reference_d50,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.7214902521720707,1.0,reference_d50,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.8841875757198339,1.0,reference_d50,all_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.8096561278354127,1.0,reference_d50,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.6460500398939667,0.9,reference_d50,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.5251684669607717,0.6,reference_d50,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.3109358356648152,0.125,reference_d50,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.4944031109334671,0.5,reference_d50,all_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.5063032553910842,0.6,reference_d50,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.6819123563150669,0.8888888888888888,reference_d50,all_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.8185487528344672,1.0,reference_d50,all_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.5001467526391171,0.4904761904761905,unintegrated_pca_d10,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5100327209934029,0.5200000000000001,unintegrated_pca_d10,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.49687877111045253,0.49,unintegrated_pca_d10,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.5020270963439414,0.5,unintegrated_pca_d10,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.4947885677810793,0.49,unintegrated_pca_d10,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.49503063530090124,0.49,unintegrated_pca_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5034429272186015,0.5120000000000001,unintegrated_pca_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.5001515024888447,0.5099999999999999,unintegrated_pca_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.4746163374759905,0.39375,unintegrated_pca_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.49381041050464275,0.47599999999999987,unintegrated_pca_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.48971612522160207,0.46399999999999997,unintegrated_pca_d10,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.5264104005496553,0.5688888888888889,unintegrated_pca_d10,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.4736461422175707,0.48717948717948717,unintegrated_pca_d10,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.5019476986151211,0.5006349206349207,harmony_d10,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5118940495649049,0.5371428571428573,harmony_d10,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.4963242643338512,0.49,harmony_d10,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.5012304420178754,0.5,harmony_d10,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.49467710495072237,0.49,harmony_d10,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.4931741180473697,0.49,harmony_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5039183710944356,0.5060000000000001,harmony_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.4958414371853009,0.5019999999999999,harmony_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.4756592359689817,0.396875,harmony_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.4947398039909872,0.4799999999999999,harmony_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.49006940505308166,0.474,harmony_d10,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.527666390663328,0.5688888888888889,harmony_d10,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.4707573114715971,0.3974358974358974,harmony_d10,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.4988409572257626,0.5084126984126983,scvi,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5078170979399268,0.5114285714285715,scvi,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.49587853097297474,0.49,scvi,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.49620046308415305,0.49,scvi,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.4937092093514906,0.49,scvi,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.496150956196852,0.49,scvi,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.48982294580719554,0.47599999999999987,scvi,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.4933607279687336,0.4799999999999999,scvi,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.5011605817927428,0.528125,scvi,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.4969208996812068,0.5,scvi,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.47196383634920225,0.424,scvi,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.5468022837820637,0.608888888888889,scvi,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.5236534100819813,0.6025641025641025,scvi,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.5110112497616313,0.5134920634920636,sccobra,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5103761588814372,0.5200000000000002,sccobra,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.49537165264043487,0.49,sccobra,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.5004097422185658,0.5,sccobra,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.4951086534122248,0.49,sccobra,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.49677107720854335,0.49,sccobra,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.49616809184980126,0.49399999999999994,sccobra,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.4907511245458197,0.4779999999999999,sccobra,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.4856420704962593,0.45625,sccobra,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.4888438133486224,0.48,sccobra,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.4861358904705391,0.45799999999999996,sccobra,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.5376449093708514,0.6088888888888889,sccobra,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.5329748822605966,0.6025641025641025,sccobra,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.5152864485937001,0.5423809523809525,cellanova_d10,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.49972018921127126,0.4914285714285714,cellanova_d10,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.496756909438741,0.495,cellanova_d10,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.4978318904802866,0.495,cellanova_d10,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.49339841886068847,0.49,cellanova_d10,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.4944314528987617,0.49,cellanova_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5014845973036987,0.52,cellanova_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.5019654527552496,0.5120000000000001,cellanova_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.4894424082643498,0.44375,cellanova_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.5088579485958915,0.5019999999999999,cellanova_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.488988450005663,0.47399999999999987,cellanova_d10,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.5326786193497078,0.5955555555555557,cellanova_d10,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.4929338915053201,0.5128205128205128,cellanova_d10,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.5035317228000569,0.5030158730158728,unintegrated_pca,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5044750679037846,0.5028571428571429,unintegrated_pca,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.49623425944388055,0.49,unintegrated_pca,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.4939533643718137,0.49,unintegrated_pca,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.49233596950906894,0.49,unintegrated_pca,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.4975565175887672,0.49,unintegrated_pca,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.4728075254504918,0.4299999999999999,unintegrated_pca,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.48171643952069937,0.466,unintegrated_pca,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.4740533217239766,0.43125,unintegrated_pca,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.48260908228909405,0.44600000000000006,unintegrated_pca,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.4667665820385839,0.442,unintegrated_pca,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.5530989586502911,0.6000000000000001,unintegrated_pca,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.5520934356648641,0.6025641025641025,unintegrated_pca,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.5026719699971999,0.5023809523809524,harmony,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5056326987553432,0.5057142857142858,harmony,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.4955218459240098,0.49,harmony,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.49384138277052714,0.49,harmony,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.49215031842767987,0.49,harmony,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.4943514614807946,0.49,harmony,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.4730797703477561,0.43799999999999994,harmony,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.475587768997297,0.44,harmony,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.47536087336606236,0.428125,harmony,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.4812594588691651,0.43800000000000017,harmony,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.46690708279030174,0.442,harmony,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.5524412641987901,0.6000000000000001,harmony,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.5512907727193441,0.6025641025641025,harmony,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.5252327521582142,0.5312698412698412,cellanova,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.4944919335452902,0.49238095238095236,cellanova,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.4947978587716596,0.49,cellanova,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.4969293656432697,0.49,cellanova,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.4926835245570845,0.49,cellanova,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.49558217233543195,0.49,cellanova,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.49691930304203313,0.5079999999999998,cellanova,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.4904969548936275,0.4839999999999998,cellanova,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.5097609544286237,0.534375,cellanova,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.4998134757363114,0.49600000000000016,cellanova,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.4857315903868528,0.4579999999999999,cellanova,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.5419613079242412,0.5911111111111113,cellanova,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.527823419966277,0.5128205128205128,cellanova,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.5106973839044446,0.5215873015873015,reference_d10,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5027125692583924,0.5047619047619047,reference_d10,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.4642693083286179,0.435,reference_d10,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.4795719525572468,0.49,reference_d10,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.4687878275666298,0.44,reference_d10,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.477457816878361,0.44,reference_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5204024160604714,0.524,reference_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.49071606967310877,0.4820000000000001,reference_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.4963518495743509,0.49324324324324326,reference_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.5170640849325926,0.5619999999999998,reference_d10,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.5030713477217669,0.5060000000000001,reference_d10,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.5338323969906039,0.5799999999999997,reference_d10,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.5121471088435374,0.53125,reference_d10,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,0.5029898316385344,0.5147619047619049,reference_d50,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.517306056332848,0.5228571428571428,reference_d50,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.4645579918786568,0.44,reference_d50,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.46346947493237595,0.44,reference_d50,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.48230474190151645,0.475,reference_d50,all_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.4845112609847297,0.475,reference_d50,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5187077958484249,0.5719999999999998,reference_d50,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.4802617466945362,0.44599999999999995,reference_d50,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.5047190399814673,0.5101351351351351,reference_d50,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.5194489442060557,0.538,reference_d50,all_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.505662589190729,0.504,reference_d50,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.4890186881216515,0.4977777777777777,reference_d50,all_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,0.5294331065759639,0.53125,reference_d50,all_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,unintegrated_pca_d10,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.2968171296296287,0.0,unintegrated_pca_d10,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.6549729504785686,1.0,unintegrated_pca_d10,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.48461538461538517,1.0,unintegrated_pca_d10,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.6952564809707665,1.0,unintegrated_pca_d10,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.6697425934919865,1.0,unintegrated_pca_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.49352183249821,0.0,unintegrated_pca_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.6833199033037879,1.0,unintegrated_pca_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.3114754098360656,0.0,unintegrated_pca_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.5021258503401362,1.0,unintegrated_pca_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.3502482073910649,0.0,unintegrated_pca_d10,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.4782267048619422,0.0,unintegrated_pca_d10,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,unintegrated_pca_d10,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,harmony_d10,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.2802662037037028,0.0,harmony_d10,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.689637952559301,1.0,harmony_d10,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.608391608391609,1.0,harmony_d10,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.6936017650303363,1.0,harmony_d10,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.7833899951432735,1.0,harmony_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.4950250536864706,0.0,harmony_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.6456822455009407,1.0,harmony_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.29234972677595633,0.0,harmony_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.5165816326530615,1.0,harmony_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.3524544953116385,0.0,harmony_d10,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.47592404710750597,0.0,harmony_d10,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,harmony_d10,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,scvi,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5926504629629622,1.0,scvi,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.6402413649604661,1.0,scvi,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.6764568764568771,1.0,scvi,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.7879205736348591,1.0,scvi,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.6644001942690626,1.0,scvi,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5926270579813883,1.0,scvi,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.5684931506849324,1.0,scvi,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.384153005464481,0.0,scvi,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.3801020408163267,0.0,scvi,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.427468284611142,0.0,scvi,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.5236159186758995,1.0,scvi,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,scvi,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,sccobra,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.3695023148148139,0.0,sccobra,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.6418227215980026,1.0,sccobra,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.5351981351981357,1.0,sccobra,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.7498621070049639,1.0,sccobra,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.5502671199611462,1.0,sccobra,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5011095204008585,0.0,sccobra,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.37140746709642847,0.0,sccobra,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.4256830601092897,0.0,sccobra,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.30272108843537426,0.0,sccobra,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.3028130170987316,0.0,sccobra,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.4851545714967797,0.0,sccobra,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,sccobra,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,cellanova_d10,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.3627893518518509,0.0,cellanova_d10,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.7414481897627967,1.0,cellanova_d10,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.7590909090909095,1.0,cellanova_d10,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.7093215664644233,1.0,cellanova_d10,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.6809130645944633,1.0,cellanova_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5100572655690762,1.0,cellanova_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.6204673650282039,1.0,cellanova_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.47213114754098373,0.0,cellanova_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.4851190476190478,0.0,cellanova_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.38996138996139024,0.0,cellanova_d10,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.4589550011936043,0.0,cellanova_d10,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,cellanova_d10,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,unintegrated_pca,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.2683449074074065,0.0,unintegrated_pca,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.7534332084893884,1.0,unintegrated_pca,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.9235431235431236,1.0,unintegrated_pca,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.8781025923883066,1.0,unintegrated_pca,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.5599805730937347,1.0,unintegrated_pca,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5671796707229774,1.0,unintegrated_pca,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.41572656459844304,0.0,unintegrated_pca,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.3655737704918034,0.0,unintegrated_pca,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.4226190476190478,0.0,unintegrated_pca,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.4043022614451188,0.0,unintegrated_pca,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.627790045356889,1.0,unintegrated_pca,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,unintegrated_pca,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,harmony,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.2723958333333325,0.0,harmony,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.7670411985018728,1.0,harmony,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.9061771561771564,1.0,harmony,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.8825151682294539,1.0,harmony,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.7212238950947062,1.0,harmony,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5745526127415888,1.0,harmony,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.45064464141821203,0.0,harmony,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.35901639344262304,0.0,harmony,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.42006802721088454,0.0,harmony,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.40319911748483206,0.0,harmony,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.6240351714808647,1.0,harmony,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,harmony,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,cellanova,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.3751157407407397,0.0,cellanova,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.7832292967124429,1.0,cellanova,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.7808857808857812,1.0,cellanova,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.8168781025923882,1.0,cellanova,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.6464303059737736,1.0,cellanova,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5506442376521111,1.0,cellanova,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.4039081385979058,0.0,cellanova,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.3278688524590165,0.0,cellanova,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.4387755102040818,0.0,cellanova,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.3976833976833979,0.0,cellanova,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.5059829314872307,1.0,cellanova,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,cellanova,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,reference_d10,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.31608796296296204,0.0,reference_d10,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.6829379941739493,1.0,reference_d10,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.46666666666666723,0.0,reference_d10,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.8047435190292331,1.0,reference_d10,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.5944633317144246,1.0,reference_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5112741589119537,1.0,reference_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.388463604619931,0.0,reference_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.38087431693989077,0.0,reference_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.4757653061224492,0.0,reference_d10,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.2972972972972976,0.0,reference_d10,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.48275493355614146,0.0,reference_d10,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,reference_d10,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,reference_d50,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.3794560185185176,0.0,reference_d50,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.8310029130253851,1.0,reference_d50,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.8270396270396273,1.0,reference_d50,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.87865416436845,1.0,reference_d50,test_donors,none
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.6988829528897522,1.0,reference_d50,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.6375089477451678,1.0,reference_d50,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.5218909481600869,1.0,reference_d50,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.38032786885245906,0.0,reference_d50,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.38307823129251717,0.0,reference_d50,test_donors,none
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.5074462217319363,1.0,reference_d50,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.6142923927747292,1.0,reference_d50,test_donors,none
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,reference_d50,test_donors,none
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,unintegrated_pca_d10,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5214010141093477,0.5714285714285714,unintegrated_pca_d10,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.495303849985498,0.48484848484848486,unintegrated_pca_d10,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.5004662004662006,0.48484848484848486,unintegrated_pca_d10,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.49408313694027983,0.48484848484848486,unintegrated_pca_d10,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.4948562850456974,0.48484848484848486,unintegrated_pca_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.49777162242071543,0.34782608695652173,unintegrated_pca_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.48710425206413704,0.5217391304347826,unintegrated_pca_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.4460057246942493,0.3333333333333333,unintegrated_pca_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.4453748890860691,0.34782608695652173,unintegrated_pca_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.44986690328305223,0.391304347826087,unintegrated_pca_d10,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.49191956115222374,0.375,unintegrated_pca_d10,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,unintegrated_pca_d10,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,harmony_d10,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5212604717813052,0.5714285714285714,harmony_d10,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.49425339537699087,0.48484848484848486,harmony_d10,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.49671540580631507,0.48484848484848486,harmony_d10,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.49413327984756555,0.48484848484848486,harmony_d10,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.49141242438959776,0.48484848484848486,harmony_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.497273660950484,0.34782608695652173,harmony_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.4728012705975778,0.43478260869565216,harmony_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.44558938329430137,0.3333333333333333,harmony_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.44698314108251996,0.34782608695652173,harmony_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.4524808748411232,0.391304347826087,harmony_d10,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.4917507783281607,0.375,harmony_d10,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,harmony_d10,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,scvi,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5496527777777779,0.5714285714285714,scvi,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.4957502616678646,0.48484848484848486,scvi,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.4946528219255493,0.48484848484848486,scvi,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.49127513413227697,0.48484848484848486,scvi,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.4950181759312405,0.48484848484848486,scvi,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5164467336839814,0.6956521739130435,scvi,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.4970103586401802,0.5217391304347826,scvi,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.5018475149622692,0.6190476190476191,scvi,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.45397071872227157,0.34782608695652173,scvi,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.4568215065109475,0.391304347826087,scvi,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.49188795970266,0.5,scvi,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,scvi,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,sccobra,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.54001598324515,0.5714285714285714,sccobra,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.49570234176975747,0.48484848484848486,sccobra,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.4989333898424808,0.48484848484848486,sccobra,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.4924284209998495,0.48484848484848486,sccobra,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.4984767539405714,0.48484848484848486,sccobra,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.48033752450904116,0.391304347826087,sccobra,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.4646118721461186,0.43478260869565216,sccobra,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.4565183450429352,0.38095238095238093,sccobra,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.4322315882874888,0.34782608695652173,sccobra,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.45408762800067143,0.391304347826087,sccobra,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.49517254184239107,0.375,sccobra,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,sccobra,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,cellanova_d10,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.47663414902998275,0.47619047619047616,cellanova_d10,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.4926833881890062,0.48484848484848486,cellanova_d10,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.4921487603305785,0.48484848484848486,cellanova_d10,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.4936569222283508,0.48484848484848486,cellanova_d10,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.4945177859213799,0.48484848484848486,cellanova_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5022034795057733,0.5652173913043478,cellanova_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.5047063494844036,0.5217391304347826,cellanova_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.48654696851418155,0.38095238095238093,cellanova_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.48637607216799755,0.391304347826087,cellanova_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.4760545816446438,0.391304347826087,cellanova_d10,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.49861285178111964,0.375,cellanova_d10,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,cellanova_d10,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,unintegrated_pca,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5607997134038801,0.5714285714285714,unintegrated_pca,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.4923202058033519,0.48484848484848486,unintegrated_pca,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.48716535989263265,0.48484848484848486,unintegrated_pca,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.48854234568520294,0.48484848484848486,unintegrated_pca,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.4981824068759474,0.48484848484848486,unintegrated_pca,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.48266004792879164,0.391304347826087,unintegrated_pca,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.4801498324165877,0.5217391304347826,unintegrated_pca,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.41290658339838665,0.3333333333333333,unintegrated_pca,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.4384057971014493,0.391304347826087,unintegrated_pca,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.4390512961941533,0.391304347826087,unintegrated_pca,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.5578169760085935,0.7083333333333334,unintegrated_pca,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,unintegrated_pca,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,harmony,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5564732142857143,0.5714285714285714,harmony,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.49190784246964026,0.48484848484848486,harmony,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.487691601327965,0.48484848484848486,harmony,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.48840863126577416,0.48484848484848486,harmony,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.49329624560319074,0.48484848484848486,harmony,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.48448850020229706,0.391304347826087,harmony,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.4726757290170385,0.5217391304347826,harmony,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.4142596929482176,0.3333333333333333,harmony,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.44165927240461395,0.391304347826087,harmony,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.4378522266721024,0.391304347826087,harmony,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.5597574086231131,0.7083333333333334,harmony,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,harmony,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,cellanova,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5099867724867726,0.5714285714285714,cellanova,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.4914172940390169,0.48484848484848486,cellanova,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.4914883096701279,0.48484848484848486,cellanova,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.49039763325477603,0.48484848484848486,cellanova,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.49556271800079477,0.48484848484848486,cellanova,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5102191030469019,0.6956521739130435,cellanova,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.49023403286269823,0.5217391304347826,cellanova,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.5049700754618786,0.42857142857142855,cellanova,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.4621598639455781,0.30434782608695654,cellanova,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.45981918031607466,0.391304347826087,cellanova,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.48756788613034097,0.5,cellanova,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,cellanova,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,reference_d10,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5427827380952382,0.6190476190476191,reference_d10,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.4695103343043418,0.4166666666666667,reference_d10,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.5055555555555553,0.5833333333333334,reference_d10,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.44920941349512805,0.4166666666666667,reference_d10,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.48425611138092933,0.4166666666666667,reference_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5050575408843129,0.5384615384615384,reference_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.49340895473046953,0.4230769230769231,reference_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.5105263157894736,0.631578947368421,reference_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.5215037938252224,0.6153846153846154,reference_d10,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.5007000721286434,0.5384615384615384,reference_d10,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.5004095095741371,0.5454545454545454,reference_d10,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,reference_d10,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,722,9,,,reference_d50,test_donors,shuffled
+Belote_Torres_NatureCellBiology_2021,Melanocytes,2303,10,0.5301477072310407,0.5238095238095238,reference_d50,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,741,4,0.44483284782910254,0.4166666666666667,reference_d50,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,338,4,0.4454933954933955,0.4166666666666667,reference_d50,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,242,4,0.43689097260525833,0.4166666666666667,reference_d50,test_donors,shuffled
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,199,4,0.4668528411850413,0.4166666666666667,reference_d50,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,976,7,0.5068759980177304,0.5769230769230769,reference_d50,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,1129,7,0.48828229922105815,0.4230769230769231,reference_d50,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,200,6,0.5239286741443773,0.5789473684210527,reference_d50,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,549,7,0.5270964154892727,0.6153846153846154,reference_d50,test_donors,shuffled
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,344,7,0.531142602571174,0.5384615384615384,reference_d50,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,2569,6,0.48729604772962376,0.45454545454545453,reference_d50,test_donors,shuffled
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,93,4,,,reference_d50,test_donors,shuffled

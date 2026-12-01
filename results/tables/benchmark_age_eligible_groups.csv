@@ -1,0 +1,14 @@
+dataset,cell_type,n_young_donors,n_old_donors
+Belote_Torres_NatureCellBiology_2021,Keratinocytes,3,6
+Belote_Torres_NatureCellBiology_2021,Melanocytes,3,7
+Boldo_Lyko_CommunicationsBiology_2020,Fibroblasts,2,2
+Boldo_Lyko_CommunicationsBiology_2020,Keratinocytes,2,2
+Boldo_Lyko_CommunicationsBiology_2020,Myeloid Cells,2,2
+Boldo_Lyko_CommunicationsBiology_2020,Vascular Endothelial Cells,2,2
+Tabib_Lafyatis_NatureCommunications_2021,Fibroblasts,2,5
+Tabib_Lafyatis_NatureCommunications_2021,Keratinocytes,2,5
+Tabib_Lafyatis_NatureCommunications_2021,Lymphocytes,2,4
+Tabib_Lafyatis_NatureCommunications_2021,Mural Cells,2,5
+Tabib_Lafyatis_NatureCommunications_2021,Vascular Endothelial Cells,2,5
+Zou_Liu_DevelopmentalCell_2021,Keratinocytes,3,3
+Zou_Liu_DevelopmentalCell_2021,Melanocytes,2,2

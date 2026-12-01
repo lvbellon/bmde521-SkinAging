@@ -6,6 +6,7 @@ scvi-tools
 harmonypy==0.0.10   # newer versions need a C++ compiler on Windows
 scikit-learn
 scib-metrics
+umap-learn<0.6   # umap-learn 0.6 breaks kBET in scib-metrics 0.6.2 (numba array-layout error)
 matplotlib
 seaborn
 pydeseq2
