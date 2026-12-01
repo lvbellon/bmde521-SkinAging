@@ -171,6 +171,75 @@ print('median |t| percentile of stress genes:', sg[sg.stress_gene].abs_t_percent
       '| Mann-Whitney p (stress genes higher):', round(mannwhitneyu(sg[sg.stress_gene].t_old_vs_young.abs(),
       sg[~sg.stress_gene].t_old_vs_young.abs().dropna(), alternative='greater').pvalue, 3))
 sg[sg.stress_gene].round(3)""")
+md("""## 11. External real-age test: Gur 2022 fibroblasts
+
+The 4 wide-age datasets have only 2–3 young donors each, so the real-age test above is underpowered (section 7). **Gur et al. 2022** fills this gap:
+
+| Property | Value |
+|---|---|
+| Source | Human dermal fibroblast atlas (Steele et al. 2025, *Nat Immunol*), CELLxGENE dataset `e0df3c48`, author label `Gur_2022`, disease = normal |
+| Donors | **91 healthy donors**, ages 28–75 (30 young < 40, 43 middle, 18 old ≥ 60), **one study** (age not confounded with dataset) |
+| Cells | 15,393 fibroblasts (median 182 per donor), MARS-seq (plate-based, lower depth: median 268 counts per cell vs 1,259 in our data) |
+| Genes | 2,446 of our 3,000 HVG present (the others set to 0) |
+| Independence | Not one of our 25 datasets; **never used for training or tuning** (split = `external`) |
+
+How it was used (`scripts/run_gur_external.py`, `scripts/evaluate_gur.py`):
+
+| Step | What |
+|---|---|
+| 1. Integrate | Gur added as a 26th dataset to the evaluation subset (86,522 cells); every baseline rerun, 10 dimensions |
+| 2. Young / old AUC | Inside Gur: held-out young + old donor pairs (150 random pairs of 30 × 18), balanced weights; shuffled control (10 permutations of donor ages) |
+| 3. Continuous age | All 91 donors: leave-one-donor-out ridge, Spearman(predicted, true age); 200 permutations → p |
+| 4. Gur mixing | Share of the 30 nearest neighbours of Gur cells that come from other datasets |
+| 5. Gur cell type kept | Share of Gur cells whose 30 nearest *non-Gur* neighbours are mostly fibroblasts |
+| Reference | Gur alone, PCA (50 and 10 PCs), no integration |
+
+Before this, a transfer check (`scripts/external_age_gur.py`) showed that Gur's fibroblast age effects agree with those in our datasets (Spearman of gene age effects 0.12, permutation p = 0.008, wide-age datasets), unlike bulk GTEx skin (−0.01, p = 0.55): Gur measures the same kind of age signal.""")
+code("""gur = pd.read_csv(T / 'gur_external.csv').set_index('method')
+GM = METHODS + ['reference_d50', 'reference_d10']
+gur.reindex(GM).rename(index=NAMES)[['cell_auc', 'donor_auc', 'cell_auc_shuffled', 'calibrated_score', 'spearman',
+                                     'spearman_p', 'gur_mixing', 'gur_celltype_kept']].round(3)""")
+md("""### Figure – age signal vs cell identity in the external dataset
+
+x = continuous-age Spearman inside Gur (all 91 donors), y = share of Gur cells next to fibroblasts of other datasets. Grey line = Gur alone (reference, 50 PCs). Good = right **and** top.""")
+code("""fig, ax = plt.subplots(figsize=(5.4, 3.8))
+for m in METHODS:
+    r = gur.loc[m]
+    ax.scatter(r.spearman, r.gur_celltype_kept, s=70, color=COLORS[m], edgecolor='white', linewidth=2, zorder=3)
+    off = {'unintegrated_pca_d10': (-8, 6, 'right'), 'cellanova_d10': (8, 8, 'left'), 'harmony_d10': (8, -18, 'left'),
+           'scvi': (6, -14, 'left'), 'sccobra': (8, -4, 'left')}[m]
+    ax.annotate(f"{NAMES[m]}\\nAUC {r.cell_auc:.2f}", (r.spearman, r.gur_celltype_kept), xytext=off[:2],
+                textcoords='offset points', fontsize=7, ha=off[2])
+ax.axvline(gur.loc['reference_d50', 'spearman'], color=COLORS['reference_d50'], lw=1.5,
+           label='Gur alone (reference, 50 PCs)')
+ax.axvline(gur.loc['reference_d50', 'spearman_null_mean'], color=COLORS['reference_d50'], lw=1, ls='--',
+           label='Permuted ages (mean)')
+ax.set_xlabel('Age signal inside Gur (Spearman, 91 donors)'); ax.set_ylabel('Gur cells next to fibroblasts')
+ax.set_xlim(-0.1, 0.55); ax.set_ylim(-0.05, 1.08)
+ax.legend(fontsize=7, frameon=False, loc='center left')
+ax.set_title('External test: age signal vs cell identity', loc='left')
+fig.tight_layout(); fig.savefig(config.FIG_DIR / 'fig_gur_age_vs_identity.png', dpi=200)""")
+md("""### Findings
+
+| Finding | Evidence |
+|---|---|
+| **The external test has power** | Gur alone: young/old AUC 0.70, donor-level AUC 0.89, Spearman 0.48 (p = 0.005). The 4 wide-age datasets together reach only pooled p ≈ 0.08–0.10 even without integration |
+| **Every integration loses age signal** | All methods below the reference (AUC 0.46–0.59 vs 0.70; Spearman 0.24–0.42 vs 0.48): the over-correction the age module must reduce |
+| **scVI keeps the most age signal with cell identity intact** | Spearman 0.42 (p = 0.005), donor AUC 0.75, 91 % of Gur cells next to fibroblasts; agrees with the simulation (notebook 04) |
+| **scCobra: age signal with broken cell identity** | Highest young/old AUC (0.59, calibrated 0.46), but only 4 % of Gur cells next to fibroblasts: Gur cells are placed beside other cell types. Its age gain cannot count until this is fixed |
+| **CellANOVA** | Keeps continuous age (0.27, p = 0.015) but not the young/old split (AUC 0.46); Gur hardly integrated (1.6 %) |
+| **Gur is hard to integrate** | Mixing ≤ 17.5 % for every method (Harmony best); low-depth MARS-seq |
+
+**Targets for scVI-Age / scCobra-Age:** Gur Spearman above scVI's 0.42 (towards 0.48), with ≥ 90 % of Gur cells next to fibroblasts.
+
+### Caveats
+
+| Caveat | Why it matters |
+|---|---|
+| One external study, fibroblasts only | Tests fibroblast age signal; other cell types are covered by the simulation |
+| MARS-seq, low depth, 554 HVG missing | Technology differs from most of our data; part of the loss vs the reference may be technical |
+| 150 of 540 young × old pairs | Random subset to save time; the continuous-age test uses all donors |
+| Single run per method | No seed variation yet |""")
 nb.cells=C
 nb.metadata['kernelspec']={'name':'skin-main','display_name':'Python (skin-main)','language':'python'}
 nbf.write(nb,'notebooks/03_age_signal_benchmark.ipynb')
