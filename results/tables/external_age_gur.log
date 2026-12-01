@@ -1,0 +1,20 @@
+G. Gur: 91 donors (ages 28-75; median 182 fibroblasts per donor), 2446 of 3000 HVG
+G. age prediction on held-out Gur donors: {'n_donors': 91, 'pearson_r': np.float64(0.628), 'median_abs_error': 8.228}
+G. genes with |t| > 4: 14 | top up: ['CLU', 'SERPINB2', 'DPT', 'CXCL9', 'CP', 'FTH1', 'UBC', 'NFIX', 'CXCL14', 'CXCL10', 'TRIP6', 'RAB13'] | top down: ['LAPTM4A', 'ENPP2', 'COL5A2', 'COL6A3', 'CLEC14A', 'CMC1', 'SPARCL1', 'FIBIN', 'COL3A1', 'IGFBP3', 'COCH', 'DIO2']
+
+T1/T2 summary
+     datasets  n_datasets  n_donors  t1_spearman  t1_null_mean   t1_p  t2_mean_spearman  t2_pooled_p
+wide-age (4)           3        21       0.1214       -0.0001 0.0080            0.3821       0.0630
+all with age           6        35       0.0881        0.0003 0.0379            0.2393       0.1157
+
+T2 per dataset
+     datasets  dataset  n_donors  spearman  null_mean     p
+wide-age (4)    Boldo         5     0.900      0.007 0.026
+wide-age (4)    Tabib        10     0.389     -0.026 0.112
+wide-age (4)      Zou         6    -0.143      0.028 0.657
+all with age    Boldo         5     0.900     -0.003 0.050
+all with age Gaydosik         4     0.400      0.020 0.403
+all with age Reynolds         6     0.290     -0.024 0.281
+all with age  Rindler         4    -0.400     -0.023 0.780
+all with age    Tabib        10     0.389     -0.019 0.154
+all with age      Zou         6    -0.143      0.009 0.647

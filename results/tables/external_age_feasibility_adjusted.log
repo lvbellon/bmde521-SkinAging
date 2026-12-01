@@ -1,0 +1,49 @@
+GTEx sun-exposed (lower leg): 692 samples, 2597 of 3000 HVG
+GTEx not sun-exposed (suprapubic): 604 samples, 2597 of 3000 HVG
+
+Deconvolution: 275 marker genes, 11 cell types
+                                         mean_proportion                                    spearman_with_age                        
+tissue                      not sun-exposed (suprapubic) sun-exposed (lower leg) not sun-exposed (suprapubic) sun-exposed (lower leg)
+cell_type                                                                                                                            
+Fibroblasts                                        0.216                   0.262                       -0.088                   0.133
+Keratinocytes                                      0.396                   0.318                        0.067                  -0.035
+Lymphatic Endothelial Cells                        0.003                   0.003                        0.059                   0.072
+Lymphocytes                                        0.032                   0.031                       -0.084                  -0.125
+Mast Cells                                         0.043                   0.049                       -0.101                  -0.120
+Melanocytes                                        0.023                   0.024                       -0.101                   0.025
+Mural Cells                                        0.072                   0.105                        0.154                   0.062
+Myeloid Cells                                      0.082                   0.080                       -0.083                  -0.131
+Plasma Cells                                       0.004                   0.001                        0.019                   0.067
+Schwann Cells                                      0.024                   0.022                       -0.042                  -0.113
+Vascular Endothelial Cells                         0.105                   0.104                        0.027                  -0.001
+G. unadjusted vs adjusted age t: Spearman 0.753
+        unadjusted  adjusted
+CDKN2A        5.90      5.52
+CD8A          5.37      4.75
+GZMB          4.03      3.53
+CXCL9         5.11      4.84
+TYR          -5.34     -5.13
+MLANA        -4.85     -4.34
+PMEL         -1.94      0.48
+COL1A1        1.18      0.34
+MMP1         -0.84     -1.23
+
+G. GTEx ridge age prediction (held-out donors)
+                       tissue   n  pearson_r  median_abs_error
+     sun-exposed (lower leg) 692      0.710             5.942
+not sun-exposed (suprapubic) 604      0.644             6.847
+G. agreement of gene age effects between the 2 GTEx skin sites: Spearman 0.476
+G. genes with |t| > 4 (mean of sites): 15 of 2597
+
+T1. 128 pseudobulk samples, 38 donors, 17 blocks
+T1. Spearman(GTEx age t, our age t), 2597 genes: 0.009; null mean 0.001, p = 0.4152; top 200 GTEx genes: 0.109
+
+T2. GTEx signature (50 up, 50 down) vs donor age, per dataset
+ dataset  spearman  null_mean     p
+ Belote     0.189     -0.007 0.146
+  Boldo    -0.080     -0.021 0.527
+  Tabib     0.399      0.012 0.032
+    Zou     0.015     -0.011 0.447
+T2. mean Spearman 0.131, pooled p = 0.1693
+top up: ['CDKN2A', 'MMP28', 'CXCL9', 'CD8A', 'TMEM45A', 'FOXQ1', 'SFRP2', 'NKD2', 'PTGDS', 'UTP18', 'SNCG', 'PARP10', 'SYT8', 'ANKRD37', 'SLC2A1'] 
+top down: ['TYR', 'LGI3', 'SSTR2', 'CA14', 'BCAN', 'OCA2', 'MLANA', 'SHISA2', 'TFAP2B', 'SLC6A17', 'SLC1A4', 'CXCL13', 'PAX3', 'PCK1', 'MEDAG']
