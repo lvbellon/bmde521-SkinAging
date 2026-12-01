@@ -46,3 +46,19 @@ def test_shuffled_control_removes_signal():
 def test_calibrated_score():
     assert metrics.calibrated_score(0.5, 0.5, 0.8) == 0.0
     assert metrics.calibrated_score(0.8, 0.5, 0.8) == 1.0
+
+
+def test_exact_permutation_enumerates_all_labellings():
+    from math import comb
+    rng = np.random.default_rng(1)
+    rows = [dict(dataset="D", cell_type=ct, donor_key=f"d{i}", age_group="old" if i < 3 else "young",
+                 age_label_ok=True, split="train") for i in range(7) for ct in ["A", "B"] for _ in range(15)]
+    obs = pd.DataFrame(rows)
+    z = rng.normal(size=(len(obs), 4)) + (obs.age_group == "old").values[:, None]   # real age signal
+    groups = metrics.eligible_groups(obs, ["D"])
+    perm = metrics.exact_permutation(obs, z, groups, "D")
+    assert len(perm) == comb(7, 3) and perm.observed.sum() == 1
+    ob = perm[perm.observed].iloc[0]
+    assert ob.cell_auc > 0.8 and (perm.cell_auc >= ob.cell_auc).mean() <= 2 / len(perm)
+    p = metrics.pooled_permutation_p({"D": perm.cell_auc.values}, {"D": ob.cell_auc}, n=2000)
+    assert p < 0.05

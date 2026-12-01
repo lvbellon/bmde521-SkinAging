@@ -153,6 +153,44 @@ def age_signal(obs: pd.DataFrame, z: np.ndarray, groups: pd.DataFrame, scheme: s
     return pd.DataFrame(rows)
 
 
+def exact_permutation(obs: pd.DataFrame, z: np.ndarray, groups: pd.DataFrame, dataset: str,
+                      scheme: str = "all_donors", seed: int = config.SEED) -> pd.DataFrame:
+    """Exact permutation test for one wide-age dataset: every way to label the same number of its donors 'old'
+    (donor labels permuted jointly over the dataset's cell types, as in the shuffled control).
+    One row per labelling: mean over cell types of cell_auc and donor_auc; `observed` marks the true labels."""
+    import itertools
+    g = groups[groups[BATCH_KEY] == dataset]
+    in_ds = (obs[BATCH_KEY].values == dataset) & obs["age_label_ok"].astype(bool).values
+    donor_age = obs.loc[in_ds].drop_duplicates("donor_key").set_index("donor_key")["age_group"].astype(str)
+    donor_age = donor_age[donor_age.isin(["young", "old"])]
+    true_old = frozenset(donor_age.index[donor_age == "old"])
+    arrays = []
+    for ct in g[LABEL_KEY]:
+        m = in_ds & (obs[LABEL_KEY].astype(str).values == ct)
+        donors = obs["donor_key"].values[m].astype(str)
+        keep = pd.Series(donors).map(pd.Series(donors).value_counts()).values >= MIN_CELLS_PER_DONOR
+        arrays.append((z[m][keep], donors[keep], obs["split"].values[m][keep].astype(str)))
+    rows = []
+    for old in itertools.combinations(sorted(donor_age.index), len(true_old)):
+        res = []
+        for zz, donors, split in arrays:
+            y = np.isin(donors, old).astype(int)
+            res.append(_group_auc(zz, y, donors, split, scheme, seed))
+        cell_auc, donor_auc = np.nanmean(np.array(res, dtype=float), axis=0)
+        rows.append({"cell_auc": cell_auc, "donor_auc": donor_auc, "observed": frozenset(old) == true_old})
+    return pd.DataFrame(rows)
+
+
+def pooled_permutation_p(nulls: dict[str, np.ndarray], observed: dict[str, float], n: int = 100_000,
+                         seed: int = config.SEED) -> float:
+    """p-value of the mean over datasets: datasets are independent, so the null of the mean is built by drawing one
+    labelling per dataset at random. One-sided (age signal = AUC above the null)."""
+    rng = np.random.default_rng(seed)
+    draws = np.mean([rng.choice(v, n) for v in nulls.values()], axis=0)
+    obs_mean = np.mean(list(observed.values()))
+    return float(((draws >= obs_mean - 1e-12).sum() + 1) / (n + 1))
+
+
 def reference_embeddings(adata, datasets: list[str], n_pcs: int = 50) -> dict[str, tuple[np.ndarray, np.ndarray]]:
     """Positive control: PCA of each wide-age dataset alone (no integration needed).
     `adata` = raw counts on the 3,000 HVG. Returns {dataset: (embedding, cell names)}."""
