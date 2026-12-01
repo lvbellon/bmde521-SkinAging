@@ -8,7 +8,7 @@
 | Gur cell type | share of Gur cells whose 30 nearest NON-Gur neighbours are mostly fibroblasts (cell type kept) |
 Reference: Gur alone, PCA (50 and 10 PCs) of log-normalized counts, no integration.
 Output: results/tables/gur_external.csv
-Usage: python scripts/evaluate_gur.py [--n-pairs 150] [--n-perm 200]
+Usage: python scripts/evaluate_gur.py [--n-pairs 150] [--n-perm 200] [--methods ...] [--out file.csv] [--no-reference]
 """
 import argparse
 import sys
@@ -49,6 +49,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-pairs", type=int, default=150)
     ap.add_argument("--n-perm", type=int, default=200)
+    ap.add_argument("--methods", nargs="*", default=METHODS)
+    ap.add_argument("--out", default="gur_external.csv")
+    ap.add_argument("--no-reference", action="store_true")
     args = ap.parse_args()
     rng = np.random.default_rng(config.SEED)
     adata = ad.read_h5ad(DATA)
@@ -72,11 +75,12 @@ def main():
         shuffles.append((s, list(dict.fromkeys(sp))))
 
     embs = {}
-    for m in METHODS:
+    for m in args.methods:
         f = EMB / f"{m}.npy"
         if f.exists():
             embs[m] = pd.DataFrame(np.load(f), index=np.load(EMB / f"{m}.obs_names.npy")).reindex(obs.index).values
-    ref = {f"reference_d{d}": metrics.reference_embeddings(adata, [GUR], n_pcs=d)[GUR] for d in (50, 10)}
+    ref = {} if args.no_reference else {f"reference_d{d}": metrics.reference_embeddings(adata, [GUR], n_pcs=d)[GUR]
+                                         for d in (50, 10)}
 
     rows = []
     for name in list(embs) + list(ref):
@@ -105,9 +109,10 @@ def main():
                          gur_mixing=mixing, gur_celltype_kept=celltype))
         print(pd.DataFrame(rows[-1:]).round(3).to_string(index=False, header=len(rows) == 1), flush=True)
     tab = pd.DataFrame(rows)
-    ref_auc, ref_sh = tab.set_index("method").loc["reference_d50", ["cell_auc", "cell_auc_shuffled"]]
-    tab["calibrated_score"] = (tab.cell_auc - tab.cell_auc_shuffled) / (ref_auc - ref_sh)
-    tab.to_csv(config.TABLE_DIR / "gur_external.csv", index=False)
+    if "reference_d50" in set(tab.method):
+        ref_auc, ref_sh = tab.set_index("method").loc["reference_d50", ["cell_auc", "cell_auc_shuffled"]]
+        tab["calibrated_score"] = (tab.cell_auc - tab.cell_auc_shuffled) / (ref_auc - ref_sh)
+    tab.to_csv(config.TABLE_DIR / args.out, index=False)
     pd.set_option("display.width", 220)
     print("\n", tab.round(3).to_string(index=False))
 
