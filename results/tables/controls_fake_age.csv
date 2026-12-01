@@ -1,0 +1,976 @@
+dataset,age_group,cell_type,method,split,n_donors,cell_auc,donor_auc
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,0,6,0.4886763552289905,0.2222222222222222
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,1,6,0.6187009188115369,0.8888888888888888
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,2,6,0.20608588953012322,0.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,3,6,0.5756220688291097,0.7777777777777778
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,4,6,0.24233112657176686,0.1111111111111111
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,5,6,0.6089536122696565,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,6,6,0.5312582084088614,0.5
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,7,6,0.6744247928951452,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,8,6,0.6187009188115369,0.8888888888888888
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,9,6,0.6325724425950185,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,10,6,0.608953612269657,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,11,6,0.5105097719678153,0.25
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,12,6,0.5763957613899128,0.5555555555555556
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,13,6,0.5278207204088141,0.5
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,14,6,0.47761615285901154,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,15,6,0.6692072826667024,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,16,6,0.6366823448083669,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,17,6,0.365406375763235,0.125
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,18,6,0.5938809596266039,0.75
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,19,6,0.6370788436550255,0.75
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,20,6,0.5455870596770706,0.625
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,21,6,0.5689357697015256,0.4444444444444444
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,22,6,0.5756220688291095,0.7777777777777778
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,23,6,0.47761615285901116,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,24,6,0.5689357697015258,0.4444444444444444
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,25,6,0.5763957613899118,0.5555555555555556
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,26,6,0.45869186336508627,0.25
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,27,6,0.20608588953012305,0.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,28,6,0.24233112657176634,0.1111111111111111
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,unintegrated_pca_d10,29,6,0.6366823448083678,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,0,6,0.4954686723188348,0.2222222222222222
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,1,6,0.6342576353980545,0.8888888888888888
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,2,6,0.20281502411494967,0.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,3,6,0.5601045960878667,0.5555555555555556
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,4,6,0.24996010341609015,0.1111111111111111
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,5,6,0.6269965626678909,0.8888888888888888
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,6,6,0.4669977839964365,0.5
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,7,6,0.6398986790128351,0.875
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,8,6,0.6342576353980545,0.8888888888888888
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,9,6,0.5720237599068527,0.625
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,10,6,0.6269965626678914,0.8888888888888888
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,11,6,0.4898756341782178,0.25
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,12,6,0.6119977814260393,0.8888888888888888
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,13,6,0.5176877993740175,0.5
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,14,6,0.5147539632485189,0.4444444444444444
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,15,6,0.7265101829432341,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,16,6,0.5905173149704033,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,17,6,0.4179742508679557,0.125
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,18,6,0.597191393815407,0.875
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,19,6,0.6940005955609992,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,20,6,0.5787452119163862,0.75
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,21,6,0.5131283463513525,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,22,6,0.5601045960878664,0.5555555555555556
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,23,6,0.5147539632485184,0.4444444444444444
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,24,6,0.513128346351353,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,25,6,0.6119977814260384,0.8888888888888888
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,26,6,0.41653356983557854,0.25
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,27,6,0.20281502411494945,0.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,28,6,0.24996010341608954,0.1111111111111111
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,harmony_d10,29,6,0.5905173149704043,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,0,6,0.7765424310985858,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,1,6,0.48805921382984496,0.4444444444444444
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,2,6,0.36464982746600144,0.2222222222222222
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,3,6,0.5039605451371032,0.4444444444444444
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,4,6,0.3370474985434612,0.1111111111111111
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,5,6,0.5780349447124167,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,6,6,0.7296699519707854,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,7,6,0.6820869532395091,0.875
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,8,6,0.48805921382984496,0.4444444444444444
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,9,6,0.8024919326503102,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,10,6,0.5780349447124171,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,11,6,0.32919160561943234,0.125
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,12,6,0.488729715319661,0.4444444444444444
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,13,6,0.5229505721018917,0.5
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,14,6,0.169429906588509,0.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,15,6,0.739726132258961,0.875
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,16,6,0.6779293010224438,0.8888888888888888
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,17,6,0.2899681653612946,0.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,18,6,0.5168426884662055,0.375
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,19,6,0.32643011060433563,0.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,20,6,0.5057590572526127,0.5
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,21,6,0.6156166162819737,0.7777777777777778
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,22,6,0.5039605451371026,0.4444444444444444
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,23,6,0.16942990658850865,0.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,24,6,0.6156166162819742,0.7777777777777778
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,25,6,0.48872971531966,0.4444444444444444
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,26,6,0.25559757087979235,0.125
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,27,6,0.36464982746600105,0.2222222222222222
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,28,6,0.3370474985434603,0.1111111111111111
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,scvi,29,6,0.6779293010224445,0.8888888888888888
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,0,6,0.6244254728802292,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,1,6,0.4322926166070832,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,2,6,0.21153066868396797,0.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,3,6,0.626108994386966,0.8888888888888888
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,4,6,0.35559377922252133,0.2222222222222222
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,5,6,0.6045794058346925,0.5555555555555556
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,6,6,0.5151771146747113,0.5
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,7,6,0.7319631403343957,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,8,6,0.4322926166070833,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,9,6,0.7734395779397866,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,10,6,0.6045794058346929,0.5555555555555556
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,11,6,0.5059631202670931,0.625
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,12,6,0.5329470899424233,0.4444444444444444
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,13,6,0.3783060683376185,0.125
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,14,6,0.32195235638017383,0.1111111111111111
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,15,6,0.7141486332182223,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,16,6,0.6898879988055989,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,17,6,0.29983883064015665,0.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,18,6,0.5220935216110469,0.75
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,19,6,0.3926974311227377,0.125
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,20,6,0.49899588466981953,0.5
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,21,6,0.6006816172563447,0.7777777777777778
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,22,6,0.6261089943869655,0.8888888888888888
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,23,6,0.3219523563801734,0.1111111111111111
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,24,6,0.600681617256345,0.7777777777777778
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,25,6,0.5329470899424223,0.4444444444444444
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,26,6,0.48843113176856706,0.5
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,27,6,0.2115306686839677,0.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,28,6,0.35559377922252045,0.2222222222222222
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,sccobra,29,6,0.6898879988055998,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,0,6,0.5208949377962626,0.7777777777777778
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,1,6,0.5025660379098521,0.5555555555555556
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,2,6,0.47445321477628355,0.4444444444444444
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,3,6,0.3057812953230925,0.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,4,6,0.48336565150314165,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,5,6,0.5274356486443175,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,6,6,0.4493707998694523,0.375
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,7,6,0.4770519498361532,0.25
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,8,6,0.5025660379098522,0.5555555555555556
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,9,6,0.42502976282359467,0.25
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,10,6,0.5274356486443179,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,11,6,0.5113080353008106,0.5
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,12,6,0.7462792015913461,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,13,6,0.36392295515656137,0.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,14,6,0.5987920188537205,0.8888888888888888
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,15,6,0.616181404005522,0.875
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,16,6,0.4033395781276361,0.2222222222222222
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,17,6,0.6685080183627898,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,18,6,0.5702225635553846,0.625
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,19,6,0.6362149402380817,0.875
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,20,6,0.5311214190995774,0.625
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,21,6,0.43709241547434846,0.1111111111111111
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,22,6,0.30578129532309195,0.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,23,6,0.5987920188537201,0.8888888888888888
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,24,6,0.4370924154743489,0.1111111111111111
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,25,6,0.7462792015913452,1.0
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,26,6,0.45660899863634774,0.375
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,27,6,0.47445321477628316,0.4444444444444444
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,28,6,0.48336565150314065,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Keratinocytes,cellanova_d10,29,6,0.403339578127637,0.2222222222222222
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,0,7,0.3366277802270982,0.16666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,1,7,0.4934598619549973,0.5
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,2,7,0.33802053195438636,0.08333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,3,7,0.6887925727411601,0.8333333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,4,7,0.2857177267329892,0.0
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,5,7,0.5453826855480921,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,6,7,0.41665316394456847,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,7,7,0.655216698823373,0.9166666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,8,7,0.37618309396506744,0.16666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,9,7,0.32037463329999194,0.08333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,10,7,0.502468029980432,0.5
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,11,7,0.34267788509822844,0.08333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,12,7,0.6419024720819446,0.9166666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,13,7,0.34677616066701705,0.25
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,14,7,0.4792448288114603,0.4166666666666667
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,15,7,0.7114872006828085,0.9166666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,16,7,0.5357194985772044,0.5833333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,17,7,0.4282597132195995,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,18,7,0.5339357571430327,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,19,7,0.6224110031234916,0.8333333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,20,7,0.46983964144986334,0.4166666666666667
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,21,7,0.41819974782249497,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,22,7,0.7223448738215607,1.0
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,23,7,0.6394324371000203,0.9166666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,24,7,0.5442509431763459,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,25,7,0.6653906482807034,0.8333333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,26,7,0.6430821961867127,0.75
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,27,7,0.27719536532522765,0.0
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,28,7,0.478949267104356,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,unintegrated_pca_d10,29,7,0.47882823430868887,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,0,7,0.3495688386387789,0.16666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,1,7,0.49126329425095033,0.5
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,2,7,0.36058794500127284,0.08333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,3,7,0.6775883457206638,0.8333333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,4,7,0.2767784079345946,0.0
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,5,7,0.5196596909787067,0.5
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,6,7,0.43715029657613447,0.4166666666666667
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,7,7,0.6446164414161467,0.9166666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,8,7,0.36559521293303354,0.16666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,9,7,0.30584366542636937,0.08333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,10,7,0.487797934072687,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,11,7,0.3387452526248757,0.16666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,12,7,0.6320111644029428,0.9166666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,13,7,0.3401357111844923,0.08333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,14,7,0.48865169777687667,0.5
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,15,7,0.7161634629303885,0.9166666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,16,7,0.5464085507250925,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,17,7,0.44441273521863156,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,18,7,0.5320828703072978,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,19,7,0.6123970063491997,0.75
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,20,7,0.48234701321141954,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,21,7,0.42219660368922457,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,22,7,0.7211252735576315,1.0
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,23,7,0.6427818313736308,0.9166666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,24,7,0.5382468778594133,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,25,7,0.6625279366258671,0.8333333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,26,7,0.653567664522335,0.8333333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,27,7,0.2902044423781142,0.0
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,28,7,0.4658041887643531,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,harmony_d10,29,7,0.4985581515806719,0.5
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,0,7,0.4671801795262103,0.4166666666666667
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,1,7,0.520548343439981,0.5833333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,2,7,0.2712672290401857,0.16666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,3,7,0.6267094685037218,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,4,7,0.24709033529396843,0.25
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,5,7,0.29331929140868174,0.08333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,6,7,0.6976294915734559,0.8333333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,7,7,0.6916522396652196,0.8333333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,8,7,0.2173665246886677,0.0
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,9,7,0.43841312793550563,0.4166666666666667
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,10,7,0.6618462395350021,0.5833333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,11,7,0.4832879998351447,0.5833333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,12,7,0.5710942234103104,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,13,7,0.45002953673402146,0.4166666666666667
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,14,7,0.21433971070727384,0.08333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,15,7,0.9016684600050157,1.0
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,16,7,0.5303220128977878,0.5833333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,17,7,0.5446736477133228,0.5
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,18,7,0.38587205953977693,0.25
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,19,7,0.3592757257632479,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,20,7,0.2477548426557066,0.08333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,21,7,0.6527021459086838,0.75
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,22,7,0.8245012312006659,1.0
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,23,7,0.39773025868166406,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,24,7,0.6620790179910423,0.9166666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,25,7,0.7190729156987338,0.8333333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,26,7,0.5809949220119862,0.5833333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,27,7,0.3584689890545889,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,28,7,0.21842170483889822,0.16666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,scvi,29,7,0.6604108224438194,0.8333333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,0,7,0.5434668000942177,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,1,7,0.6016790864144133,0.75
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,2,7,0.28370444170676545,0.08333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,3,7,0.6942096725191357,0.9166666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,4,7,0.343191003776479,0.25
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,5,7,0.5164108412690568,0.5
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,6,7,0.5591931711973562,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,7,7,0.5371841981429373,0.5
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,8,7,0.4013953731289655,0.25
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,9,7,0.3238731190657849,0.16666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,10,7,0.6068597400520575,0.75
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,11,7,0.4004986800782783,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,12,7,0.5303094684432613,0.5833333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,13,7,0.3399325794819395,0.16666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,14,7,0.49738478407102343,0.4166666666666667
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,15,7,0.7719739674888664,1.0
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,16,7,0.27061770807366553,0.0
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,17,7,0.4636399555627532,0.4166666666666667
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,18,7,0.2836761811104863,0.0
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,19,7,0.560686787398014,0.5833333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,20,7,0.6079320745389613,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,21,7,0.4525731893823057,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,22,7,0.7735999505370955,1.0
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,23,7,0.6150994610046104,0.8333333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,24,7,0.4484816316775646,0.4166666666666667
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,25,7,0.6257006780346088,0.8333333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,26,7,0.6243398356191737,0.75
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,27,7,0.36063824894527285,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,28,7,0.3624058534901624,0.16666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,sccobra,29,7,0.33243471181319884,0.16666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,0,7,0.5137885474443383,0.5
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,1,7,0.5785123426370107,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,2,7,0.3781566495319108,0.08333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,3,7,0.6047239923187262,0.8333333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,4,7,0.32326606968036065,0.0
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,5,7,0.6118660011519044,1.0
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,6,7,0.6017511857937595,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,7,7,0.6147860876908765,0.75
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,8,7,0.3541000101573184,0.08333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,9,7,0.5053249160589429,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,10,7,0.5015891258563864,0.4166666666666667
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,11,7,0.3321327783922015,0.0
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,12,7,0.6154255496556521,0.9166666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,13,7,0.38273920113313475,0.08333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,14,7,0.38825617427131404,0.16666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,15,7,0.5685643427529059,0.5833333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,16,7,0.3801694517138734,0.25
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,17,7,0.39850866535011226,0.25
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,18,7,0.37253110207372914,0.16666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,19,7,0.646962387016519,1.0
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,20,7,0.4386253326467968,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,21,7,0.4145828640398493,0.3333333333333333
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,22,7,0.5606380308029784,0.5833333333333334
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,23,7,0.6193190855509706,0.75
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,24,7,0.54252652220038,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,25,7,0.4938256166021602,0.5
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,26,7,0.4636267433233671,0.4166666666666667
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,27,7,0.5365509548689024,0.6666666666666666
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,28,7,0.5427756758476598,0.5
+Belote_Torres_NatureCellBiology_2021,old,Melanocytes,cellanova_d10,29,7,0.48013303945897007,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,0,10,0.6065898528476444,0.76
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,1,10,0.5032636884064942,0.56
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,2,10,0.5806361595091012,0.68
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,3,10,0.45721945039105516,0.44
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,4,10,0.44072359219067214,0.32
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,5,10,0.6142838686906014,0.84
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,6,10,0.6506621816344801,0.96
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,7,10,0.5669871779861108,0.8
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,8,10,0.37847565245513204,0.12
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,9,10,0.5378807960756778,0.6
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,10,10,0.38190777391060016,0.24
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,11,10,0.5095836706699051,0.44
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,12,10,0.6156950498721758,0.84
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,13,10,0.3673677506267912,0.24
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,14,10,0.5787591618985577,0.64
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,15,10,0.5601896678204876,0.6
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,16,10,0.6452326516298144,0.92
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,17,10,0.38203431040537217,0.16
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,18,10,0.2813565908633614,0.08
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,19,10,0.20904036219975144,0.0
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,20,10,0.48832942230209,0.52
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,21,10,0.5470290992677477,0.56
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,22,10,0.45813081509873266,0.36
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,23,10,0.47637474091944493,0.36
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,24,10,0.3848683809360096,0.16
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,25,10,0.6160402088699811,0.84
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,26,10,0.6121868554303499,0.76
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,27,10,0.2785188233227465,0.04
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,28,10,0.2156942821181143,0.0
+Ji_Khavari_Cell_2020,old,Keratinocytes,unintegrated_pca_d10,29,10,0.3270132107872634,0.08
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,0,10,0.6097430437727214,0.8
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,1,10,0.5075833225337409,0.56
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,2,10,0.599241727484111,0.72
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,3,10,0.4484754508691001,0.36
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,4,10,0.4380350209524556,0.24
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,5,10,0.6380447282504038,0.88
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,6,10,0.6388883593738872,0.92
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,7,10,0.5657440314113914,0.8
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,8,10,0.4090256486556006,0.2
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,9,10,0.5462159970363033,0.52
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,10,10,0.38806904667311687,0.24
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,11,10,0.5313534291580414,0.52
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,12,10,0.6065033026157927,0.84
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,13,10,0.3670225440565209,0.2
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,14,10,0.5573676124020985,0.64
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,15,10,0.5906655988412415,0.72
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,16,10,0.6321753665716298,0.84
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,17,10,0.42345063178959647,0.2
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,18,10,0.2825390659443968,0.08
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,19,10,0.23211166419401072,0.0
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,20,10,0.5025486828954405,0.52
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,21,10,0.519330271827808,0.52
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,22,10,0.4662823523460989,0.36
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,23,10,0.4435281462831054,0.36
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,24,10,0.3906507867278671,0.12
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,25,10,0.6076183197107603,0.8
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,26,10,0.6219929722206993,0.72
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,27,10,0.29399571514406014,0.04
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,28,10,0.25232777642569,0.0
+Ji_Khavari_Cell_2020,old,Keratinocytes,harmony_d10,29,10,0.34173163984311716,0.04
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,0,10,0.5266457988073242,0.56
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,1,10,0.5896897649819887,0.68
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,2,10,0.47672779992461306,0.4
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,3,10,0.49160279555087544,0.32
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,4,10,0.3481459554905587,0.24
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,5,10,0.6863235491362321,0.76
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,6,10,0.5753159074694572,0.68
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,7,10,0.5297299358345462,0.56
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,8,10,0.5592972097543083,0.6
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,9,10,0.3239548074083634,0.12
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,10,10,0.3610222710155417,0.24
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,11,10,0.5541741184969414,0.6
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,12,10,0.5614491757934745,0.6
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,13,10,0.575792515697355,0.6
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,14,10,0.5627508105551662,0.6
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,15,10,0.6081847846702044,0.68
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,16,10,0.5050250625016636,0.52
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,17,10,0.33723950372543227,0.12
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,18,10,0.3489413982071576,0.24
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,19,10,0.4690374736136031,0.44
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,20,10,0.6144304031470114,0.8
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,21,10,0.5005931659527673,0.48
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,22,10,0.4093143682473938,0.32
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,23,10,0.5911170705380663,0.72
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,24,10,0.44921890757641336,0.44
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,25,10,0.4748915172312872,0.32
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,26,10,0.5030527865546689,0.4
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,27,10,0.37591697679956426,0.36
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,28,10,0.20097751731560454,0.0
+Ji_Khavari_Cell_2020,old,Keratinocytes,scvi,29,10,0.3305721020834106,0.12
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,0,10,0.43381454682709525,0.32
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,1,10,0.40693831605791275,0.32
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,2,10,0.43761562707221807,0.32
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,3,10,0.5445513663334112,0.56
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,4,10,0.45430694982428543,0.4
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,5,10,0.530984071289613,0.48
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,6,10,0.5922884222727125,0.68
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,7,10,0.5216208305910106,0.56
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,8,10,0.3379642421948411,0.16
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,9,10,0.441912339448937,0.36
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,10,10,0.30192895040900103,0.16
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,11,10,0.4299776476716863,0.4
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,12,10,0.5837739239958745,0.6
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,13,10,0.3845181954829424,0.32
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,14,10,0.6303074698968407,0.68
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,15,10,0.40908479948388177,0.28
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,16,10,0.6212788237699525,0.76
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,17,10,0.22207426958582796,0.04
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,18,10,0.39609185300314714,0.28
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,19,10,0.3714987353082745,0.2
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,20,10,0.2644065147622492,0.04
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,21,10,0.6382596048855007,0.76
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,22,10,0.4733305529064409,0.4
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,23,10,0.6199654468421417,0.76
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,24,10,0.5031661149425015,0.48
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,25,10,0.6311630466170239,0.84
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,26,10,0.5212567653353534,0.56
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,27,10,0.32263644601341857,0.16
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,28,10,0.13991259390895183,0.0
+Ji_Khavari_Cell_2020,old,Keratinocytes,sccobra,29,10,0.3215111895935639,0.12
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,0,10,0.5319308245927696,0.44
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,1,10,0.5919125530578607,0.84
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,2,10,0.5875819880116332,0.84
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,3,10,0.38287413008106186,0.12
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,4,10,0.3283344280667198,0.04
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,5,10,0.5670794900840758,0.68
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,6,10,0.4723551531928731,0.28
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,7,10,0.5649933647306633,0.68
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,8,10,0.5495835145481931,0.6
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,9,10,0.5950194465152343,0.88
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,10,10,0.46376524897453736,0.32
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,11,10,0.5777996161567797,0.64
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,12,10,0.585634503112383,0.76
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,13,10,0.41804181122687295,0.28
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,14,10,0.36986040317933727,0.2
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,15,10,0.5866564554710799,0.72
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,16,10,0.5845878509667145,0.8
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,17,10,0.39386222964667406,0.2
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,18,10,0.31380676653962325,0.0
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,19,10,0.3999989637753318,0.24
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,20,10,0.5531963591436524,0.48
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,21,10,0.5411842905731323,0.6
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,22,10,0.5857475579204509,0.76
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,23,10,0.4591830125807391,0.4
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,24,10,0.5288047502008065,0.52
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,25,10,0.5994008386705761,0.88
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,26,10,0.5795395691001566,0.76
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,27,10,0.4181484389910331,0.28
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,28,10,0.44391464193412034,0.32
+Ji_Khavari_Cell_2020,old,Keratinocytes,cellanova_d10,29,10,0.3909975510653512,0.16
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,0,5,0.14504144229753974,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,1,5,0.6522128955055784,0.6666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,3,5,0.9416393275713834,1.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,4,5,0.25430644171933375,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,5,5,0.664306831380002,0.8333333333333334
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,6,5,0.14504144229753999,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,7,5,0.3612024299742071,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,8,5,0.4082893393869002,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,10,5,0.1840047438043955,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,11,5,0.14504144229753974,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,12,5,0.6522128955055785,0.6666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,13,5,0.4503776566058795,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,14,5,0.25430644171933364,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,15,5,0.6643068313800022,0.8333333333333334
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,17,5,0.25430644171933364,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,18,5,0.1840047438043955,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,20,5,0.40828933938690054,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,21,5,0.9416393275713834,1.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,22,5,0.6643068313800022,0.8333333333333334
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,23,5,0.3612024299742071,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,24,5,0.40828933938690054,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,28,5,0.25430644171933375,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,unintegrated_pca_d10,29,5,0.3612024299742071,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,0,5,0.1652131066765212,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,1,5,0.6747549537183684,0.6666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,3,5,0.944543870763383,1.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,4,5,0.24582057508886782,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,5,5,0.6471782282757892,0.8333333333333334
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,6,5,0.16521310667652142,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,7,5,0.3515613451589063,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,8,5,0.4181387041143137,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,10,5,0.16194391651708737,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,11,5,0.1652131066765212,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,12,5,0.6747549537183685,0.6666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,13,5,0.4478363777144263,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,14,5,0.2458205750888677,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,15,5,0.6471782282757894,0.8333333333333334
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,17,5,0.2458205750888677,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,18,5,0.16194391651708737,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,20,5,0.41813870411431403,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,21,5,0.944543870763383,1.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,22,5,0.6471782282757894,0.8333333333333334
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,23,5,0.3515613451589063,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,24,5,0.41813870411431403,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,28,5,0.24582057508886782,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,harmony_d10,29,5,0.3515613451589063,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,0,5,0.14502384471896654,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,1,5,0.6721601907577517,0.8333333333333334
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,3,5,0.8756609147724131,1.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,4,5,0.4583782071586951,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,5,5,0.509648752331679,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,6,5,0.14502384471896676,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,7,5,0.3358582087676165,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,8,5,0.3268085911378592,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,10,5,0.23167639561367795,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,11,5,0.14502384471896654,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,12,5,0.6721601907577518,0.8333333333333334
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,13,5,0.5283496362329113,0.6666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,14,5,0.4583782071586949,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,15,5,0.5096487523316794,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,17,5,0.4583782071586949,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,18,5,0.23167639561367795,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,20,5,0.32680859113785965,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,21,5,0.8756609147724131,1.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,22,5,0.5096487523316794,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,23,5,0.3358582087676165,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,24,5,0.32680859113785965,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,28,5,0.4583782071586951,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,scvi,29,5,0.3358582087676165,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,0,5,0.16660683489951772,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,1,5,0.6606421356421356,0.8333333333333334
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,3,5,0.8960895037985631,1.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,4,5,0.37357113946835213,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,5,5,0.5485420406152112,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,6,5,0.16660683489951794,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,7,5,0.32511846941289463,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,8,5,0.30967382888114575,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,10,5,0.2336174085303007,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,11,5,0.16660683489951772,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,12,5,0.6606421356421358,0.8333333333333334
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,13,5,0.5927694692067513,0.6666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,14,5,0.3735711394683519,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,15,5,0.5485420406152115,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,17,5,0.3735711394683519,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,18,5,0.2336174085303007,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,20,5,0.3096738288811462,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,21,5,0.8960895037985631,1.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,22,5,0.5485420406152115,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,23,5,0.32511846941289463,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,24,5,0.3096738288811462,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,28,5,0.37357113946835213,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,sccobra,29,5,0.32511846941289463,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,0,5,0.31343795093795085,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,1,5,0.46517703164044616,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,3,5,0.8311428747404358,1.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,4,5,0.21990279851778113,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,5,5,0.636578326822229,0.6666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,6,5,0.313437950937951,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,7,5,0.42587214856378636,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,8,5,0.4777821771724209,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,10,5,0.30627221694294876,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,11,5,0.31343795093795085,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,12,5,0.4651770316404464,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,13,5,0.543861776048187,0.8333333333333334
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,14,5,0.21990279851778105,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,15,5,0.6365783268222295,0.6666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,17,5,0.21990279851778105,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,18,5,0.30627221694294876,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,20,5,0.4777821771724213,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,21,5,0.8311428747404358,1.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,22,5,0.6365783268222295,0.6666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,23,5,0.42587214856378636,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,24,5,0.4777821771724213,0.5
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,28,5,0.21990279851778113,0.0
+Ji_Khavari_Cell_2020,old,Lymphocytes,cellanova_d10,29,5,0.42587214856378636,0.16666666666666666
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,0,8,0.3464689274949445,0.25
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,1,8,0.5794711743871908,0.5625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,2,8,0.375344412687672,0.1875
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,3,8,0.7480582231585933,0.9375
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,4,8,0.36488996174329064,0.125
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,5,8,0.4265109871563305,0.4666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,6,8,0.3459538653518849,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,7,8,0.5070171417682823,0.4666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,8,8,0.3487924591333349,0.3125
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,9,8,0.47204370136680135,0.4
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,10,8,0.5024327693800067,0.5
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,11,8,0.2583761481792681,0.0625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,12,8,0.6251767206496506,0.6875
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,13,8,0.48218704569247267,0.4666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,14,8,0.36488996174329136,0.125
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,15,8,0.5312822376835404,0.625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,16,8,0.37540412113677835,0.26666666666666666
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,17,8,0.3405742484970393,0.13333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,18,8,0.2492401697448495,0.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,19,8,0.34102646280821775,0.26666666666666666
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,20,8,0.3487924591333342,0.3125
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,21,8,0.8197159164939218,1.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,22,8,0.5211952493849853,0.6666666666666666
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,23,8,0.5247046733219609,0.4666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,24,8,0.18646171171428377,0.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,25,8,0.669051438456527,0.8666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,26,8,0.427769152028039,0.5
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,27,8,0.33873074713348406,0.3125
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,28,8,0.3794847375592154,0.25
+Ji_Khavari_Cell_2020,old,Myeloid Cells,unintegrated_pca_d10,29,8,0.5556028123868778,0.4375
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,0,8,0.34894462408718413,0.3125
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,1,8,0.5803068392841141,0.5625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,2,8,0.3875414599012112,0.25
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,3,8,0.7417913945037572,0.9375
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,4,8,0.37112965106809115,0.1875
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,5,8,0.43827799252693905,0.4666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,6,8,0.3466105296818973,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,7,8,0.5042260049861427,0.4666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,8,8,0.3542706695148599,0.3125
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,9,8,0.470748973770523,0.4
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,10,8,0.4963056799733742,0.5
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,11,8,0.26105656215193485,0.0625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,12,8,0.6210371444996761,0.6875
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,13,8,0.4781677274320126,0.4666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,14,8,0.37112965106809176,0.1875
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,15,8,0.538481156767062,0.625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,16,8,0.37507722531580756,0.26666666666666666
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,17,8,0.3406954664370248,0.13333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,18,8,0.24883212063567053,0.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,19,8,0.3361476863126034,0.26666666666666666
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,20,8,0.3542599821003584,0.3125
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,21,8,0.8181492243914646,1.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,22,8,0.5228409857306311,0.6666666666666666
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,23,8,0.5140325663269248,0.4666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,24,8,0.18756447440055618,0.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,25,8,0.6665526397145146,0.8666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,26,8,0.43246920169878705,0.4375
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,27,8,0.3376142321415722,0.3125
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,28,8,0.3735076064508379,0.1875
+Ji_Khavari_Cell_2020,old,Myeloid Cells,harmony_d10,29,8,0.5543717084058541,0.4375
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,0,8,0.2487553531303467,0.0625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,1,8,0.4399745986184033,0.4375
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,2,8,0.40502596025641063,0.3125
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,3,8,0.772045259023145,0.9375
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,4,8,0.3198513957524917,0.1875
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,5,8,0.2768153158266516,0.06666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,6,8,0.21509224626696588,0.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,7,8,0.3836825870194216,0.26666666666666666
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,8,8,0.47949349070752434,0.5
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,9,8,0.3474667870653266,0.13333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,10,8,0.7070138480002702,0.875
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,11,8,0.345071492591503,0.1875
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,12,8,0.5013278937673039,0.625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,13,8,0.4394490170169494,0.4666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,14,8,0.31985139575249233,0.1875
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,15,8,0.3932900068927727,0.375
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,16,8,0.2863786769930142,0.2
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,17,8,0.2922439110306109,0.13333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,18,8,0.44915996125614976,0.375
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,19,8,0.4444699676792598,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,20,8,0.4794934907075234,0.5
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,21,8,0.7611648132980695,1.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,22,8,0.6328387243410148,0.7333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,23,8,0.6088708263077476,0.6666666666666666
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,24,8,0.279036632068401,0.13333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,25,8,0.553775404623769,0.7333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,26,8,0.3124495537539959,0.0625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,27,8,0.5200020865102246,0.5625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,28,8,0.35565850130611,0.375
+Ji_Khavari_Cell_2020,old,Myeloid Cells,scvi,29,8,0.5781158254990688,0.6875
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,0,8,0.30660053499870893,0.25
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,1,8,0.49905604466870773,0.5625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,2,8,0.24092224143349886,0.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,3,8,0.782322663431763,1.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,4,8,0.2664402089670163,0.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,5,8,0.25915590434851904,0.06666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,6,8,0.29395102194538747,0.06666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,7,8,0.40397639550740067,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,8,8,0.44136322580236537,0.375
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,9,8,0.23324139924799062,0.06666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,10,8,0.7384703990793602,0.9375
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,11,8,0.22986783068836783,0.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,12,8,0.4604246169431442,0.5
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,13,8,0.57591773368267,0.7333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,14,8,0.26644020896701687,0.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,15,8,0.31291573012753665,0.25
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,16,8,0.4712354266442077,0.4666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,17,8,0.3288629648822077,0.2
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,18,8,0.5021909550780185,0.4375
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,19,8,0.4115093915238622,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,20,8,0.4413632258023645,0.375
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,21,8,0.7541909454858938,1.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,22,8,0.6640652536242639,0.7333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,23,8,0.4272290929468416,0.3333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,24,8,0.2546984376929932,0.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,25,8,0.5603649895214475,0.6666666666666666
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,26,8,0.28845969932772264,0.1875
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,27,8,0.49899540033137746,0.5625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,28,8,0.45248809843195864,0.4375
+Ji_Khavari_Cell_2020,old,Myeloid Cells,sccobra,29,8,0.434422877466617,0.375
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,0,8,0.45709396419936404,0.3125
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,1,8,0.36241945641265705,0.0625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,2,8,0.38838877820072726,0.125
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,3,8,0.6219853191451755,0.625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,4,8,0.3471296035977941,0.0625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,5,8,0.5421828552924842,0.7333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,6,8,0.3554997643905981,0.06666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,7,8,0.31189945849460354,0.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,8,8,0.5729606550911015,0.75
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,9,8,0.6092103931819328,0.8
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,10,8,0.6623926665739881,1.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,11,8,0.49617884048295574,0.5
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,12,8,0.5209290174952392,0.5625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,13,8,0.4879867423277623,0.4666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,14,8,0.3471296035977948,0.0625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,15,8,0.6339856957270759,0.9375
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,16,8,0.5396393515883687,0.7333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,17,8,0.5382161291078101,0.4666666666666667
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,18,8,0.4895305882730931,0.5
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,19,8,0.4891191084339005,0.4
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,20,8,0.5729606550911003,0.75
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,21,8,0.6170634683621572,0.7333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,22,8,0.6767650888137512,1.0
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,23,8,0.5807840867654384,0.7333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,24,8,0.38788823796672695,0.13333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,25,8,0.5267746434937488,0.5333333333333333
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,26,8,0.5040016329662538,0.625
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,27,8,0.4322916742953357,0.25
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,28,8,0.5773256831110214,0.6875
+Ji_Khavari_Cell_2020,old,Myeloid Cells,cellanova_d10,29,8,0.4589413528797028,0.25
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,unintegrated_pca_d10,0,5,0.6505127359948989,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,unintegrated_pca_d10,1,5,0.3650875568058986,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,unintegrated_pca_d10,2,5,0.4205501436210422,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,unintegrated_pca_d10,3,5,0.47860361644812094,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,unintegrated_pca_d10,4,5,0.6893202970763133,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,unintegrated_pca_d10,5,5,0.730684413117181,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,unintegrated_pca_d10,6,5,0.33277452315853584,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,unintegrated_pca_d10,7,5,0.5565680463595938,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,unintegrated_pca_d10,8,5,0.3911592361660399,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,unintegrated_pca_d10,9,5,0.38473943125237536,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,harmony_d10,0,5,0.649674989742309,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,harmony_d10,1,5,0.38562694449778573,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,harmony_d10,2,5,0.42158400108531685,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,harmony_d10,3,5,0.46141703261175193,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,harmony_d10,4,5,0.6605160418963513,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,harmony_d10,5,5,0.717616081339275,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,harmony_d10,6,5,0.3383129870102916,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,harmony_d10,7,5,0.5348915678751748,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,harmony_d10,8,5,0.40373786359027924,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,harmony_d10,9,5,0.4266224903514644,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,scvi,0,5,0.5354494302179577,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,scvi,1,5,0.5126432622885163,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,scvi,2,5,0.4184183827223696,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,scvi,3,5,0.4299539008071325,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,scvi,4,5,0.7375648077332119,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,scvi,5,5,0.7600918020690207,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,scvi,6,5,0.4630771132941039,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,scvi,7,5,0.5805611141010837,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,scvi,8,5,0.273488515355611,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,scvi,9,5,0.28875167141099284,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,sccobra,0,5,0.6943894026702923,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,sccobra,1,5,0.3557930636128382,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,sccobra,2,5,0.45222668982402525,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,sccobra,3,5,0.40366466976358445,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,sccobra,4,5,0.6642257174275749,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,sccobra,5,5,0.7782890496017223,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,sccobra,6,5,0.3807015247752618,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,sccobra,7,5,0.6076697829697985,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,sccobra,8,5,0.305161694737422,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,sccobra,9,5,0.3578784046174805,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,cellanova_d10,0,5,0.5321228710245914,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,cellanova_d10,1,5,0.45038133265554703,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,cellanova_d10,2,5,0.4109808542226417,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,cellanova_d10,3,5,0.4884970948106082,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,cellanova_d10,4,5,0.699323855408189,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,cellanova_d10,5,5,0.7029742385856221,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,cellanova_d10,6,5,0.41690645279329913,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,cellanova_d10,7,5,0.5947397816322451,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,cellanova_d10,8,5,0.36255161216126824,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Keratinocytes,cellanova_d10,9,5,0.34152190670598803,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,unintegrated_pca_d10,0,5,0.5910331467145457,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,unintegrated_pca_d10,1,5,0.35069477396447096,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,unintegrated_pca_d10,2,5,0.431503865035242,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,unintegrated_pca_d10,3,5,0.5805740927911749,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,unintegrated_pca_d10,4,5,0.6015604369872093,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,unintegrated_pca_d10,5,5,0.6231839095856052,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,unintegrated_pca_d10,6,5,0.32245275693503,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,unintegrated_pca_d10,7,5,0.44451162013929113,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,unintegrated_pca_d10,8,5,0.536471848023237,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,unintegrated_pca_d10,9,5,0.5180135498241939,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,harmony_d10,0,5,0.5998269114943607,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,harmony_d10,1,5,0.3493197510350752,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,harmony_d10,2,5,0.436932126014886,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,harmony_d10,3,5,0.5702767889577908,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,harmony_d10,4,5,0.5911548098662238,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,harmony_d10,5,5,0.6234261161632306,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,harmony_d10,6,5,0.32501923668887395,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,harmony_d10,7,5,0.4439842266912513,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,harmony_d10,8,5,0.534937993159574,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,harmony_d10,9,5,0.5251220399287335,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,scvi,0,5,0.5497561058940496,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,scvi,1,5,0.4768854982337161,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,scvi,2,5,0.8142814194854289,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,scvi,3,5,0.48227248813737056,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,scvi,4,5,0.27672075178196115,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,scvi,5,5,0.30184680984463813,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,scvi,6,5,0.802096411069741,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,scvi,7,5,0.5720995293715984,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,scvi,8,5,0.36539344971648413,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,scvi,9,5,0.35864753646501196,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,sccobra,0,5,0.6360149439812307,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,sccobra,1,5,0.3727296721844864,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,sccobra,2,5,0.6110787229698275,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,sccobra,3,5,0.5454752843525643,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,sccobra,4,5,0.49691924865286907,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,sccobra,5,5,0.5756719762656525,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,sccobra,6,5,0.39309618578493016,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,sccobra,7,5,0.37193734261689954,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,sccobra,8,5,0.45713192254847185,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,sccobra,9,5,0.5399447006430679,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,cellanova_d10,0,5,0.6086136505676918,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,cellanova_d10,1,5,0.3752100546682599,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,cellanova_d10,2,5,0.41197008039280486,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,cellanova_d10,3,5,0.5408157669366883,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,cellanova_d10,4,5,0.5959778405300757,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,cellanova_d10,5,5,0.6330581060111309,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,cellanova_d10,6,5,0.34447053316911425,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,cellanova_d10,7,5,0.44527702236433847,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,cellanova_d10,8,5,0.5203599034662783,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Fibroblasts,cellanova_d10,9,5,0.5242470418936173,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,unintegrated_pca_d10,0,5,0.6805354561047162,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,unintegrated_pca_d10,1,5,0.36198534009255073,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,unintegrated_pca_d10,2,5,0.6739548803590548,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,unintegrated_pca_d10,3,5,0.5796740223922386,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,unintegrated_pca_d10,4,5,0.44600703428976685,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,unintegrated_pca_d10,5,5,0.49086165257891984,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,unintegrated_pca_d10,6,5,0.4638917056611555,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,unintegrated_pca_d10,7,5,0.37113657991267096,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,unintegrated_pca_d10,8,5,0.43704690761142384,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,unintegrated_pca_d10,9,5,0.4949064209975024,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,harmony_d10,0,5,0.6949506281337402,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,harmony_d10,1,5,0.36036353975158525,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,harmony_d10,2,5,0.6683347397768649,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,harmony_d10,3,5,0.5748873291093405,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,harmony_d10,4,5,0.4214502129350328,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,harmony_d10,5,5,0.48988179139981775,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,harmony_d10,6,5,0.46635254151857586,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,harmony_d10,7,5,0.3743410695497982,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,harmony_d10,8,5,0.43575502576925745,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,harmony_d10,9,5,0.5136831220559871,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,scvi,0,5,0.6685881197740783,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,scvi,1,5,0.4932424014492325,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,scvi,2,5,0.7754414108778435,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,scvi,3,5,0.5352501112463162,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,scvi,4,5,0.28876927643531064,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,scvi,5,5,0.3245404776002498,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,scvi,6,5,0.6907858781672824,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,scvi,7,5,0.363893512280609,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,scvi,8,5,0.37489404403541043,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,scvi,9,5,0.4845947681336675,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,sccobra,0,5,0.6130620852869433,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,sccobra,1,5,0.4381644344879638,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,sccobra,2,5,0.6343896812113129,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,sccobra,3,5,0.5621207976995451,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,sccobra,4,5,0.4135184153447912,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,sccobra,5,5,0.43440140804941546,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,sccobra,6,5,0.5045392446957911,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,sccobra,7,5,0.37411874527624045,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,sccobra,8,5,0.4867948421079353,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,sccobra,9,5,0.538890345840061,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,cellanova_d10,0,5,0.5632993287405055,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,cellanova_d10,1,5,0.43299199881268197,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,cellanova_d10,2,5,0.6473941100838633,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,cellanova_d10,3,5,0.5745877281456028,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,cellanova_d10,4,5,0.34441343404815905,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,cellanova_d10,5,5,0.39006808041438007,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,cellanova_d10,6,5,0.6335012323864316,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,cellanova_d10,7,5,0.4836475426608253,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,cellanova_d10,8,5,0.4764597744199264,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Vascular Endothelial Cells,cellanova_d10,9,5,0.453636770287624,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,unintegrated_pca_d10,1,4,0.3895699786324787,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,unintegrated_pca_d10,2,4,0.5432191506410255,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,unintegrated_pca_d10,3,4,0.5432191506410258,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,unintegrated_pca_d10,5,4,0.5672108707264958,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,unintegrated_pca_d10,7,4,0.5672108707264956,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,unintegrated_pca_d10,9,4,0.3895699786324785,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,harmony_d10,1,4,0.38911591880341895,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,harmony_d10,2,4,0.5452974759615383,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,harmony_d10,3,4,0.5452974759615385,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,harmony_d10,5,4,0.5655866052350429,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,harmony_d10,7,4,0.5655866052350427,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,harmony_d10,9,4,0.38911591880341867,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,scvi,1,4,0.39735576923076943,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,scvi,2,4,0.613526642628205,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,scvi,3,4,0.6135266426282052,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,scvi,5,4,0.48911758814102574,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,scvi,7,4,0.48911758814102557,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,scvi,9,4,0.3973557692307691,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,sccobra,1,4,0.3814636752136753,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,sccobra,2,4,0.5281400240384615,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,sccobra,3,4,0.5281400240384616,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,sccobra,5,4,0.5903963007478633,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,sccobra,7,4,0.5903963007478632,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,sccobra,9,4,0.38146367521367514,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,cellanova_d10,1,4,0.35546207264957286,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,cellanova_d10,2,4,0.4350560897435897,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,cellanova_d10,3,4,0.4350560897435898,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,cellanova_d10,5,4,0.7094818376068377,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,cellanova_d10,7,4,0.7094818376068376,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Myeloid Cells,cellanova_d10,9,4,0.3554620726495725,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,unintegrated_pca_d10,0,4,0.6055988267009771,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,unintegrated_pca_d10,1,4,0.5418416659008056,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,unintegrated_pca_d10,2,4,0.6055988267009773,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,unintegrated_pca_d10,4,4,0.5418416659008057,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,unintegrated_pca_d10,7,4,0.35255950739821706,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,unintegrated_pca_d10,8,4,0.35255950739821706,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,harmony_d10,0,4,0.6044416107588151,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,harmony_d10,1,4,0.5423762368654841,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,harmony_d10,2,4,0.6044416107588151,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,harmony_d10,4,4,0.5423762368654843,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,harmony_d10,7,4,0.3531821523757008,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,harmony_d10,8,4,0.35318215237570083,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,scvi,0,4,0.5921468615017002,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,scvi,1,4,0.41604631927212565,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,scvi,2,4,0.5921468615017003,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,scvi,4,4,0.41604631927212576,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,scvi,7,4,0.4918068192261741,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,scvi,8,4,0.491806819226174,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,sccobra,0,4,0.6521884477529639,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,sccobra,1,4,0.48908762981343623,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,sccobra,2,4,0.6521884477529639,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,sccobra,4,4,0.48908762981343634,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,sccobra,7,4,0.3587239224335999,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,sccobra,8,4,0.3587239224335999,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,cellanova_d10,0,4,0.5540625095732623,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,cellanova_d10,1,4,0.47217818521581956,0.25
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,cellanova_d10,2,4,0.5540625095732623,0.75
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,cellanova_d10,4,4,0.47217818521581967,0.25
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,cellanova_d10,7,4,0.4737593052109181,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Lymphocytes,cellanova_d10,8,4,0.47375930521091814,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,unintegrated_pca_d10,0,5,0.686225263005328,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,unintegrated_pca_d10,1,5,0.5934449410968572,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,unintegrated_pca_d10,2,5,0.4440251492033949,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,unintegrated_pca_d10,3,5,0.4317392031568754,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,unintegrated_pca_d10,4,5,0.39280339588258767,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,unintegrated_pca_d10,5,5,0.3989003149806456,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,unintegrated_pca_d10,6,5,0.32317040376094025,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,unintegrated_pca_d10,7,5,0.3371903786810015,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,unintegrated_pca_d10,8,5,0.6512618402075653,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,unintegrated_pca_d10,9,5,0.741239110024804,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,harmony_d10,0,5,0.6890123704315947,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,harmony_d10,1,5,0.5947656469966338,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,harmony_d10,2,5,0.4462563428066892,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,harmony_d10,3,5,0.4279078911076711,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,harmony_d10,4,5,0.38810720491755973,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,harmony_d10,5,5,0.39833837920955767,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,harmony_d10,6,5,0.32151007475446813,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,harmony_d10,7,5,0.3383174056421949,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,harmony_d10,8,5,0.6527903788678678,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,harmony_d10,9,5,0.7429943052657627,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,scvi,0,5,0.64294765035346,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,scvi,1,5,0.46658686453871084,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,scvi,2,5,0.5078866602210478,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,scvi,3,5,0.3845094306559331,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,scvi,4,5,0.2322593731035715,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,scvi,5,5,0.404875659593739,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,scvi,6,5,0.4688161078262591,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,scvi,7,5,0.5296242328640032,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,scvi,8,5,0.6621175212196825,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,scvi,9,5,0.700376499623593,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,sccobra,0,5,0.6588417540926889,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,sccobra,1,5,0.5471876758186789,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,sccobra,2,5,0.45565860724231344,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,sccobra,3,5,0.4299399889148397,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,sccobra,4,5,0.35312961182907027,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,sccobra,5,5,0.4235155032323843,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,sccobra,6,5,0.37430208285169053,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,sccobra,7,5,0.4245062954715611,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,sccobra,8,5,0.6346104272580301,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,sccobra,9,5,0.6983080532887431,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,cellanova_d10,0,5,0.61929778317058,0.8333333333333334
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,cellanova_d10,1,5,0.6117548573509166,0.6666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,cellanova_d10,2,5,0.4775763520878811,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,cellanova_d10,3,5,0.4444498795548893,0.5
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,cellanova_d10,4,5,0.3790347089427557,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,cellanova_d10,5,5,0.3552778532651941,0.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,cellanova_d10,6,5,0.4024891955499446,0.3333333333333333
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,cellanova_d10,7,5,0.36811578889793517,0.16666666666666666
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,cellanova_d10,8,5,0.6403848070052517,1.0
+Tabib_Lafyatis_NatureCommunications_2021,old,Mural Cells,cellanova_d10,9,5,0.7016187741746519,1.0
