@@ -1,0 +1,13 @@
+embedding,cell_type,version,n_donors,cell_auc,donor_auc
+reference_d50,Keratinocytes,main (>= 10 cells per donor),9,0.29465712051757037,0.16666666666666666
+reference_d50,Keratinocytes,>= 50 cells per donor,7,0.26995824049783473,0.1
+reference_d50,Keratinocytes,leave one donor out,9,,0.0
+reference_d50,Melanocytes,main (>= 10 cells per donor),10,0.47013405572107236,0.42857142857142855
+reference_d50,Melanocytes,>= 50 cells per donor,10,0.47013405572107236,0.42857142857142855
+reference_d50,Melanocytes,leave one donor out,10,,0.19047619047619047
+unintegrated_pca_d10,Keratinocytes,main (>= 10 cells per donor),9,0.2971669238915155,0.05555555555555555
+unintegrated_pca_d10,Keratinocytes,>= 50 cells per donor,7,0.33459270719606915,0.1
+unintegrated_pca_d10,Keratinocytes,leave one donor out,9,,0.0
+unintegrated_pca_d10,Melanocytes,main (>= 10 cells per donor),10,0.41568512230570676,0.23809523809523808
+unintegrated_pca_d10,Melanocytes,>= 50 cells per donor,10,0.41568512230570676,0.23809523809523808
+unintegrated_pca_d10,Melanocytes,leave one donor out,10,,0.14285714285714288
