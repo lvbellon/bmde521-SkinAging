@@ -3,7 +3,7 @@
 
 Each run is saved as <data>/processed/embeddings_gur/scvi_age_la<lambda_age>_ad<lambda_adv>[_shuffled].npy (+ .json).
 Usage: python scripts/run_scvi_age.py                      (default grid)
-       python scripts/run_scvi_age.py --runs 100:10 100:10:shuffled
+       python scripts/run_scvi_age.py --runs 100:10 100:10:shuffled 10:0@1   (@n = seed offset n)
 """
 import argparse
 import json
@@ -22,9 +22,10 @@ EMB = config.PROCESSED_DIR / "embeddings_gur"
 DEFAULT = ["0:0", "0:10", "0:100", "10:0", "100:0", "1000:0", "100:10", "1000:10"]
 
 
-def name(la, ad_, shuffle):
+def name(la, ad_, shuffle, seed=0):
     fmt = lambda v: f"{v:g}"  # noqa: E731
-    return f"scvi_age_la{fmt(la)}_ad{fmt(ad_)}" + ("_shuffled" if shuffle else "")
+    return (f"scvi_age_la{fmt(la)}_ad{fmt(ad_)}" + ("_shuffled" if shuffle else "")
+            + (f"_s{seed}" if seed else ""))
 
 
 def main():
@@ -38,13 +39,17 @@ def main():
         adata = adata[np.random.default_rng(0).choice(adata.n_obs, 4000, replace=False)].copy()
     EMB.mkdir(exist_ok=True)
     for r in args.runs:
+        r, _, seed = r.partition("@")
+        seed = int(seed or 0)
         parts = r.split(":")
         la, ad_ = float(parts[0]), float(parts[1])
         shuffle = len(parts) > 2 and parts[2] == "shuffled"
-        n = name(la, ad_, shuffle) + ("_smoke" if args.smoke else "")
+        n = name(la, ad_, shuffle, seed) + ("_smoke" if args.smoke else "")
         t = time.time()
-        z, model, info = scvi_age.run_scvi_age(adata, lambda_age=la, lambda_adv=ad_, shuffle=shuffle, smoke=args.smoke)
+        z, model, info = scvi_age.run_scvi_age(adata, lambda_age=la, lambda_adv=ad_, shuffle=shuffle, smoke=args.smoke,
+                                                seed=config.SEED + seed)
         h = model.history
+        info["seed"] = config.SEED + seed
         info.update({k: float(h[k].iloc[-1, 0]) for k in ("elbo_train", "age_loss_train", "adv_loss_train") if k in h},
                     seconds=round(time.time() - t))
         np.save(EMB / f"{n}.npy", z.astype(np.float32))
