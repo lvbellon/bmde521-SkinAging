@@ -181,6 +181,52 @@ def exact_permutation(obs: pd.DataFrame, z: np.ndarray, groups: pd.DataFrame, da
     return pd.DataFrame(rows)
 
 
+def _lodo_predicted_age(z, age, donors, alpha: float = 1.0) -> pd.Series:
+    """Leave one donor out: ridge regression of age on the embedding, returns for each held-out donor its mean
+    predicted age MINUS the training mean age (only the part that comes from the embedding).
+    Why: the intercept alone (= mean age of the other donors) is exactly anti-correlated with the held-out age,
+    which pushes a plain leave-one-out correlation towards -1 when there is no signal.
+    Weights: each donor sums to 1 (as in the young / old metric), so alpha acts on the donor scale."""
+    from sklearn.linear_model import Ridge
+    w = _donor_weights(donors)
+    out = {}
+    for d in np.unique(donors):
+        te = donors == d
+        model = make_pipeline(StandardScaler(), Ridge(alpha=alpha))
+        model.fit(z[~te], age[~te], ridge__sample_weight=w[~te])
+        out[d] = model.predict(z[te]).mean() - np.average(age[~te], weights=w[~te])
+    return pd.Series(out)
+
+
+def age_regression_permutation(obs: pd.DataFrame, z: np.ndarray, groups: pd.DataFrame, dataset: str,
+                               n_perm: int = 1000, seed: int = config.SEED) -> pd.DataFrame:
+    """Continuous-age version of the age signal, for one wide-age dataset. Uses every adult donor with an age
+    (also 40-59 years, left out of the young / old metric). Per (dataset, cell type) group: Spearman correlation
+    between leave-one-donor-out predicted age and true age, over donors; then mean over cell types.
+    Row 0 = true ages; rows 1..n_perm = donor ages permuted inside the dataset (jointly over cell types)."""
+    from scipy.stats import spearmanr
+    rng = np.random.default_rng(seed)
+    g = groups[groups[BATCH_KEY] == dataset]
+    in_ds = (obs[BATCH_KEY].values == dataset) & (obs["age_used"].astype(float).values >= config.ADULT_MIN)
+    donor_age = obs.loc[in_ds].drop_duplicates("donor_key").set_index("donor_key")["age_used"].astype(float)
+    arrays = []
+    for ct in g[LABEL_KEY]:
+        m = in_ds & (obs[LABEL_KEY].astype(str).values == ct)
+        donors = obs["donor_key"].values[m].astype(str)
+        keep = pd.Series(donors).map(pd.Series(donors).value_counts()).values >= MIN_CELLS_PER_DONOR
+        arrays.append((z[m][keep], donors[keep]))
+    rows = []
+    for i in range(n_perm + 1):
+        ages = donor_age if i == 0 else pd.Series(rng.permutation(donor_age.values), index=donor_age.index)
+        rs, nd = [], []
+        for zz, donors in arrays:
+            pred = _lodo_predicted_age(zz, ages.reindex(donors).values, donors)
+            rs.append(spearmanr(pred.values, ages.reindex(pred.index).values).statistic)
+            nd.append(len(pred))
+        rows.append({"perm": i, "spearman": float(np.nanmean(rs)), "n_donors_max": max(nd), "observed": i == 0})
+    return pd.DataFrame(rows)
+
+
 def pooled_permutation_p(nulls: dict[str, np.ndarray], observed: dict[str, float], n: int = 100_000,
                          seed: int = config.SEED) -> float:
     """p-value of the mean over datasets: datasets are independent, so the null of the mean is built by drawing one
