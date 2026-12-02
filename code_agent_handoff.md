@@ -253,6 +253,20 @@ Atlas data for label transfer: https://cellatlas.io/studies/skin-fibroblast
 
 Fallbacks: if scCobra-Age is not ready by Dec 15 → report scVI-Age only. If neither "-Age" model is better → report the extended benchmark + ablations as the result (still a complete project), with the age module as future work.
 
+### Revised timeline (2026-12-02; deadline Dec 22 confirmed; work about one week ahead)
+
+| Dates | Work | Status |
+|---|---|---|
+| Dec 1 | scVI-Age v1 + v2 (seeds, shuffled control, selection rule), markers + pathways, notebook 05; Gur 2022 external real-age test (notebook 03, section 11); UNAGI installed + tutorial | done |
+| Dec 2–3 | scCobra-Age runs + evaluation; UNAGI pilot runs: A = Gur (single study), B0–B2 = integrated fibroblasts (uncorrected / CellANOVA / scVI-Age) | running |
+| Dec 4–7 | scCobra-Age decision; UNAGI analysis (trajectory, top drugs and pathways, how well B0–B2 reproduce A); optional simulation seeds | |
+| **Dec 8–10** | **Report draft**: structure, introduction, methods, benchmark + simulation + Gur + scVI-Age sections | |
+| Dec 11–15 | scCobra-Age and UNAGI ("Phase 2 preview: virtual skin ageing for intervention") sections; final figures | |
+| Dec 16–19 | Revision: consistency, terms, references, limitations | |
+| Dec 20–22 | Final checks; submit by **Dec 22** | |
+
+Decision point: scCobra-Age by Dec 7 (at the latest Dec 12), otherwise it moves to Phase 2. The fibroblast-biology step (H2, H3) is replaced by the UNAGI pilot.
+
 Parallel (not code): review Nature Aging single-cell papers and their peer review files for recurring batch-correction concerns (Dr. Ding's request).
 
 ## 12. Phase 2 (after the course, lab project)
