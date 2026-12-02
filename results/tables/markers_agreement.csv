@@ -1,0 +1,9 @@
+,spearman_vs_reference,top200_overlap_with_reference
+Gur alone (reference),1.0,200.0
+scVI (seed 0),0.19379837160282964,17.0
+scVI (seed 1),0.21679488759665352,14.0
+scVI (seed 2),0.1419281051985089,15.0
+scVI-Age (seed 0),0.2238079030985197,12.0
+scVI-Age (seed 1),0.12348353947026923,15.0
+scVI-Age (seed 2),0.18952613415631406,13.0
+CellANOVA,0.39272234596500427,42.0
