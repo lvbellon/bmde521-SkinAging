@@ -12,7 +12,7 @@ its noise is larger than the 0.02 margin of the selection rule.
 Selection rule (unchanged): largest lambda_age whose iLISI and (robust) KMeans ARI stay within 0.02 of base (means over
 3 seeds). Cells: evaluation subset without Gur, cell type "Unknown" dropped.
 Output: results/tables/scvi_age_v2_celltype_robust.csv
-Usage: python scripts/robust_celltype_metrics.py [--table scvi_age_v2]
+Usage: python scripts/robust_celltype_metrics.py [--table scvi_age_v2] [--prefix scvi_age] [--base scvi_age_la0_ad0]
 """
 import argparse
 import re
@@ -39,9 +39,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--table", default="scvi_age_v2")
     ap.add_argument("--n-kmeans", type=int, default=10)
+    ap.add_argument("--prefix", default="scvi_age")
+    ap.add_argument("--base", default="scvi_age_la0_ad0")
     args = ap.parse_args()
     tab = pd.read_csv(config.TABLE_DIR / f"{args.table}.csv", index_col=0)
-    runs = [m for m in tab.index if m.startswith("scvi_age")]
+    runs = [m for m in tab.index if m.startswith(args.prefix)]
     obs = ad.read_h5ad(DATA, backed="r").obs
     keep = ((obs.dataset.astype(str) != GUR) & ~obs.cell_type.astype(str).isin(metrics.DROP_LABELS)).values
     labels = np.asarray(obs.cell_type.astype(str), dtype=str)[keep]
@@ -70,9 +72,9 @@ def main():
     pd.set_option("display.width", 250)
     print("\n", summ.round(3).to_string())
     mean = g.mean()
-    base = mean.loc["scvi_age_la0_ad0"]
+    base = mean.loc[args.base]
     ok = ((mean.iLISI >= base.iLISI - MARGIN) & (mean.kmeans_ari_robust >= base.kmeans_ari_robust - MARGIN))
-    lam = {s: float(re.search(r"_la([0-9.]+)_", s).group(1)) for s in mean.index}
+    lam = {s: float(re.search(r"_la([0-9.]+)", s).group(1)) for s in mean.index}
     cand = [s for s in mean.index if ok[s] and lam[s] > 0 and "shuffled" not in s]
     print("\nRule with robust KMeans ARI: passes =", {s: bool(ok[s]) for s in mean.index})
     print("Selected:", max(cand, key=lambda s: lam[s]) if cand else "none")
