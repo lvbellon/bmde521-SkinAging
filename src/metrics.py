@@ -74,8 +74,34 @@ def _balanced_weights(donors: np.ndarray, y: np.ndarray) -> np.ndarray:
     return w
 
 
+PROBE = "linear"   # age probe: "linear" (logistic regression, the default everywhere) or "hgb" (nonlinear check)
+
+
+def set_probe(kind: str) -> None:
+    """Switch the age probe used by `age_signal` / `_pair_auc` (scripts/nonlinear_probe.py)."""
+    global PROBE
+    if kind not in ("linear", "hgb"):
+        raise ValueError(kind)
+    PROBE = kind
+
+
+def hgb_params() -> dict:
+    """Gradient-boosted trees, kept small and regularised (few donors per fit); deterministic (no early-stopping
+    split)."""
+    return dict(max_iter=100, learning_rate=0.1, max_leaf_nodes=15, min_samples_leaf=50, l2_regularization=1.0,
+                early_stopping=False, random_state=config.SEED)
+
+
 def _classifier():
+    if PROBE == "hgb":
+        from sklearn.ensemble import HistGradientBoostingClassifier
+        return make_pipeline(HistGradientBoostingClassifier(**hgb_params()))
     return make_pipeline(StandardScaler(), LogisticRegression(C=0.1, max_iter=2000))
+
+
+def _fit_weighted(clf, z, y, w):
+    """Fit a pipeline with sample weights on its last step (whatever the step is)."""
+    return clf.fit(z, y, **{f"{clf.steps[-1][0]}__sample_weight": w})
 
 
 def eligible_groups(obs: pd.DataFrame, datasets: list[str]) -> pd.DataFrame:
@@ -91,9 +117,8 @@ def eligible_groups(obs: pd.DataFrame, datasets: list[str]) -> pd.DataFrame:
 
 
 def _fit_predict(z, y, donors, train_mask, test_mask, seed) -> np.ndarray:
-    clf = _classifier()
-    clf.fit(z[train_mask], y[train_mask],
-            logisticregression__sample_weight=_balanced_weights(donors[train_mask], y[train_mask]))
+    clf = _fit_weighted(_classifier(), z[train_mask], y[train_mask],
+                        _balanced_weights(donors[train_mask], y[train_mask]))
     return clf.predict_proba(z[test_mask])[:, 1]
 
 
