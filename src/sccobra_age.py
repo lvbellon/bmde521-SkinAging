@@ -22,6 +22,13 @@ v2 (2026-12-02; v1 memorised donors: shuffled ages reached the same training age
 | Monitor | 20% of the age-training donors (fixed split) are held out of both age losses; their age loss is logged per epoch (`age_val_loss`, `dage_val_loss`). Memorisation = low train loss, high validation loss; shuffled ages should give validation loss >= 1 | `val_frac` |
 
 With lambda_dage = 0, donor_level False, z_noise 0, val_frac 0, the v1 model is unchanged.
+
+v3 (2026-12-03; v2 added no held-out age signal over its own lambda = 0 run, and scCobra kept only ~5% of the Gur
+cell-type structure): `no_gan` removes the adversarial part. The discriminator and batch-discriminator updates are
+skipped, and the VAE objective drops GAN_loss and the discriminator's batch_loss on reconstructions. What is left:
+batch-conditional VAE (encoder + decoder with batch label) + contrastive loss (fixed momentum encoder) + KL +
+reconstruction + age loss. v3 uses the v2 latent age settings (donor-level loss, z noise 0.5, L2 0.1, 20% validation
+donors) with lambda_dage = 0.
 """
 from __future__ import annotations
 
@@ -72,12 +79,15 @@ def _classes():
 
     class SCCobraAge(scCobra_model):
         def __init__(self, input_dim, n_domain, lambda_age=0.0, head_l2=0.01, lambda_dage=0.0, donor_level=False,
-                     z_noise=0.0):
+                     z_noise=0.0, no_gan=False):
             super().__init__(input_dim, n_domain=n_domain)
             self.lambda_age = float(lambda_age)
             self.lambda_dage = float(lambda_dage)
             self.donor_level = bool(donor_level)
             self.z_noise = float(z_noise)
+            self.no_gan = bool(no_gan)   # v3
+            if self.no_gan and self.lambda_dage > 0:
+                raise ValueError("no_gan needs lambda_dage = 0 (the discriminator age head lives on the discriminator)")
             self.age_module = AgeModule(self.z_dim, mode="regression", n_datasets=None,
                                         n_offset_datasets=n_domain, head="linear", head_l2=head_l2)
             # v2, idea 1: age head on the discriminator's shared features (created only when used, so v1 is unchanged)
@@ -114,43 +124,24 @@ def _classes():
                 for i, (x, y, idx) in enumerate(dataloader):
                     real_data, batch_label = x.float().to(device), y.long().to(device)
                     idx = torch.as_tensor(idx, device=device).long()
-                    # 1. discriminator update (unchanged)
-                    disc_optim.zero_grad()
-                    q, mu, sigma = self.encoder(real_data)
-                    rec_data = self.decoder(q, batch_label)
-                    real_disc_out, real_batch_out = self.discriminator(real_data)
-                    rec_disc_out, rec_batch_out = self.discriminator(rec_data.detach())
-                    disc_loss = torch.mean(rec_disc_out) - torch.mean(real_disc_out)
-                    gradient_penalty = self.compute_gradient_penalty(self.discriminator, real_data, rec_data, device=device)
-                    batch_loss = (F.cross_entropy(real_batch_out, batch_label) + F.cross_entropy(rec_batch_out, batch_label)) / 2
-                    disc_objective = disc_loss + gradient_penalty + batch_loss
-                    if self.disc_age is not None:   # v2, idea 1: the discriminator learns age from REAL cells
-                        real_feat = self.discriminator.dis_head(real_data)
-                        dage_real = donor_age_loss(self.disc_age, real_feat, at[idx], am[idx], batch_label, dn[idx])
-                        disc_objective = disc_objective + self.lambda_dage * dage_real
-                        epoch_loss["dage_disc_loss"] += dage_real.item()
-                        if vm[idx].sum() > 0:
-                            with torch.no_grad():
-                                epoch_loss["dage_val_loss"] += donor_age_loss(
-                                    self.disc_age, real_feat, at[idx], vm[idx], batch_label, dn[idx], l2=False).item()
-                            vcount["dage_val_loss"] += 1
-                    disc_objective.backward()
-                    disc_optim.step()
-                    # 2. batch discriminator update (unchanged; its loss is not used by the VAE, as in scCobra)
-                    batch_disc_optim.zero_grad()
-                    q, mu, sigma = self.encoder(real_data)
-                    domin_loss = self.domain_loss(self.batch_discriminator(mu), batch_label)
-                    domin_loss.backward()
-                    batch_disc_optim.step()
+                    if self.no_gan:   # v3: no discriminator, no batch discriminator
+                        domin_loss = torch.zeros((), device=device)
+                    else:
+                        domin_loss = self._disc_steps(real_data, batch_label, idx, at, am, dn, vm, disc_optim, batch_disc_optim,
+                                                      device, epoch_loss, vcount)
                     # 3. VAE update (+ age loss)
                     vae_optim.zero_grad()
                     self.update_fixed_encoder()
                     q, mu, sigma = self.encoder(real_data)
                     rec_data = self.decoder(q, batch_label)
                     KLD = kl_div(mu, sigma)
-                    rec_disc_out, rec_batch_out = self.discriminator(rec_data)
-                    GAN_loss = -torch.mean(rec_disc_out)
-                    batch_loss = F.cross_entropy(rec_batch_out, batch_label)
+                    if self.no_gan:   # v3
+                        GAN_loss = torch.zeros((), device=device)
+                        batch_loss = torch.zeros((), device=device)
+                    else:
+                        rec_disc_out, rec_batch_out = self.discriminator(rec_data)
+                        GAN_loss = -torch.mean(rec_disc_out)
+                        batch_loss = F.cross_entropy(rec_batch_out, batch_label)
                     _, real_mu, _ = self.fixed_encoder(real_data)
                     _, rec_mu, _ = self.fixed_encoder(rec_data)
                     contrastive_loss_ = self.contrastive_loss(real_mu, rec_mu) + self.contrastive_loss(rec_mu, real_mu)
@@ -182,12 +173,45 @@ def _classes():
                         break
             return pd.DataFrame(history)
 
+        def _disc_steps(self, real_data, batch_label, idx, at, am, dn, vm, disc_optim, batch_disc_optim, device,
+                        epoch_loss, vcount):
+            """Steps 1-2 of scCobra's loop (discriminator + batch discriminator), unchanged from v2."""
+            # 1. discriminator update (unchanged)
+            disc_optim.zero_grad()
+            q, mu, sigma = self.encoder(real_data)
+            rec_data = self.decoder(q, batch_label)
+            real_disc_out, real_batch_out = self.discriminator(real_data)
+            rec_disc_out, rec_batch_out = self.discriminator(rec_data.detach())
+            disc_loss = torch.mean(rec_disc_out) - torch.mean(real_disc_out)
+            gradient_penalty = self.compute_gradient_penalty(self.discriminator, real_data, rec_data, device=device)
+            batch_loss = (F.cross_entropy(real_batch_out, batch_label) + F.cross_entropy(rec_batch_out, batch_label)) / 2
+            disc_objective = disc_loss + gradient_penalty + batch_loss
+            if self.disc_age is not None:   # v2, idea 1: the discriminator learns age from REAL cells
+                real_feat = self.discriminator.dis_head(real_data)
+                dage_real = donor_age_loss(self.disc_age, real_feat, at[idx], am[idx], batch_label, dn[idx])
+                disc_objective = disc_objective + self.lambda_dage * dage_real
+                epoch_loss["dage_disc_loss"] += dage_real.item()
+                if vm[idx].sum() > 0:
+                    with torch.no_grad():
+                        epoch_loss["dage_val_loss"] += donor_age_loss(
+                            self.disc_age, real_feat, at[idx], vm[idx], batch_label, dn[idx], l2=False).item()
+                    vcount["dage_val_loss"] += 1
+            disc_objective.backward()
+            disc_optim.step()
+            # 2. batch discriminator update (unchanged; its loss is not used by the VAE, as in scCobra)
+            batch_disc_optim.zero_grad()
+            q, mu, sigma = self.encoder(real_data)
+            domin_loss = self.domain_loss(self.batch_discriminator(mu), batch_label)
+            domin_loss.backward()
+            batch_disc_optim.step()
+            return domin_loss
+
     return SCCobraAge
 
 
 def run_sccobra_age(adata, lambda_age: float, shuffle: bool = False, seed: int = 0, smoke: bool = False,
                     max_iteration: int = 30000, device: str | None = None, num_workers: int = 2,
-                    checkpoint: str | None = None, lambda_dage: float = 0.0, donor_level: bool = False,
+                    checkpoint: str | None = None, no_gan: bool = False, lambda_dage: float = 0.0, donor_level: bool = False,
                     z_noise: float = 0.0, head_l2: float = 0.01, val_frac: float = 0.0):
     """Train scCobra-Age on `adata` (raw counts in X, batch = dataset), scCobra's preprocessing and settings.
     seed = offset added to scCobra's default seed (124). checkpoint: file for scCobra's early stopping, which reloads the
@@ -222,7 +246,8 @@ def run_sccobra_age(adata, lambda_age: float, shuffle: bool = False, seed: int =
         mask = np.where(val_mask, 0.0, mask)
         val_mask = val_mask.astype(float)
     model = SCCobraAge(proc.shape[1], n_domain=len(proc.obs["batch"].cat.categories), lambda_age=lambda_age,
-                       head_l2=head_l2, lambda_dage=lambda_dage, donor_level=donor_level, z_noise=z_noise)
+                       head_l2=head_l2, lambda_dage=lambda_dage, donor_level=donor_level, z_noise=z_noise,
+                       no_gan=no_gan)
     hist = model.fit_age(trainloader, target, mask, weight, lr=2e-4, max_iteration=20 if smoke else max_iteration,
                          device=device, early_stopping=EarlyStopping(patience=10, checkpoint_file=checkpoint or os.path.join(
                              tempfile.mkdtemp(prefix="sccobra_age_"), "model.pt")),
@@ -230,7 +255,7 @@ def run_sccobra_age(adata, lambda_age: float, shuffle: bool = False, seed: int =
     z = model.encodeBatch(testloader, device=device, eval=True)
     emb = pd.DataFrame(z, index=proc.obs_names).reindex(adata.obs_names)
     assert emb.notna().all().all(), "scCobra-Age dropped cells"
-    info = {"lambda_age": lambda_age, "lambda_dage": lambda_dage, "donor_level": donor_level, "z_noise": z_noise,
+    info = {"lambda_age": lambda_age, "no_gan": no_gan, "lambda_dage": lambda_dage, "donor_level": donor_level, "z_noise": z_noise,
             "head_l2": head_l2, "val_frac": val_frac,
             "n_val_donors": 0 if val_mask is None else int(len(set(donor_keys[val_mask > 0]))),
             "val_losses_by_epoch": {k: [round(float(v), 4) for v in hist[k]] for k in hist.columns if "val" in k},
