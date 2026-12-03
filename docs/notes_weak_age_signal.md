@@ -57,3 +57,8 @@ What it suggests (to confirm with the full table):
 | Guard against overfitting | Trees can learn donor identity; a gain counts only if the shuffled-age AUC stays ~0.5 and the permutation p stays small (quick test: shuffled Gur AUC 0.44) | Report shuffled controls next to every nonlinear number |
 
 Placement: short robustness paragraph + two-row table (linear vs trees) in the benchmark section.
+
+Second nonlinear probe (decided 2026-12-03): run a weighted kNN probe (`--probes knn`, k = 30, same donor / age-group
+weights) **only if the trees gain holds** in the full table (shuffled-age AUC ~0.5, small permutation p). If kNN agrees
+with trees, the gain is not specific to one model and two probes suffice for the report. No neural-network probe (it
+would repeat the trees result with more tuning).

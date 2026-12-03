@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from sklearn.base import BaseEstimator
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.pipeline import make_pipeline
@@ -74,13 +75,14 @@ def _balanced_weights(donors: np.ndarray, y: np.ndarray) -> np.ndarray:
     return w
 
 
-PROBE = "linear"   # age probe: "linear" (logistic regression, the default everywhere) or "hgb" (nonlinear check)
+PROBE = "linear"   # age probe: "linear" (logistic regression, the default everywhere), "hgb" or "knn" (nonlinear checks)
+KNN_K = 30
 
 
 def set_probe(kind: str) -> None:
     """Switch the age probe used by `age_signal` / `_pair_auc` (scripts/nonlinear_probe.py)."""
     global PROBE
-    if kind not in ("linear", "hgb"):
+    if kind not in ("linear", "hgb", "knn"):
         raise ValueError(kind)
     PROBE = kind
 
@@ -92,7 +94,34 @@ def hgb_params() -> dict:
                 early_stopping=False, random_state=config.SEED)
 
 
+class WeightedKNN(BaseEstimator):
+    """k-nearest-neighbour probe that respects the sample weights of the other probes (each donor and each age group
+    counts equally): the score of a cell = weighted mean of the targets of its k nearest training cells. Classifier
+    (targets 0/1 -> predict_proba) or regressor (continuous targets -> predict). Use after StandardScaler."""
+
+    def __init__(self, k: int = KNN_K):
+        self.k = k
+
+    def fit(self, X, y, sample_weight=None):
+        from sklearn.neighbors import NearestNeighbors
+        self.y_ = np.asarray(y, dtype=float)
+        self.w_ = np.ones(len(self.y_)) if sample_weight is None else np.asarray(sample_weight, dtype=float)
+        self.nn_ = NearestNeighbors(n_neighbors=min(self.k, len(self.y_))).fit(X)
+        return self
+
+    def predict(self, X):
+        _, idx = self.nn_.kneighbors(X)
+        w = self.w_[idx]
+        return (w * self.y_[idx]).sum(1) / w.sum(1)
+
+    def predict_proba(self, X):
+        p = self.predict(X)
+        return np.column_stack([1 - p, p])
+
+
 def _classifier():
+    if PROBE == "knn":
+        return make_pipeline(StandardScaler(), WeightedKNN())
     if PROBE == "hgb":
         from sklearn.ensemble import HistGradientBoostingClassifier
         return make_pipeline(HistGradientBoostingClassifier(**hgb_params()))

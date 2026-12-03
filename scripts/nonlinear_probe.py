@@ -3,7 +3,9 @@ scCobra-Age v2 results; reported as a post-hoc robustness check.)
 
 Every age metric so far reads age out of the embedding with a linear probe (logistic / ridge regression). Here the same
 metrics are computed with a linear and a nonlinear probe (gradient-boosted trees, src/metrics.hgb_params) on the SAME
-splits, pairs and permutations, so the only difference is the probe.
+splits, pairs and permutations, so the only difference is the probe. Second nonlinear check, run only if the trees
+gain holds (decided 2026-12-03): weighted kNN (metrics.WeightedKNN, k = 30: weighted share of old donors among a cell's
+30 nearest training cells, same weights as the other probes); `--probes knn`.
 
 | Metric | Cells | How (both probes) |
 |---|---|---|
@@ -71,6 +73,9 @@ def pair_auc(z, y, donors, pairs):
 
 def _regressor(probe):
     from sklearn.pipeline import make_pipeline
+    if probe == "knn":
+        from sklearn.preprocessing import StandardScaler
+        return make_pipeline(StandardScaler(), metrics.WeightedKNN())
     if probe == "hgb":
         from sklearn.ensemble import HistGradientBoostingRegressor
         p = {k: v for k, v in metrics.hgb_params().items()}
