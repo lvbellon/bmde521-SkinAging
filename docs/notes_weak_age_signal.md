@@ -29,3 +29,31 @@ signal is weak would be selection by outcome; shown only as a labelled post hoc 
 Sources: PMC7181753 (Solé-Boldo preprint/HCA), PMC8776708 (Ahlers), PMC8479118 (Squair), PMC8595682 (scPower),
 PMC2211509 (Parker 2007), PMC10152625 (LOO bias 2023), arXiv 1801.09386 (leave-pair-out),
 doi 10.1038/s41592-021-01336-8 (scIB), doaj e177bd73166246529722a912546cbae5 (Zakar-Polyák).
+
+## Linear vs nonlinear age probe (added 2026-12-03, branch `eval/nonlinear-probe`) — PRELIMINARY
+
+Post hoc robustness check, decided after the scCobra-Age v2 results; report it as such. Every age metric so far reads
+age out of the embedding with a linear probe (logistic / ridge regression). `scripts/nonlinear_probe.py` repeats the
+metrics with gradient-boosted trees (`metrics.hgb_params`: 100 trees, 15 leaves, min 50 cells per leaf, L2 1) on the
+same test donors, Gur donor pairs and permutations; only the probe differs. The linear probe reproduces the existing
+numbers exactly. Gur Spearman here uses 5-fold donor-grouped CV (not leave-one-donor-out), so it is only compared
+between probes. Table: `results/tables/nonlinear_probe.csv`.
+
+First result (scVI only, quick test run; full run of all methods x 3 seeds pending — update this section):
+
+| Probe | Held-out age AUC (wide-age test donors) | Gur cell AUC | Gur donor AUC | Gur Spearman (5-fold) |
+|---|---|---|---|---|
+| Linear | 0.544 | 0.579 | 0.747 | 0.36 |
+| Trees | 0.541 | 0.633 | 0.893 | 0.59 |
+
+What it suggests (to confirm with the full table):
+
+| Point | Meaning | Use in the report |
+|---|---|---|
+| Age is in the embedding, but not as one linear direction | Ageing probably acts within fibroblast subpopulations (subtype-specific shifts, loss of fibroblast priming), not along a single axis | Possibly changes the headline from "age signal is weak after integration" to "age signal survives integration but is nonlinear" |
+| Linear metrics may understate every method | All earlier age numbers (benchmark, scVI-Age, scCobra-Age) are lower bounds of what the embedding holds | Say "linearly readable age signal", or report both probes; pre-empts the reviewer question "is your probe too weak?" |
+| Reframes scVI-Age | Its age head is linear. If its gain over lambda = 0 holds only with the linear probe, the age loss mainly aligns age along one direction (useful downstream, smaller claim); if it holds with trees too, the claim is stronger | Decide wording after the full table |
+| Gur gains, wide-age test donors do not | Wide-age test fits have few donors per cell type and one fixed test pair: too little data for a flexible probe, very noisy. Gur (one study, 91 donors, all fibroblasts) is the more reliable external age readout | State in methods/limitations; consistent with the underpowered real-age test above |
+| Guard against overfitting | Trees can learn donor identity; a gain counts only if the shuffled-age AUC stays ~0.5 and the permutation p stays small (quick test: shuffled Gur AUC 0.44) | Report shuffled controls next to every nonlinear number |
+
+Placement: short robustness paragraph + two-row table (linear vs trees) in the benchmark section.
