@@ -1,0 +1,3 @@
+run_real,run_shuffled,kind,n_items,spearman_scores,partial_spearman_size,rho_score_size_real,rho_score_size_shuffled,sig_real,sig_shuffled,same_drug_regulation,same_idrem_suggestion
+gur,gur_shuffled,compounds,138,0.8909505238064791,0.8769853955264094,0.21299651859619187,0.2283281993084423,9,11,1.0,0.4420289855072464
+gur,gur_shuffled,pathways,2352,0.9719002725370903,0.9292701804691343,0.7159559865539764,0.7283143733075184,222,264,1.0,0.1054421768707483

@@ -1,0 +1,3 @@
+run_a,run_b,kind,n_a,n_b,n_common_names,n_comparable,spearman_scores,sig_a,sig_b,sig_both,sig_jaccard,top20_jaccard,all_sig_a,all_sig_b,all_sig_both
+gur,gur_shuffled,compounds,138,138,138,138,0.8909505238064791,9,11,9,0.8181818181818182,0.6,9,11,9
+gur,gur_shuffled,pathways,2352,2352,2352,2352,0.9719002725370903,222,264,204,0.723404255319149,1.0,222,264,204
