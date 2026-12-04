@@ -11,7 +11,9 @@ Stages: 0 = young (18-39), 1 = middle (40-59), 2 = old (>= 60). Label (`name.sim
 (`cluster_robust` of the atlas) for gur; "Fibroblasts" for the integrated runs (no subtype labels).
 Writes plain files (X.npz, obs.csv, var.csv) to <data>/unagi/inputs/<run>/; scripts/unagi_assemble.py (UNAGI
 environment, anndata 0.8) turns them into <data>/unagi/<run>/dataset.h5ad.
-Usage: python scripts/prepare_unagi.py [gur] [integrated]
+| gur_hvg3000 (A', added 2026-12-03) | same Gur cells and labels as gur | log1p(counts / total * 1e4), as int_raw | our 3,000 HVG |
+
+Usage: python scripts/prepare_unagi.py [gur] [integrated] [gur_hvg3000]
 """
 import sys
 import time
@@ -93,8 +95,28 @@ def prepare_integrated():
     write("int_scviage", np.log1p(expr), obs, adata.var_names)
 
 
+def prepare_gur_hvg3000():
+    """A' (added 2026-12-03): the same Gur cells and labels as `gur`, but on OUR 3,000 HVG and normalised exactly like
+    int_raw (log1p per 1e4 over these genes). A' vs B0-B2 differ only in the cells, not in the genes (gur and the
+    integrated runs share only 449 genes, which limits the A vs B comparison)."""
+    adata = ad.read_h5ad(config.PROCESSED_DIR / "combined_hvg_gur.h5ad")
+    g_obs = pd.read_csv(OUT / "gur" / "obs.csv", index_col=0, dtype={"stage": str})
+    m = (adata.obs.dataset.astype(str) == GUR).values
+    names = pd.Index(adata.obs_names[m].str.replace(r"^gur_", "", regex=True))   # combined file prefixes "gur_"
+    common = g_obs.index.intersection(names)
+    print("Gur cells: gur run", len(g_obs), "| combined", len(names), "| shared", len(common), flush=True)
+    ln = adata[np.where(m)[0][names.get_indexer(common)]].copy()
+    ln.obs_names = common
+    ln.X = ln.X.tocsr()
+    sc.pp.normalize_total(ln, target_sum=1e4)
+    sc.pp.log1p(ln)
+    write("gur_hvg3000", ln.X, g_obs.loc[common], adata.var_names)
+
+
 if __name__ == "__main__":
     todo = sys.argv[1:] or ["gur", "integrated"]
+    if "gur_hvg3000" in todo:
+        prepare_gur_hvg3000()
     if "cellanova" in todo:    # rebuild B1 only
         adata = ad.read_h5ad(config.PROCESSED_DIR / "combined_hvg_gur.h5ad")
         adata.X = adata.X.tocsr()
