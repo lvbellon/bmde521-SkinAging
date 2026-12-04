@@ -78,11 +78,15 @@ def cellanova_control_pool(adata) -> list[str]:
 
 
 def run_cellanova(adata, n_pcs: int = 50, smoke: bool = False, control_pool: list[str] | None = None,
-                  return_denoised: bool = False):
+                  return_denoised: bool = False, denoised_lognorm: bool = False):
     """Returns (embedding = PCA of the CellANOVA 'denoised' matrix, control pool).
     Memory: several dense cells x genes layers; use a subsample (~70k cells for
     standard Colab). control_pool: default = `cellanova_control_pool(adata)`.
-    return_denoised=True: also returns the denoised (corrected) expression, cells x genes, in `adata` order."""
+    return_denoised=True: also returns the denoised (corrected) expression, cells x genes, in `adata` order.
+    It is on CellANOVA's standardised scale (each gene centred and scaled: values can be negative); a positive
+    per-gene rescaling, so per-gene statistics such as t are unchanged.
+    denoised_lognorm=True: undo the standardisation (x * gene SD + gene mean, CellANOVA's log1p of counts per 1e5),
+    clip at 0 and convert to log1p(counts per 1e4), the scale of the other methods (needed e.g. by UNAGI)."""
     import types
 
     import anndata as ad
@@ -113,5 +117,9 @@ def run_cellanova(adata, n_pcs: int = 50, smoke: bool = False, control_pool: lis
     assert emb.notna().all().all(), "CellANOVA cell order could not be matched"
     if return_denoised:
         order = pd.Index(den.obs_names).get_indexer(adata.obs_names)
-        return emb.values, pool, den.X[order]
+        X = np.asarray(den.X)[order]
+        if denoised_lognorm:
+            X = X * prep.var["std"].values[None, :] + prep.var["mean"].values[None, :]
+            X = np.log1p(np.expm1(np.clip(X, 0, None)) / 10.0)     # per 1e5 -> per 1e4
+        return emb.values, pool, X
     return emb.values, pool

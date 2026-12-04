@@ -35,10 +35,11 @@ def main():
     ap.add_argument("--skip-gur", action="store_true")
     ap.add_argument("--prefixes", nargs="*", default=["scvi_age_"], help="which runs to score (file name prefixes)")
     ap.add_argument("--out", default="scvi_age_v1")
+    ap.add_argument("--base", default=BASE, help="the lambda = 0 run of the same base model (selection rule)")
     args = ap.parse_args()
     runs = sorted({f.stem for pre in args.prefixes for f in EMB.glob(f"{pre}*.npy")
                    if not f.stem.endswith((".obs_names", "_smoke"))})
-    methods = ["unintegrated_pca_d10", "scvi"] + runs
+    methods = ["unintegrated_pca_d10", "scvi", "sccobra"] + runs
     obs_all = ad.read_h5ad(DATA, backed="r").obs.copy()
     keep = (obs_all.dataset.astype(str) != GUR).values
     obs = obs_all[keep]
@@ -73,9 +74,9 @@ def main():
     tab = scib.join(age).join(gur)
     info = {m: json.loads((EMB / f"{m}.json").read_text()) for m in runs}
     tab["lambda_age"] = [info.get(m, {}).get("lambda_age", np.nan) for m in tab.index]
-    tab["lambda_adv"] = [info.get(m, {}).get("lambda_adv", np.nan) for m in tab.index]
+    tab["lambda_adv"] = [info.get(m, {}).get("lambda_adv", 0.0 if m in info else np.nan) for m in tab.index]
     tab["shuffled"] = [info.get(m, {}).get("shuffle", False) for m in tab.index]
-    b = tab.loc[BASE]
+    b = tab.loc[args.base]
     tab["passes_rule"] = ((tab["iLISI"] >= b["iLISI"] - MARGIN) & (tab["KMeans ARI"] >= b["KMeans ARI"] - MARGIN))
     tab.to_csv(config.TABLE_DIR / f"{args.out}.csv")
     cand = tab[tab.passes_rule & ~tab.shuffled.astype(bool) & (tab.lambda_age > 0)]
