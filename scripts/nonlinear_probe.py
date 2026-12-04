@@ -39,6 +39,9 @@ EMB = config.PROCESSED_DIR / "embeddings_gur"
 GUR = "Gur_2022_external"
 OUT = config.TABLE_DIR / "nonlinear_probe.csv"
 SEEDS = ("", "_s1", "_s2")
+COLUMNS = ["method", "probe", "wide_test_auc", "wide_test_auc_shuffled", "gur_cell_auc", "gur_donor_auc",
+           "gur_cell_auc_shuffled", "gur_spearman_cv", "gur_spearman_null_mean", "gur_spearman_p", "seconds"]
+# fixed column order: the reference row has no wide-age columns, and appended rows must line up with the header
 METHODS = (["unintegrated_pca_d10", "scvi", "sccobra"]
            + [m + s for s in SEEDS for m in ("scvi_age_la0_ad0", "scvi_age2_la10_ad0", "scvi_age2_la10_ad0_shuffled",
                                              "sccobra_age_la0", "sccobra_age2_la10_d0", "sccobra_age2_la10_d10")])
@@ -164,7 +167,7 @@ def main():
             row.update(gur_spearman_cv=obs_r, gur_spearman_null_mean=null.mean(),
                        gur_spearman_p=((null >= obs_r - 1e-12).sum() + 1) / (len(null) + 1),
                        seconds=round(time.time() - t))
-            pd.DataFrame([row]).to_csv(OUT, mode="a", header=not OUT.exists(), index=False)
+            pd.DataFrame([row]).reindex(columns=COLUMNS).to_csv(OUT, mode="a", header=not OUT.exists(), index=False)
             print(time.strftime("%H:%M:%S"), json.dumps({k: (round(v, 3) if isinstance(v, float) else v)
                                                          for k, v in row.items()}), flush=True)
 
