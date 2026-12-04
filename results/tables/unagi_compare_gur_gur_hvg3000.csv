@@ -1,0 +1,3 @@
+run_a,run_b,kind,n_a,n_b,n_common_names,n_comparable,spearman_scores,sig_a,sig_b,sig_both,sig_jaccard,top20_jaccard,all_sig_a,all_sig_b,all_sig_both
+gur,gur_hvg3000,compounds,138,217,24,18,0.9253886010362693,5,5,5,1.0,1.0,9,29,6
+gur,gur_hvg3000,pathways,2352,2304,1763,96,0.918325544801579,25,26,24,0.8888888888888888,0.7391304347826086,222,293,167

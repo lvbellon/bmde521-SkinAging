@@ -1,0 +1,218 @@
+item,perturbation score,pval_adjusted,drug_regulation,idrem_suggestion,rank
+balicatib,0.32469487112813633,2.2630913831811483e-07,['CTSK:+'],['CTSK:+'],1
+odanacatib,0.32469487112813633,2.2630913831811483e-07,['CTSK:-'],['CTSK:+'],2
+sunitinib,0.3029359776078037,1.4339489156078855e-06,"['FLT1:+', 'KDR:+', 'KIT:-', 'PDGFRA:+']","['FLT1:+', 'KDR:-', 'KIT:+', 'PDGFRA:+']",3
+ON-01910,0.30283300443766326,1.446090060142069e-06,"['FLT1:-', 'PDGFRA:-', 'PLK1:-', 'CDK1:-']","['FLT1:+', 'PDGFRA:+', 'PLK1:+', 'CDK1:-']",4
+nintedanib,0.3027684654895641,1.453749798985271e-06,"['FLT1:-', 'KDR:-', 'PDGFRA:-']","['FLT1:+', 'KDR:-', 'PDGFRA:+']",5
+imatinib,0.3027359867783751,1.457619210776251e-06,"['CSF1R:-', 'KIT:-', 'PDGFRA:-']","['CSF1R:-', 'KIT:+', 'PDGFRA:+']",6
+"tivozanib,pazopanib",0.3025960501345927,1.474404121459827e-06,"['FLT1:+', 'KDR:+', 'KIT:+', 'PDGFRA:+']","['FLT1:+', 'KDR:-', 'KIT:+', 'PDGFRA:+']",7
+amuvatinib,0.3022383996414724,1.5181498831395857e-06,"['KIT:-', 'PDGFRA:+']","['KIT:+', 'PDGFRA:+']",8
+tandutinib,0.3022383996414724,1.5181498831395857e-06,"['KIT:+', 'PDGFRA:-']","['KIT:+', 'PDGFRA:+']",9
+"trapidil,crenolanib",0.30207244413321555,1.5388690060014198e-06,['PDGFRA:-'],['PDGFRA:+'],10
+masitinib,0.3019014897032901,1.5604957392945096e-06,"['KIT:+', 'PDGFRA:+']","['KIT:+', 'PDGFRA:+']",11
+regorafenib,0.30138588791780274,1.627502284273774e-06,"['FLT1:+', 'KDR:+', 'KIT:+', 'PDGFRA:-']","['FLT1:+', 'KDR:-', 'KIT:+', 'PDGFRA:+']",12
+ENMD-2076,0.3008713886689517,1.6971113349084632e-06,"['KDR:-', 'PDGFRA:+']","['KDR:-', 'PDGFRA:+']",13
+orantinib,0.30056579075095435,1.7397992752021807e-06,"['KDR:-', 'PDGFRA:+', 'AURKB:-']","['KDR:-', 'PDGFRA:+', 'AURKB:+']",14
+fomepizole,0.29517419501111275,2.685552732750729e-06,['ADH1B:-'],['ADH1B:+'],15
+CTS-1027,0.23690772699469467,0.00017748372841763782,"['MMP2:+', 'MMP3:-', 'MMP9:+']","['MMP2:+', 'MMP3:+', 'MMP9:-']",16
+marimastat,0.23671916357043166,0.00017964169048600986,"['MMP1:+', 'MMP2:+', 'MMP7:-']","['MMP1:+', 'MMP2:+', 'MMP7:+']",17
+PD-166793,0.23657972083575718,0.00018125325856888086,"['MMP2:-', 'MMP3:-']","['MMP2:+', 'MMP3:+']",18
+"oleamide,varespladib",0.22760869130189315,0.00031849378151460606,['PLA2G2A:-'],['PLA2G2A:-'],19
+PX-12,0.18710543815794317,0.003115910373563402,"['TXN:+', 'TXNRD1:+']","['TXN:+', 'TXNRD1:+']",20
+androstenedione,0.1848765255757523,0.0034888631838446704,['AKR1C3:+'],['AKR1C3:-'],21
+rutin,0.1848765255757523,0.0034888631838446704,['AKR1C3:-'],['AKR1C3:-'],22
+flufenamic-acid,0.18262615157395862,0.003905607969642899,"['PTGS2:-', 'AKR1C3:+']","['PTGS2:+', 'AKR1C3:-']",23
+"gedunin,BIIB-021,PU-H71,NVP-AUY922,ganetespib,tanespimycin,geldanamycin,alvespimycin",0.1670881536758456,0.008214389464893612,['HSP90AA1:+'],['HSP90AA1:+'],24
+BAY-11-7085,0.16652099093672165,0.008430479170296712,['NFKBIA:+'],['NFKBIA:+'],25
+"isoflupredone-acetate,halcinonide,mometasone,prednisolone-acetate,betamethasone-acetate,hydrocortisone-acetate,hydrocortisone-hemisuccinate,halometasone,loteprednol,alclometasone,dexamethasone,fluticasone,betamethasone,cortisone-acetate,beclomethasone-dipropionate,mifepristone,amcinonide,cortisol,clocortolone,deflazacort,budesonide",0.13831245634264788,0.027674946952805812,['NR3C1:+'],['NR3C1:+'],26
+"fluticasone-propionate,hydrocortisone,prednisolone-hemisuccinate,fluocinolone-acetonide,methylprednisolone,beclometasone,guggulsterone,hydrocortisone-valerate,clocortolone-pivalate,flumetasone,dexamethasone-acetate,flunisolide,triamcinolone,medrysone,clobetasol,isoflupredone,prednisone,diflorasone,rimexolone,prednicarbate,betamethasone-valerate,ciclesonide",0.13831245634264788,0.027674946952805812,['NR3C1:-'],['NR3C1:+'],27
+"rivaroxaban,otamixaban,betrixaban",0.12613628192673815,0.04347709537423461,['F10:-'],['F10:-'],28
+"edoxaban,apixaban",0.12613628192673815,0.04347709537423461,['F10:+'],['F10:-'],29
+"bosentan,IRL-2500",0.10210978825941287,0.09538648393236282,['EDNRB:+'],['EDNRB:+'],30
+"ambrisentan,macitentan",0.10210978825941287,0.09538648393236282,['EDNRB:-'],['EDNRB:+'],31
+SID-26681509,0.08844826392274338,0.14031032270695787,['CTSL:+'],['CTSL:+'],32
+fumagillin,0.08108857051011667,0.1696976298332784,['METAP2:+'],['METAP2:+'],33
+TNP-470,0.08108857051011667,0.1696976298332784,['METAP2:-'],['METAP2:+'],34
+tolcapone,0.07864817152228223,0.18025654990276352,['COMT:+'],['COMT:-'],35
+entacapone,0.07864817152228223,0.18025654990276352,['COMT:-'],['COMT:-'],36
+carfilzomib,0.054109792892480635,0.30769256659615696,['PSMB5:+'],['PSMB5:+'],37
+bortezomib,0.054109792892480635,0.30769256659615696,['PSMB5:-'],['PSMB5:+'],38
+bindarit,0.04678631366930193,0.35217902998867556,"['CCL2:-', 'CCL8:+']","['CCL2:+', 'CCL8:+']",39
+CX-4945,0.042262966165540684,0.3807545897727711,['CSNK2A2:+'],['CSNK2A2:-'],40
+oxalomalic-acid,0.035304175209139844,0.42596158578483245,['ACO1:+'],['ACO1:+'],41
+"droxidopa,epinephrine",0.034620204592357214,0.43046844722487165,"['ADRA2A:+', 'ADRA2C:-', 'ADRB2:-']","['ADRA2A:-', 'ADRA2C:-', 'ADRB2:+']",42
+"prazosin,lisuride,brimonidine,pergolide",0.032807634076510786,0.442454302039319,"['ADRA2A:-', 'ADRA2C:+']","['ADRA2A:-', 'ADRA2C:-']",43
+"oxymetazoline,apomorphine,bromocriptine",0.032807634076510786,0.442454302039319,"['ADRA2A:+', 'ADRA2C:-']","['ADRA2A:-', 'ADRA2C:-']",44
+GGTI-298,0.032355968065179125,0.4454496609769474,['CDKN1A:-'],['CDKN1A:-'],45
+celiprolol,0.029979080852187794,0.4612600953829361,"['ADRA2A:-', 'ADRB2:+']","['ADRA2A:-', 'ADRB2:+']",46
+"WB-4101,cabergoline,lurasidone,RX-821002,mirtazapine,xylometazoline,clonidine,yohimbine,tolazoline",0.0295095607028259,0.46439128344257663,"['ADRA2A:+', 'ADRA2C:+']","['ADRA2A:-', 'ADRA2C:-']",47
+medetomidine,0.0295095607028259,0.46439128344257663,"['ADRA2A:-', 'ADRA2C:-']","['ADRA2A:-', 'ADRA2C:-']",48
+"scoulerine,methyldopa,lofexidine,imiloxan",0.02819600683686055,0.47316236508406107,['ADRA2A:-'],['ADRA2A:-'],49
+"rilmenidine,phentolamine,guanaben-acetate,RS-79948,idazoxan,piribedil,guanfacine",0.02819600683686055,0.47316236508406107,['ADRA2A:+'],['ADRA2A:-'],50
+"antimycin-a,MT-21",0.021617802857202287,0.5171977603555472,['CYCS:-'],['CYCS:+'],51
+"dipyridamole,cladribine",0.021556595337479018,0.5176073399495239,['ADA:-'],['ADA:+'],52
+vidarabine,0.021556595337479018,0.5176073399495239,['ADA:+'],['ADA:+'],53
+CPI-613,0.019040827817901604,0.5344209250498856,['PDHA1:-'],['PDHA1:-'],54
+"W-13,ML-7",0.018799605971905192,0.5360303322954358,['MYLK:-'],['MYLK:-'],55
+cilastatin,0.01721750513020456,0.5465701366221698,['DPEP1:+'],['DPEP1:-'],56
+cytosporone-b,0.015162784270768746,0.5602085886272612,['NR4A1:+'],['NR4A1:+'],57
+racecadotril,0.015055570510136469,0.5609184183792857,['MME:+'],['MME:+'],58
+"thiorphan,sacubitril",0.015055570510136469,0.5609184183792857,['MME:-'],['MME:+'],59
+ursolic-acid,0.012790858795942387,0.5758631219954488,['HSD11B1:+'],['HSD11B1:-'],60
+"pyrrolidine-dithiocarbamate,carbenoxolone,chenodiol,enoxolone",0.012790858795942387,0.5758631219954488,['HSD11B1:-'],['HSD11B1:-'],61
+adrenosterone,0.012573243688776098,0.5772937768394728,"['HSD11B1:+', 'HSD11B2:-']","['HSD11B1:-', 'HSD11B2:+']",62
+ubenimex,0.012338011328210118,0.5788391054067259,['RNPEP:-'],['RNPEP:-'],63
+YC-1,0.01081622041539696,0.5888059776528594,['GUCY1A2:-'],['GUCY1A2:-'],64
+LY-83583,0.01081622041539696,0.5888059776528594,['GUCY1A2:+'],['GUCY1A2:-'],65
+triacsin-c,0.010130266403574742,0.5932803216014115,['ACSL1:-'],['ACSL1:-'],66
+BRD-K55186349,0.009899432327773782,0.5947833040393276,['APLNR:-'],['APLNR:+'],67
+aminocaproic-acid,0.009719544337438322,0.5959536045625684,['PLAT:+'],['PLAT:+'],68
+telcagepant,0.009536411753852688,0.5971441318882158,"['CALCRL:-', 'RAMP1:-']","['CALCRL:-', 'RAMP1:-']",69
+zebularine,0.009464254488430784,0.5976129727511352,['CDA:-'],['CDA:+'],70
+tetrahydrouridine,0.009464254488430784,0.5976129727511352,['CDA:+'],['CDA:+'],71
+R-59022,0.009434933771419633,0.5978034436442223,['DGKA:-'],['DGKA:+'],72
+estramustine-phosphate,0.00937751021923217,0.5981764066123872,['MAP2:-'],['MAP2:-'],73
+"PCI-24781,tubacin,vorinostat,PCI-34051",0.008529880856948469,0.6036711436225873,['HDAC6:+'],['HDAC6:+'],74
+"WT-171,droxinostat,tubastatin-a,belinostat,ACY-1215,NCH-51,apicidin",0.008529880856948469,0.6036711436225873,['HDAC6:-'],['HDAC6:+'],75
+eflornithine,0.007831596280272864,0.6081823896755743,['ODC1:-'],['ODC1:+'],76
+GSK-650394,0.007715930356984198,0.6089282614418856,['SGK1:-'],['SGK1:-'],77
+timofibrate,0.007467976276815912,0.6105258408335505,['LPL:+'],['LPL:+'],78
+"gemfibrozil,clinofibrate",0.007467976276815912,0.6105258408335505,['LPL:-'],['LPL:+'],79
+BMS-927711,0.007144370132207682,0.6126080396172242,"['CALCRL:+', 'CALCA:-']","['CALCRL:-', 'CALCA:+']",80
+MK-3207,0.007144370132207682,0.6126080396172242,"['CALCRL:-', 'CALCA:+']","['CALCRL:-', 'CALCA:+']",81
+polydatin,0.00623673524552096,0.6184306522250962,['ICAM1:+'],['ICAM1:+'],82
+"PF-3845,PF-750,JNJ-1661010",0.006100875243309533,0.6192999487087016,['FAAH:+'],['FAAH:-'],83
+"LY-2183240,PF-04457845",0.006100875243309533,0.6192999487087016,['FAAH:-'],['FAAH:-'],84
+5-BDBD,0.005781084555417299,0.6213437376091011,['P2RX4:+'],['P2RX4:+'],85
+amiloride,0.005210691884441046,0.6249806835819502,"['ASIC1:+', 'SCNN1A:-']","['ASIC1:-', 'SCNN1A:+']",86
+bacitracin,0.004982426238556149,0.6264330669297159,['IDE:-'],['IDE:-'],87
+plerixafor,0.00478280098558114,0.6277017509022963,['CXCR4:-'],['CXCR4:+'],88
+"theophylline,doxofylline,roflumilast,Ro-20-1724,apremilast",0.004434574859895912,0.6299115206711279,['PDE4B:+'],['PDE4B:+'],89
+pentoxifylline,0.004434574859895912,0.6299115206711279,"['PDE4B:+', 'TNF:-']","['PDE4B:+', 'TNF:+']",90
+"ibudilast,dyphylline,cilomilast,rolipram,piclamilast",0.004434574859895912,0.6299115206711279,['PDE4B:-'],['PDE4B:+'],91
+protoporphyrin-ix,0.004240534493498894,0.6311410073184519,['HMOX1:+'],['HMOX1:+'],92
+bergenin,0.004108069221927023,0.6319795700100076,"['IL1B:-', 'TNF:+']","['IL1B:-', 'TNF:+']",93
+"hypoestoxide,tanshinone-iia",0.004108069221927023,0.6319795700100076,"['IL1B:-', 'TNF:-']","['IL1B:-', 'TNF:+']",94
+diacerein,0.004108069221927023,0.6319795700100076,['IL1B:-'],['IL1B:-'],95
+"sotrastaurin,hispidin",0.0038454842260052017,0.6336399858763262,['PRKCB:+'],['PRKCB:+'],96
+enzastaurin,0.0038454842260052017,0.6336399858763262,['PRKCB:-'],['PRKCB:+'],97
+HMN-214,0.0035688676829039832,0.6353864256941778,"['CSF1R:-', 'FLT1:+', 'KDR:+', 'KIT:+']","['CSF1R:-', 'FLT1:+', 'KDR:-', 'KIT:+']",98
+JNJ-7706621,0.0035376484000696914,0.6355833554775873,"['AURKB:-', 'CDK1:-']","['AURKB:+', 'CDK1:-']",99
+"mycophenolate-mofetil,ribavirin,merimepodib,AVN-944,thioguanine",0.0035365202808272404,0.6355904709317122,['IMPDH1:-'],['IMPDH1:+'],100
+ellagic-acid,0.003382150956433867,0.6365636922236677,"['CA14:+', 'CA2:+', 'CA4:+', 'CA6:+']","['CA14:+', 'CA2:-', 'CA4:-', 'CA6:+']",101
+linifanib,0.003362779465908647,0.6366857577010059,"['CSF1R:-', 'FLT1:+', 'KDR:+']","['CSF1R:-', 'FLT1:+', 'KDR:-']",102
+"parecoxib,nimesulide",0.0033503218108463105,0.6367642497292165,"['LTF:+', 'PTGS2:-']","['LTF:-', 'PTGS2:+']",103
+acetazolamide,0.0032177201052523505,0.6375993776610336,"['CA14:+', 'CA2:+', 'CA4:+']","['CA14:+', 'CA2:-', 'CA4:-']",104
+fingolimod,0.0031958866427312473,0.6377368225628526,"['S1PR1:+', 'S1PR5:+']","['S1PR1:+', 'S1PR5:+']",105
+SEW-2871,0.0031958866427312473,0.6377368225628526,['S1PR1:+'],['S1PR1:+'],106
+methazolamide,0.00312581683457649,0.638177802448821,"['CA2:-', 'CA4:-']","['CA2:-', 'CA4:-']",107
+diclofenamide,0.00312581683457649,0.638177802448821,"['CA2:+', 'CA4:+']","['CA2:-', 'CA4:-']",108
+"PHA-793887,purvalanol-a,PHA-848125,BMS-265246,NSC-693868,BRD-K71726959,indirubin,CGP-60474",0.0030619206061246323,0.6385797694430322,['CDK1:-'],['CDK1:-'],109
+"olomoucine,aminopurvalanol-a,TG-02,dinaciclib,alvocidib,AT-7519,kenpaullone",0.0030619206061246323,0.6385797694430322,['CDK1:+'],['CDK1:-'],110
+adaprev,0.0030055770897232533,0.638934095965535,['M6PR:+'],['M6PR:-'],111
+topiramate,0.002990460402443812,0.6390291397573326,"['GABRP:+', 'CA2:-', 'CA4:-']","['GABRP:+', 'CA2:-', 'CA4:-']",112
+"lenvatinib,motesanib",0.0029685827877197713,0.6391666766137292,"['FLT1:-', 'KDR:-', 'KIT:+']","['FLT1:+', 'KDR:-', 'KIT:+']",113
+"piretanide,furosemide",0.002960279731618736,0.6392188702923552,['SLC12A2:-'],['SLC12A2:+'],114
+bumetanide,0.002960279731618736,0.6392188702923552,['SLC12A2:+'],['SLC12A2:+'],115
+"indometacin,resveratrol,meloxicam,naproxol,tenoxicam,bromfenac,acemetacin,naproxen,indoprofen,ibuprofen,fenbufen,phenylbutazone,aminosalicylic-acid,dexketoprofen,lornoxicam,oxaprozin,indobufen,carprofen,suprofen,nepafenac,amtolmetin-guacil,valdecoxib,LM-1685,aceclofenac,niflumic-acid,rutaecarpine,celecoxib,iguratimod",0.002845331267604744,0.6399411787705283,['PTGS2:-'],['PTGS2:+'],116
+"sulindac,harpagoside,balsalazide,ampiroxicam,epirizole,isoxicam,meclofenamic-acid,tiaprofenic-acid,etofenamate,ketorolac,fosfosal,curcumin,aspirin,paracetamol,ketoprofen,fentiazac,mefenamic-acid,diclofenac,diflunisal,tolmetin,ibuprofen-piconol,metoxibutropate,icosapent,piroxicam,DUP-697,deracoxib,etodolac,etoricoxib,azapropazone,rofecoxib,nabumetone,asaraldehyde,lumiracoxib,pterostilbene",0.002845331267604744,0.6399411787705283,['PTGS2:+'],['PTGS2:+'],117
+sulfasalazine,0.002845331267604744,0.6399411787705283,"['ALOX5:+', 'PTGS2:+']","['ALOX5:+', 'PTGS2:+']",118
+mesalazine,0.002845331267604744,0.6399411787705283,"['ALOX5:-', 'PTGS2:-']","['ALOX5:+', 'PTGS2:+']",119
+"cediranib,vatalanib",0.002685523056045874,0.6409445449909176,"['FLT1:+', 'KDR:-', 'KIT:-']","['FLT1:+', 'KDR:-', 'KIT:+']",120
+"labetalol,carvedilol,CGP-12177,nadolol,alprenolol,metoprolol,cimaterol,orciprenaline,ritodrine,terbutaline,fenoterol,penbutolol,salmeterol,formoterol,tulobuterol,propranolol,levalbuterol,indacaterol",0.0026729937336359482,0.6410231701725575,['ADRB2:-'],['ADRB2:+'],121
+"ICI-89406,carteolol,isoprenaline,levobunolol,atenolol,betaxolol,pindolol,dobutamine,sotalol,timolol,bopindolol,isoxsuprine,ICI-118551,asenapine,buphenine,clenbuterol,procaterol,salbutamol,bambuterol",0.0026729937336359482,0.6410231701725575,['ADRB2:+'],['ADRB2:+'],122
+semaxanib,0.0026360912799770326,0.641254709199037,"['FLT1:+', 'KDR:-', 'KIT:+']","['FLT1:+', 'KDR:-', 'KIT:+']",123
+somatostatin,0.00262083225225192,0.6413504345655083,"['SSTR2:-', 'SSTR4:+']","['SSTR2:-', 'SSTR4:+']",124
+"pasireotide,octreotide",0.00262083225225192,0.6413504345655083,['SSTR2:-'],['SSTR2:-'],125
+"triamterene,benzamil",0.002604916421065371,0.6414502708356231,['SCNN1A:+'],['SCNN1A:+'],126
+ftorafur,0.0025614873897421143,0.6417226417562159,['TYMS:-'],['TYMS:-'],127
+"pemetrexed,fluorouracil,raltitrexed,carmofur,5-FP,trifluridine,tegafur,capecitabine,doxifluridine",0.0025614873897421143,0.6417226417562159,['TYMS:+'],['TYMS:-'],128
+"vandetanib,ZM-306416",0.002503546495482011,0.6420859134685519,"['FLT1:-', 'KDR:+']","['FLT1:+', 'KDR:-']",129
+brivanib,0.002503546495482011,0.6420859134685519,"['FLT1:+', 'KDR:-']","['FLT1:+', 'KDR:-']",130
+"lucitanib,TG-100801",0.002395892952206005,0.6427605265751597,"['FLT1:+', 'KDR:+']","['FLT1:+', 'KDR:-']",131
+axitinib,0.002395892952206005,0.6427605265751597,"['FLT1:-', 'KDR:-']","['FLT1:+', 'KDR:-']",132
+WZ-7043,0.0022916351762540866,0.6434134349942533,['CSF1R:+'],['CSF1R:-'],133
+BRD-K54331210,0.0022408679665007485,0.6437312098342307,['ALPL:+'],['ALPL:-'],134
+"dovitinib,sorafenib",0.0022399909312247786,0.6437366987169779,"['FLT1:+', 'KDR:+', 'KIT:+']","['FLT1:+', 'KDR:-', 'KIT:+']",135
+quizartinib,0.002217461733782569,0.6438776863957016,"['CSF1R:+', 'KIT:+']","['CSF1R:-', 'KIT:+']",136
+tasquinimod,0.0021177232597448365,0.6445016130744592,['S100A9:+'],['S100A9:+'],137
+"cabozantinib,OSI-930",0.0021141570203844287,0.6445239149801336,"['KDR:+', 'KIT:+']","['KDR:-', 'KIT:+']",138
+"ispinesib,filanesib,SB-743921",0.0021076753505936277,0.6445644476127177,['KIF11:-'],['KIF11:-'],139
+"BRD-K89329876,monastrol",0.0021076753505936277,0.6445644476127177,['KIF11:+'],['KIF11:-'],140
+"aclarubicin,epirubicin,amsacrine,idarubicin,etoposide,amonafide,pirarubicin,daunorubicin,mitoxantrone,ellipticine,teniposide,doxorubicin,BRD-K85853281,voreloxin,valrubicin",0.001980900211592723,0.6453568971213319,['TOP2A:-'],['TOP2A:-'],141
+merbarone,0.001980900211592723,0.6453568971213319,['TOP2A:+'],['TOP2A:-'],142
+tafamidis-meglumine,0.0019585748714142314,0.6454963839624029,['TTR:+'],['TTR:-'],143
+"ZM-323881,SU-11652,golvatinib",0.0019395889124316672,0.645614991281066,['KDR:-'],['KDR:-'],144
+"rebastinib,SU-4312,KI-8751,foretinib,telatinib",0.0019395889124316672,0.645614991281066,['KDR:+'],['KDR:-'],145
+"quiflapon,BRD-K20168484",0.0018357946519203293,0.6462631552571654,['ALOX5AP:-'],['ALOX5AP:+'],146
+bosutinib,0.0017699038260845508,0.6466744039064756,['HCK:+'],['HCK:+'],147
+"benzthiazide,brinzolamide",0.0017534946947166026,0.6467767926657966,['CA2:+'],['CA2:-'],148
+"chlorothiazide,cyclothiazide,dorzolamide",0.0017534946947166026,0.6467767926657966,['CA2:-'],['CA2:-'],149
+"relcovaptan,lypressin,conivaptan",0.001726173408034679,0.6469472468946942,['AVPR1A:-'],['AVPR1A:+'],150
+"mozavaptan,desmopressin-acetate,tolvaptan",0.001726173408034679,0.6469472468946942,['AVPR1A:+'],['AVPR1A:+'],151
+folic-acid,0.0015306995836443156,0.6481659227508025,['FOLR2:+'],['FOLR2:-'],152
+MK-8245,0.0014801486912601617,0.6484808338355623,['SCD:-'],['SCD:-'],153
+chaetocin,0.0013306503729933858,0.6494115494498498,['SUV39H1:-'],['SUV39H1:+'],154
+LY-294002,0.0012633452946714811,0.6498302712455588,['PLK1:+'],['PLK1:+'],155
+"GW-843682X,wortmannin,GSK-461364,volasertib,rigosertib,NMS-1286937,BI-2536",0.0012633452946714811,0.6498302712455588,['PLK1:-'],['PLK1:+'],156
+GR-159897,0.0011011753759538902,0.650838422333218,['TAC1:-'],['TAC1:-'],157
+"dasatinib,ponatinib,midostaurin",0.001027464104249451,0.6512963072370312,['KIT:+'],['KIT:+'],158
+nilotinib,0.001027464104249451,0.6512963072370312,['KIT:-'],['KIT:+'],159
+levosimendan,0.0008024632164988655,0.6526926187616333,['TNNC1:+'],['TNNC1:-'],160
+NSC-632839,0.0007228773673825575,0.6531860184242508,['USP2:-'],['USP2:-'],161
+"tenatoprazole,indoximod",0.0006991116564061809,0.6533333057863189,['IDO1:-'],['IDO1:-'],162
+"anguidine,sotagliflozin",0.0006584430525579357,0.6535852946104344,['SLC5A1:-'],['SLC5A1:-'],163
+"phlorizin,canagliflozin",0.0006584430525579357,0.6535852946104344,['SLC5A1:+'],['SLC5A1:-'],164
+MK-2461,0.0006349574203841084,0.6537307841941077,['FLT1:+'],['FLT1:+'],165
+"L-732138,SDZ-NKT-343,AV-608,netupitant",0.0005665852919534676,0.6541542089482437,['TACR1:+'],['TACR1:-'],166
+"FK-888,aprepitant,L-733060",0.0005665852919534676,0.6541542089482437,['TACR1:-'],['TACR1:-'],167
+"CS-917,MDL-29951",0.0005355272984253409,0.6543464857362281,['FBP1:-'],['FBP1:-'],168
+"tozasertib,AT-9283,methylnorlichexanthone,BRD-K97951054,ZM-447439,MK-5108",0.0005284664718222948,0.6543901930226513,['AURKB:-'],['AURKB:+'],169
+"danusertib,SNS-314,barasertib,GSK-1070916,reversine",0.0005284664718222948,0.6543901930226513,['AURKB:+'],['AURKB:+'],170
+UK-356618,0.0004679858203924937,0.6547644904825198,['MMP3:-'],['MMP3:+'],171
+"dofequidar,zosuquidar,elacridar",0.000463104542448357,0.6547946927211841,['ABCB1:+'],['ABCB1:+'],172
+"erythromycin-estolate,erythromycin-ethylsuccinate,valspodar,tariquidar",0.000463104542448357,0.6547946927211841,['ABCB1:-'],['ABCB1:+'],173
+dalfampridine,0.00039782116520205107,0.6551985298459794,['KCNB2:-'],['KCNB2:-'],174
+YM-155,0.00035542030150161177,0.6554607231400149,['BIRC5:-'],['BIRC5:+'],175
+nitisinone,0.0003017825500950087,0.6557922947415655,['HPD:-'],['HPD:-'],176
+NSC-405020,0.00030125311764824523,0.6557955669290756,['MMP1:-'],['MMP1:+'],177
+KI-16425,0.0002672476287441369,0.6560057153536597,['LPAR3:-'],['LPAR3:+'],178
+KF-38789,0.0002369055048365791,0.656193184104852,['SELP:-'],['SELP:-'],179
+"lorazepam,chlordiazepoxide,etomidate,pentobarbital,butalbital,methoxyflurane,enflurane,diazepam,primidone",0.00022676170285663267,0.6562558490028285,['GABRP:+'],['GABRP:+'],180
+"clonazepam,alprazolam,flumazenil,propofol,metharbital,eszopiclone,temazepam",0.00022676170285663267,0.6562558490028285,['GABRP:-'],['GABRP:+'],181
+clofarabine,0.00019940253891377323,0.6564248430405532,['RRM2:+'],['RRM2:-'],182
+hydroxyurea,0.00019940253891377323,0.6564248430405532,['RRM2:-'],['RRM2:-'],183
+"isoreserpine,reserpine,tetrabenazine",0.00017770383897584236,0.6565588508941347,['SLC18A2:-'],['SLC18A2:+'],184
+"lobelanidine,mepireserpate,lobeline,deserpidine",0.00017770383897584236,0.6565588508941347,['SLC18A2:+'],['SLC18A2:+'],185
+mafenide,0.00017702186339204498,0.656563062352215,['CA6:-'],['CA6:+'],186
+cyclopiazonic-acid,0.00013498753147634328,0.6568226027666925,['ATP2A1:+'],['ATP2A1:+'],187
+thapsigargin,0.00013498753147634328,0.6568226027666925,['ATP2A1:-'],['ATP2A1:+'],188
+AMG-487,0.00011056308009249682,0.6569733772486028,['CXCR3:-'],['CXCR3:+'],189
+"glafenine,glibenclamide,ivacaftor",5.6797607482307606e-05,0.6573051885871883,['CFTR:+'],['CFTR:+'],190
+genistein,5.6797607482307606e-05,0.6573051885871883,['CFTR:-'],['CFTR:+'],191
+"amoxicillin,cefadroxil",4.5323634618320154e-05,0.6573759840246916,['SLC15A1:-'],['SLC15A1:+'],192
+BRD-K08438429,0.0,0.6576555808364799,['SSTR4:+'],['SSTR4:+'],193
+"ixabepilone,vincristine,epothilone,vinblastine,oxibendazole,fenbendazole,flubendazole,parbendazole",0.0,0.6576555808364799,['TUBB:-'],['TUBB:+'],194
+"monobenzone,exifone,azelaic-acid,rucinol",0.0,0.6576555808364799,['TYR:+'],['TYR:+'],195
+arbutin,0.0,0.6576555808364799,['TYR:-'],['TYR:+'],196
+"thenoyltrifluoroacetone,cholic-acid",0.0,0.6576555808364799,['CES1:-'],['CES1:+'],197
+"vinorelbine,paclitaxel,docetaxel,epothilone-b,CYT-997",0.0,0.6576555808364799,['TUBB:+'],['TUBB:+'],198
+methoxsalen,0.0,0.6576555808364799,['CYP1A1:+'],['CYP1A1:+'],199
+L-803087,0.0,0.6576555808364799,['SSTR4:-'],['SSTR4:+'],200
+tetraethylenepentamine,0.0,0.6576555808364799,['SOD2:+'],['SOD2:+'],201
+"REV-5901,rhamnetin,diethylcarbamazine",0.0,0.6576555808364799,['ALOX5:-'],['ALOX5:+'],202
+"BW-B70C,zileuton,hyperforin,caffeic-acid,masoprocol,RGFP-966,AM-24",0.0,0.6576555808364799,['ALOX5:+'],['ALOX5:+'],203
+"proglumide,LY-225910",0.0,0.6576555808364799,['CCKBR:+'],['CCKBR:+'],204
+diminazene-aceturate,0.0,0.6576555808364799,['AOC1:-'],['AOC1:+'],205
+colchicine,0.0,0.6576555808364799,"['TUBB:+', 'TUBB1:-']","['TUBB:+', 'TUBB1:+']",206
+"SSR-69071,GW-311616",0.0,0.6576555808364799,['ELANE:-'],['ELANE:+'],207
+VER-155008,0.0,0.6576555808364799,['HSPA1A:-'],['HSPA1A:+'],208
+"elesclomol,pifithrin-mu",0.0,0.6576555808364799,['HSPA1A:+'],['HSPA1A:+'],209
+SC-12267,0.0,0.6576555808364799,['IL17A:-'],['IL17A:+'],210
+"CAY-10470,lenalidomide,thalidomide,pomalidomide,pirfenidone,glycitein",0.0,0.6576555808364799,['TNF:-'],['TNF:+'],211
+CPI-1189,0.0,0.6576555808364799,['TNF:+'],['TNF:+'],212
+"MDL-28170,CA-074-Me",0.0,0.6576555808364799,['CTSB:-'],['CTSB:+'],213
+NF-449,0.0,0.6576555808364799,['P2RX1:+'],['P2RX1:+'],214
+"SANT-2,SANT-1",0.0,0.6576555808364799,['SHH:-'],['SHH:+'],215
+WZ-3105,0.0,0.6576555808364799,['CLK2:-'],['CLK2:+'],216
+"lorglumide,benzotript,LY-288513",0.0,0.6576555808364799,['CCKBR:-'],['CCKBR:+'],217
