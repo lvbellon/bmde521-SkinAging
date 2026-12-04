@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from sklearn.base import BaseEstimator
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.pipeline import make_pipeline
@@ -74,8 +75,62 @@ def _balanced_weights(donors: np.ndarray, y: np.ndarray) -> np.ndarray:
     return w
 
 
+PROBE = "linear"   # age probe: "linear" (logistic regression, the default everywhere), "hgb" or "knn" (nonlinear checks)
+KNN_K = 30
+
+
+def set_probe(kind: str) -> None:
+    """Switch the age probe used by `age_signal` / `_pair_auc` (scripts/nonlinear_probe.py)."""
+    global PROBE
+    if kind not in ("linear", "hgb", "knn"):
+        raise ValueError(kind)
+    PROBE = kind
+
+
+def hgb_params() -> dict:
+    """Gradient-boosted trees, kept small and regularised (few donors per fit); deterministic (no early-stopping
+    split)."""
+    return dict(max_iter=100, learning_rate=0.1, max_leaf_nodes=15, min_samples_leaf=50, l2_regularization=1.0,
+                early_stopping=False, random_state=config.SEED)
+
+
+class WeightedKNN(BaseEstimator):
+    """k-nearest-neighbour probe that respects the sample weights of the other probes (each donor and each age group
+    counts equally): the score of a cell = weighted mean of the targets of its k nearest training cells. Classifier
+    (targets 0/1 -> predict_proba) or regressor (continuous targets -> predict). Use after StandardScaler."""
+
+    def __init__(self, k: int = KNN_K):
+        self.k = k
+
+    def fit(self, X, y, sample_weight=None):
+        from sklearn.neighbors import NearestNeighbors
+        self.y_ = np.asarray(y, dtype=float)
+        self.w_ = np.ones(len(self.y_)) if sample_weight is None else np.asarray(sample_weight, dtype=float)
+        self.nn_ = NearestNeighbors(n_neighbors=min(self.k, len(self.y_))).fit(X)
+        return self
+
+    def predict(self, X):
+        _, idx = self.nn_.kneighbors(X)
+        w = self.w_[idx]
+        return (w * self.y_[idx]).sum(1) / w.sum(1)
+
+    def predict_proba(self, X):
+        p = self.predict(X)
+        return np.column_stack([1 - p, p])
+
+
 def _classifier():
+    if PROBE == "knn":
+        return make_pipeline(StandardScaler(), WeightedKNN())
+    if PROBE == "hgb":
+        from sklearn.ensemble import HistGradientBoostingClassifier
+        return make_pipeline(HistGradientBoostingClassifier(**hgb_params()))
     return make_pipeline(StandardScaler(), LogisticRegression(C=0.1, max_iter=2000))
+
+
+def _fit_weighted(clf, z, y, w):
+    """Fit a pipeline with sample weights on its last step (whatever the step is)."""
+    return clf.fit(z, y, **{f"{clf.steps[-1][0]}__sample_weight": w})
 
 
 def eligible_groups(obs: pd.DataFrame, datasets: list[str]) -> pd.DataFrame:
@@ -91,9 +146,8 @@ def eligible_groups(obs: pd.DataFrame, datasets: list[str]) -> pd.DataFrame:
 
 
 def _fit_predict(z, y, donors, train_mask, test_mask, seed) -> np.ndarray:
-    clf = _classifier()
-    clf.fit(z[train_mask], y[train_mask],
-            logisticregression__sample_weight=_balanced_weights(donors[train_mask], y[train_mask]))
+    clf = _fit_weighted(_classifier(), z[train_mask], y[train_mask],
+                        _balanced_weights(donors[train_mask], y[train_mask]))
     return clf.predict_proba(z[test_mask])[:, 1]
 
 
