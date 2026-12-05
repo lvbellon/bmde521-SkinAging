@@ -1,0 +1,3 @@
+kind,n_items,real_sig,null_sig_mean,real_sig_in_all_shuffles,real_sig_in_no_shuffle,real_sig_above_all_shuffles,real_sig_in_no_shuffle_and_above_all,all_items_above_all_shuffles_share
+compounds,138,9,9.5,8,0,2,0,0.10144927536231885
+pathways,2352,222,219.75,162,15,88,15,0.1296768707482993
