@@ -1,9 +1,12 @@
-"""Evaluate every method on the EXTERNAL real-age test dataset (Gur 2022 fibroblasts, 91 healthy donors, one study).
+"""Evaluate every method on the EXTERNAL real-age test dataset (Gur 2022 fibroblasts, 53 healthy people, one study).
+
+Person level (fixed 2026-12-05, src/gur.py): Gur has 91 samples from 53 people; "donor" below = person (young 23,
+old 7), so a held-out person has no other sample in training and permutations keep each person's samples together.
 
 | Metric | How |
 |---|---|
-| young/old AUC | held-out young + old donor pairs (as in the benchmark; 150 random pairs of 30 x 18), balanced weights; shuffled control: donor ages permuted (10 times, same pairs) |
-| continuous age | all 91 donors; leave-one-donor-out ridge, Spearman(predicted, true age); 200 permutations -> p (metrics.age_regression_permutation) |
+| young/old AUC | held-out young + old donor pairs (as in the benchmark; 150 random pairs of 23 x 7 = 161), balanced weights; shuffled control: donor ages permuted (10 times, same pairs) |
+| continuous age | all 53 people; leave-one-person-out ridge, Spearman(predicted, true age); 200 permutations -> p (metrics.age_regression_permutation) |
 | Gur mixing | share of the 30 nearest neighbours of Gur cells that come from other datasets (0 = Gur stays apart) |
 | Gur cell type | share of Gur cells whose 30 nearest NON-Gur neighbours are mostly fibroblasts (cell type kept) |
 Reference: Gur alone, PCA (50 and 10 PCs) of log-normalized counts, no integration.
@@ -20,7 +23,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from sklearn.neighbors import NearestNeighbors  # noqa: E402
 
-from src import config, metrics  # noqa: E402
+from src import config, gur, metrics  # noqa: E402
 
 DATA = config.PROCESSED_DIR / "combined_hvg_gur.h5ad"
 EMB = config.PROCESSED_DIR / "embeddings_gur"
@@ -55,6 +58,7 @@ def main():
     args = ap.parse_args()
     rng = np.random.default_rng(config.SEED)
     adata = ad.read_h5ad(DATA)
+    adata.obs = gur.to_person_level(adata.obs)   # Gur: 91 samples -> 53 people (src/gur.py)
     obs = adata.obs
     groups = metrics.eligible_groups(obs, [GUR])
     g = obs.dataset.astype(str).values == GUR
