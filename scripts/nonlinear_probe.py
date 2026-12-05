@@ -11,7 +11,7 @@ gain holds (decided 2026-12-03): weighted kNN (metrics.WeightedKNN, k = 30: weig
 |---|---|---|
 | wide_test_auc (+ _shuffled) | 4 wide-age datasets, fixed TEST donors | metrics.age_signal(scheme="test_donors"), as in evaluate_scvi_age.py; shuffled: `--n-shuffles-wide` permutations |
 | gur_cell_auc, gur_donor_auc (+ gur_cell_auc_shuffled) | Gur 2022 (external) | the 150 young/old donor pairs of evaluate_gur.py (same seed); shuffled: first `--n-shuffles-gur` of its 10 label permutations |
-| gur_spearman_cv (+ p) | Gur, all 91 adult donors | 5-fold donor-grouped CV (not leave-one-donor-out, too slow for trees): donor mean prediction minus training mean age vs true age; p from `--n-perm` permutations of donor ages |
+| gur_spearman_cv (+ p) | Gur, all 53 adult people (person level, src/gur.py) | 5-fold donor-grouped CV (not leave-one-donor-out, too slow for trees): donor mean prediction minus training mean age vs true age; p from `--n-perm` permutations of donor ages |
 
 Gur linear AUCs reproduce evaluate_gur.py exactly (same pairs); the Spearman differs from it (5-fold instead of
 leave-one-out) and is only compared between probes here.
@@ -32,7 +32,7 @@ import pandas as pd  # noqa: E402
 from scipy.stats import spearmanr  # noqa: E402
 from sklearn.model_selection import GroupKFold  # noqa: E402
 
-from src import config, metrics  # noqa: E402
+from src import config, gur, metrics  # noqa: E402
 
 DATA = config.PROCESSED_DIR / "combined_hvg_gur.h5ad"
 EMB = config.PROCESSED_DIR / "embeddings_gur"
@@ -109,10 +109,12 @@ def main():
     ap.add_argument("--n-shuffles-gur", type=int, default=2)
     ap.add_argument("--n-perm", type=int, default=30)
     ap.add_argument("--no-reference", action="store_true")
+    ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args()
+    out = Path(args.out)
 
     adata = ad.read_h5ad(DATA, backed=None if not args.no_reference else "r")
-    obs = adata.obs.copy()
+    obs = gur.to_person_level(adata.obs)   # Gur: 91 samples -> 53 people (src/gur.py, fixed 2026-12-05)
     keep = (obs.dataset.astype(str) != GUR).values
     wide = json.loads((config.PROCESSED_DIR / "donor_splits.json").read_text())["leave_one_dataset_out"]
     groups = metrics.eligible_groups(obs[keep], wide)
@@ -140,8 +142,8 @@ def main():
     del adata
 
     done = set()
-    if OUT.exists():
-        prev = pd.read_csv(OUT)
+    if out.exists():
+        prev = pd.read_csv(out)
         done = set(zip(prev.method, prev.probe))
     for name, z in embs.items():
         for probe in args.probes:
@@ -167,7 +169,7 @@ def main():
             row.update(gur_spearman_cv=obs_r, gur_spearman_null_mean=null.mean(),
                        gur_spearman_p=((null >= obs_r - 1e-12).sum() + 1) / (len(null) + 1),
                        seconds=round(time.time() - t))
-            pd.DataFrame([row]).reindex(columns=COLUMNS).to_csv(OUT, mode="a", header=not OUT.exists(), index=False)
+            pd.DataFrame([row]).reindex(columns=COLUMNS).to_csv(out, mode="a", header=not out.exists(), index=False)
             print(time.strftime("%H:%M:%S"), json.dumps({k: (round(v, 3) if isinstance(v, float) else v)
                                                          for k, v in row.items()}), flush=True)
 

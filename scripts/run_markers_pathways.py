@@ -29,7 +29,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy.stats import hypergeom, spearmanr  # noqa: E402
 
-from src import config, scvi_age  # noqa: E402
+from src import config, gur, scvi_age  # noqa: E402
 from src import gpu_baselines as gb  # noqa: E402
 
 DATA = config.PROCESSED_DIR / "combined_hvg_gur.h5ad"
@@ -96,8 +96,9 @@ def main():
     adata.X = adata.X.tocsr()
     g = (adata.obs.dataset.astype(str) == GUR).values
     gi = np.where(g)[0]
-    donors = adata.obs.donor_key.astype(str).values[g]
-    info = adata.obs[g].drop_duplicates("donor_key").set_index("donor_key")[["age_used", "sex"]].rename(
+    pobs = gur.to_person_level(adata.obs)   # pseudobulk per PERSON (53), not per sample (91); training data unchanged
+    donors = pobs.donor_key.astype(str).values[g]
+    info = pobs[g].drop_duplicates("donor_key").set_index("donor_key")[["age_used", "sex"]].rename(
         columns={"age_used": "age"})
     present = np.asarray(adata.X[gi].sum(0)).ravel() > 0
     genes = adata.var_names[present]

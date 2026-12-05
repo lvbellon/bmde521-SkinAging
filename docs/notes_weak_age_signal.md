@@ -2,6 +2,50 @@
 
 Written 2026-12-01 (branch `benchmark/belote-check`). For the report's methods and limitations.
 
+## CORRECTION 2026-12-05: Gur is 53 people, not 91 donors (branch `eval/gur-person-level`)
+
+Gur's `donor_id` in the Steele atlas is a SAMPLE id; the person is the column `Donor identifier`. 91 samples come from
+53 people (29 with 1 sample, 24 with 2-7). Young 30 samples / 23 people, middle 43 / 23, **old 18 / 7 (all female)**.
+Every earlier Gur analysis grouped by sample, so other samples of a held-out person stayed in training (leakage), and
+age shuffles could give one person's samples different ages. Fix: `src/gur.py` (`to_person_level`), used by
+evaluate_gur.py, nonlinear_probe.py, run_markers_pathways.py, external_age_gur.py; all re-run. Old vs new for every
+metric: `results/tables/gur_person_vs_sample.csv` (`scripts/gur_person_compare.py`). **All Gur numbers in the older
+sections below (and in notebook 05) are sample level and superseded by this section.**
+
+Person-level probe table (same layout as the 2026-12-03 table below; wide-age columns unchanged):
+
+| Embedding (mean of 3 seeds where available) | Gur donor AUC: linear / trees / kNN | Gur Spearman: linear / trees / kNN | Held-out wide-age AUC: linear / trees / kNN |
+|---|---|---|---|
+| Gur alone, PCA 50 (positive control) | 0.81 / 0.73 / 0.73 | 0.35 / 0.45 / 0.44 | – |
+| Unintegrated PCA | 0.65 / 0.55 / 0.57 | 0.40 / 0.43 / 0.45 | 0.46 / 0.50 / 0.50 |
+| scVI | 0.70 / 0.85 / 0.85 | 0.32 / 0.50 / 0.47 | 0.54 / 0.54 / 0.57 |
+| scVI-Age lambda 0 | 0.80 / 0.88 / 0.92 | 0.37 / 0.48 / 0.53 | 0.54 / 0.54 / 0.57 |
+| scVI-Age v2 lambda 10 | 0.82 / 0.86 / 0.95 | 0.39 / 0.49 / 0.54 | 0.58 / 0.58 / 0.60 |
+| scVI-Age v2 lambda 10, shuffled ages | 0.68 / 0.77 / 0.85 | 0.31 / 0.44 / 0.46 | 0.61 / 0.57 / 0.61 |
+| scCobra | 0.68 / 0.73 / 0.79 | 0.38 / 0.54 / 0.59 | 0.48 / 0.53 / 0.53 |
+| scCobra-Age lambda 0 | 0.62 / 0.74 / 0.82 | 0.42 / 0.57 / 0.58 | 0.47 / 0.49 / 0.53 |
+| scCobra-Age v2 lambda 10 (d0) | 0.65 / 0.74 / 0.80 | 0.38 / 0.52 / 0.50 | 0.48 / 0.51 / 0.52 |
+
+Shuffled-label controls (Gur cell AUC, permuted person ages): 0.47-0.53. Seed SD of Gur donor AUC: up to 0.09.
+Spearman p in this table is 0.032 (the minimum with 30 permutations) everywhere; use evaluate_gur.py (200
+permutations, leave-one-person-out ridge) for p values: Gur alone 0.04, scVI 0.085, scVI-Age v2 lambda 10 0.022,
+same with shuffled ages 0.085, lambda 0 0.023.
+
+What changed (person level vs sample level):
+
+| Point | Sample level (old) | Person level (now) | Report |
+|---|---|---|---|
+| Gur alone age signal | donor AUC 0.89 / 0.89 / 0.94; pseudobulk age prediction r 0.63 | 0.81 / 0.73 / 0.73; r 0.22 | Gur's age signal is weaker than we reported; part was person identity |
+| Integration keeps age (nonlinear) | scVI 0.97 vs Gur alone 0.94 (kNN) | scVI 0.85 vs Gur alone 0.73 (kNN); trees 0.85 vs 0.73 | **Still holds**: integrated scVI keeps at least Gur-alone age signal under nonlinear probes |
+| scVI-Age | real 0.85 vs shuffled 0.75 (linear), not separable on wide-age | real 0.82 / 0.86 / 0.95 vs shuffled 0.68 / 0.77 / 0.85; Spearman p 0.022 vs 0.085 | Real ages beat shuffled ages on Gur under all probes; lambda 0 is close (0.80 / 0.88 / 0.92), so most of the gain is the scVI-Age setup, the age loss adds ~0.02-0.03 |
+| scCobra-Age | no gain | no gain (lambda 10 ~ lambda 0 ~ shuffled) | Negative result unchanged |
+| Gur -> our datasets | gene agreement T1 p 0.008 / 0.038; donor ordering T2 p 0.06 / 0.12 | T1 p 0.004 / 0.008; T2 p 0.13 / 0.58 | Gene-level agreement holds; the Gur signature does not order our donors |
+| Markers (Gur alone top 200 vs GTEx skin ageing up, 20-29 vs 70-79) | p 0.09 | p 0.0005 | Cleaner at person level; integrated methods still unstable across seeds |
+
+Caveats: 7 old people, all women (sex fully confounded with old age); person-level Gur n = 53. UNAGI shuffles
+(`unagi_make_shuffled.py`) also permuted samples; their null result is unaffected in direction (a sample-level shuffle is
+an easier null, and the real labels still showed no advantage).
+
 ## Our checks
 
 | Check | Result | Script / table |
@@ -31,6 +75,8 @@ PMC2211509 (Parker 2007), PMC10152625 (LOO bias 2023), arXiv 1801.09386 (leave-p
 doi 10.1038/s41592-021-01336-8 (scIB), doaj e177bd73166246529722a912546cbae5 (Zakar-Polyák).
 
 ## Linear vs nonlinear age probes (2026-12-03, branch `eval/nonlinear-probe`)
+
+**Superseded for Gur (sample level, leakage): see the 2026-12-05 correction at the top.**
 
 Post hoc robustness check, decided after the scCobra-Age v2 results; report it as such. Every earlier age metric reads
 age out of the embedding with a linear probe (logistic / ridge regression). `scripts/nonlinear_probe.py` repeats the

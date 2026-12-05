@@ -60,10 +60,10 @@ def build():
                 G[i, j] = 1.0
     Xg = sp.csr_matrix(X @ G.tocsr())
     Xg.data = np.rint(Xg.data)
-    donors = o.donor_id.astype(str).values[m]
+    donors = ("Gur-22-" + o["Donor identifier"].astype(str)).values[m]   # PERSON (53); was the sample id (fixed 2026-12-05)
     obs = pd.DataFrame(index=[f"gur_{i}" for i in raw.obs_names])
     obs["donor_id"] = donors
-    obs["sample_id"] = donors
+    obs["sample_id"] = o.donor_id.astype(str).values[m]
     obs["sex"] = o.sex.astype(str).values[m]
     obs["region_1"] = "unknown"
     obs["technology"] = "MARS-seq"

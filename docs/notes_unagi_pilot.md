@@ -1,6 +1,6 @@
 # UNAGI pilot ("virtual skin ageing"): analysis notes for the report
 
-Written 2026-12-03 (branch `unagi/pilot`). Design C (see handoff): main run A on Gur 2022 (one study, 91 donors,
+Written 2026-12-03 (branch `unagi/pilot`). **Note 2026-12-05: Gur's 91 "donors" are 91 samples from 53 people (see notes_weak_age_signal.md, correction); stage shuffles and per-donor composition tests below are at sample level.** Design C (see handoff): main run A on Gur 2022 (one study, 91 donors,
 fibroblasts, 3 stages young 18-39 / middle 40-59 / old >= 60), then the same pipeline on integrated inputs B0 raw,
 B1 CellANOVA, B2 scVI-Age (fibroblasts of our datasets). Same UNAGI settings for every run (`scripts/run_unagi.py`).
 Framed as a pilot / Phase 2 preview.

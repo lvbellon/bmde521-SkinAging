@@ -1,20 +1,20 @@
-G. Gur: 91 donors (ages 28-75; median 182 fibroblasts per donor), 2446 of 3000 HVG
-G. age prediction on held-out Gur donors: {'n_donors': 91, 'pearson_r': np.float64(0.628), 'median_abs_error': 8.228}
-G. genes with |t| > 4: 14 | top up: ['CLU', 'SERPINB2', 'DPT', 'CXCL9', 'CP', 'FTH1', 'UBC', 'NFIX', 'CXCL14', 'CXCL10', 'TRIP6', 'RAB13'] | top down: ['LAPTM4A', 'ENPP2', 'COL5A2', 'COL6A3', 'CLEC14A', 'CMC1', 'SPARCL1', 'FIBIN', 'COL3A1', 'IGFBP3', 'COCH', 'DIO2']
+G. Gur: 53 donors (ages 28-75; median 217 fibroblasts per donor), 2446 of 3000 HVG
+G. age prediction on held-out Gur donors: {'n_donors': 53, 'pearson_r': np.float64(0.217), 'median_abs_error': 9.131}
+G. genes with |t| > 4: 2 | top up: ['SERPINB2', 'DPT', 'PRR11', 'C1QC', 'CXCL10', 'TMEM45B', 'CLU', 'CXCL9', 'FOLR2', 'CP', 'SDR16C5', 'LINC00592'] | top down: ['COL4A1', 'CMC1', 'PRDX4', 'LAPTM4A', 'ENPP2', 'COL5A2', 'NACA2', 'SPARCL1', 'NDUFC1', 'CLEC14A', 'SUPT7L', 'CYTH2']
 
 T1/T2 summary
-     datasets  n_datasets  n_donors  t1_spearman  t1_null_mean   t1_p  t2_mean_spearman  t2_pooled_p
-wide-age (4)           3        21       0.1214       -0.0001 0.0080            0.3821       0.0630
-all with age           6        35       0.0881        0.0003 0.0379            0.2393       0.1157
+     datasets  n_datasets  n_donors  t1_spearman  t1_null_mean  t1_p  t2_mean_spearman  t2_pooled_p
+wide-age (4)           3        21       0.1195       -0.0012 0.004            0.2913       0.1325
+all with age           6        35       0.0903        0.0009 0.008           -0.0553       0.5783
 
 T2 per dataset
      datasets  dataset  n_donors  spearman  null_mean     p
 wide-age (4)    Boldo         5     0.900      0.007 0.026
-wide-age (4)    Tabib        10     0.389     -0.026 0.112
-wide-age (4)      Zou         6    -0.143      0.028 0.657
+wide-age (4)    Tabib        10     0.231     -0.009 0.263
+wide-age (4)      Zou         6    -0.257      0.029 0.752
 all with age    Boldo         5     0.900     -0.003 0.050
-all with age Gaydosik         4     0.400      0.020 0.403
-all with age Reynolds         6     0.290     -0.024 0.281
-all with age  Rindler         4    -0.400     -0.023 0.780
-all with age    Tabib        10     0.389     -0.019 0.154
-all with age      Zou         6    -0.143      0.009 0.647
+all with age Gaydosik         4    -0.400     -0.006 0.816
+all with age Reynolds         6    -0.406      0.005 0.784
+all with age  Rindler         4    -0.400     -0.068 0.743
+all with age    Tabib        10     0.231     -0.019 0.273
+all with age      Zou         6    -0.257      0.010 0.715

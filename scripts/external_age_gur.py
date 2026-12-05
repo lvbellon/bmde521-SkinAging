@@ -49,7 +49,7 @@ def gur_pseudobulk(hvg):
     name_map = a.var["feature_name"].astype(str) if "feature_name" in a.var else pd.Series(dtype=str)
     sym = (raw.var["feature_name"].astype(str).values if "feature_name" in raw.var
            else pd.Series(raw.var_names).map(name_map).fillna(pd.Series(raw.var_names)).values)
-    donors = o.donor_id.astype(str).values[m]
+    donors = ("Gur-22-" + o["Donor identifier"].astype(str)).values[m]   # PERSON (53), not sample (91); fixed 2026-12-05
     X = raw.X.tocsr() if hasattr(raw.X, "tocsr") else raw.X
     counts = pd.DataFrame.sparse.from_spmatrix(X, columns=sym).sparse.to_dense().groupby(donors).sum()
     counts = counts.T.groupby(level=0).sum().T                     # duplicate symbols summed
