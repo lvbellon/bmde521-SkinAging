@@ -1,6 +1,6 @@
 """Gur age results: SAMPLE level (old, 91 "donors") vs PERSON level (fixed, 53 people; src/gur.py). 2026-12-05.
-Old values are read from git (`main`, before the fix); new values from results/tables/.
-Usage: python scripts/gur_person_compare.py [--ref main]
+Old values are read from git (commit 1418989 = main before the fix); new values from results/tables/.
+Usage: python scripts/gur_person_compare.py [--ref 1418989]
 
 | Output (results/tables/) | Content |
 |---|---|
@@ -40,7 +40,7 @@ def old_table(ref, name):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ref", default="main")
+    ap.add_argument("--ref", default="1418989")   # last commit before the person-level fix
     args = ap.parse_args()
     rows = []
     for name, (keys, cols) in TABLES.items():
