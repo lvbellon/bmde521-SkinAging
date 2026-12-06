@@ -1,0 +1,65 @@
+# MrVI on Gur fibroblasts: calibrated per-cell age effects (notes for the report)
+
+Written 2026-12-05 (branches `mrvi/gur-age`, `mrvi/gur-age-genes`). Scripts: `scripts/run_mrvi_gur.py` (model, per-cell
+age effect), `scripts/mrvi_gur_genes.py` (genes, pathways). MrVI (multi-resolution variational inference, Boyeau et
+al., scvi-tools) learns, for every cell, its counterfactual state in every person, without seeing age; age enters
+only afterwards, so a shuffled-age null needs no retraining.
+
+## Design
+
+| Item | Choice | Why |
+|---|---|---|
+| Cells, genes | Gur 2022 healthy fibroblasts; 2,500 HVG chosen in Gur; raw counts | one study, no batch correction needed |
+| Sample | person (53), not sample (91) | see notes_weak_age_signal.md, correction 2026-12-05 |
+| Main design | `balanced`: one sample per person (the largest), <= 150 cells per person (7,116 cells) | samples per person rise with age (Spearman 0.49; old median 3, young 1); cells (0.35) and median UMI (0.30) too |
+| Covariates | age + sex + log cell count + log median UMI (person level) | sex fully confounded with old age (7 old, all women); depth and cell count rise with age |
+| Null | person ages permuted within sex; 100 permutations (per-cell effect, genes), 2,000 (distances) | keeps sex structure; age is the only thing that changes |
+| Seeds | 3 model seeds | |
+
+## Results
+
+| Test | Result (3 seeds) | Robust? |
+|---|---|---|
+| Per-cell age effect size (all cells), vs shuffled ages | z 3.5 / 2.9 / 3.0, p 0.01 / 0.02 / 0.01 (min 0.0099) | Yes: every seed; A1, A3, B2, B4, T1 in every seed; C and E subtypes 2 of 3 seeds |
+| Same, cell-count covariate only | z 3.4 / 3.3 / 3.4 | depth does not explain it |
+| Same, all 15,393 cells (no balancing) | z 3.3 / 2.2 / 3.8 | the multi-sample confound did not create it |
+| Person-person distance vs age difference | rho 0.15 / 0.00 / 0.01; p 0.02 / 0.48 / 0.39 | No (seed 0 only) |
+| MrVI's own per-cell test | almost no single cell significant | the effect is diffuse (many cells, small shifts) |
+| Gene age effects (all cells) vs Gur pseudobulk age t (person level, age + sex; 449 shared genes) | Spearman 0.43 / 0.42 / 0.40; shuffled ages 0.00-0.05 (SD 0.14); p 0.01 each seed | Yes: MrVI's local age direction matches the classic donor-level analysis |
+| Single genes | 41 genes (all cells) p < 0.05 in every seed (37 up); none survives BH over 2,500 genes (q_norm) | gene-level power is low; report as ranked, not as a significant list |
+
+Top genes, consistent across subtypes (sign agrees in all seeds; p < 0.05 in every seed for all cells):
+up with age: DCD, MYO1D, ATF5, IGFBP2, CLU, SPATA7, HTATIP2, ADM, SMOC2, SERPINE1, PTGIS, CTSZ, IRF1 (CXCL9 top in
+subtypes); down with age: PROCR, CYTH3, PRPS2, MEDAG, RSPO1, VEGFD, PTGIR; in A3 also COL1A2, COL3A1, COL5A2 (collagen
+loss) and IGF1 / PDK4 in several subtypes. CLU, CXCL9, COL3A1 and COL5A2 were also top Gur pseudobulk age genes.
+
+Preranked GSEA on the calibrated gene z (NES; FDR in brackets):
+
+| Gene set | all cells | A1 | A3 | B2 | B4 | T1 |
+|---|---|---|---|---|---|---|
+| GTEx Skin ageing (20-29 vs 60-69 Up) | 1.64 (0.11) | 1.70 (0.08) | 1.51 (0.20) | **1.90 (0.01)** | **1.78 (0.04)** | **1.90 (0.01)** |
+| KEGG cellular senescence | 1.74 (0.14) | **1.85 (0.03)** | 1.75 (0.08) | 1.42 (0.24) | 1.44 (0.22) | 1.68 (0.10) |
+| Hallmark TNF-alpha / NF-kB | 1.59 (0.11) | **1.83 (0.03)** | 1.60 (0.17) | 0.97 | 1.57 (0.15) | 1.56 (0.09) |
+| Hallmark inflammatory response | 1.73 (0.08) | 1.53 (0.12) | 1.48 (0.22) | 1.55 (0.23) | 1.80 (0.05) | 1.58 (0.08) |
+| Hallmark interferon-gamma response | 1.55 (0.12) | 1.59 (0.16) | 1.55 (0.17) | 1.48 (0.21) | 1.43 (0.20) | 1.64 (0.11) |
+| Hallmark angiogenesis | **-2.00 (0.006)** | -1.72 (0.09) | **-2.09 (0.002)** | -1.62 (0.13) | -1.77 (0.07) | **-1.92 (0.02)** |
+| SenMayo | 1.18 | 1.34 | 1.15 | 1.22 | 1.26 | 1.33 |
+
+Overlap (top 100 up genes vs GTEx Skin 60-69 Up, 19 in universe): 3-4 genes vs 0.76 expected in A1, B2, B4, T1
+(p 0.006-0.04); SenMayo in B2 (4 vs 1.0, p 0.02).
+
+## Reading for the report
+
+1. With people (not samples) as units, sex, cell count, depth and multiple samples per person controlled, and a
+   shuffled-age null, Gur fibroblasts show a reproducible age effect: small per cell, spread over many cells and
+   subtypes (strongest A1, A3, B2, B4, T1). This fits "ageing is local / subpopulation-specific" (kNN probe).
+2. Its gene direction agrees with the donor-level pseudobulk analysis (rho ~0.4 vs ~0 for shuffled ages) and is
+   enriched for skin-ageing (GTEx) genes and an inflammaging / senescence programme (TNF-alpha / NF-kB, inflammatory,
+   interferon, KEGG senescence) with reduced angiogenesis and, in A3, collagen genes down: consistent with known
+   skin-fibroblast ageing.
+3. This is the "virtual ageing" readout UNAGI did not give: MrVI's counterfactual cell states carry age signal that
+   random ages do not reproduce.
+
+Limits: 7 old people (all women); 100 permutations (p >= 0.0099); GSEA FDR uses gene-set permutation on gene z
+(genes are correlated), so treat FDR as descriptive; no single gene is significant after correction; unmeasured
+age-linked variables (processing date, body site) cannot be excluded; one study.
