@@ -80,8 +80,30 @@ Reading:
   old trajectory), which changes for most items when ages are shuffled. That is where any age information sits.
 - Consequence for the report: UNAGI's "anti-ageing" compound / pathway rankings cannot be read as age-specific in this
   pilot. Any claim needs (a) a shuffled-label null for every run and (b) the trajectory directions, not the scores.
-- Caveat: one permutation only, and 38% of donors kept their true stage; but 0.97 agreement is far above what that
-  residual signal could explain.
+- Caveat (first run): one permutation only, and 38% of donors kept their true stage.
+
+### 4b. Four shuffles (2026-12-05, `scripts/unagi_shuffled_null.py`)
+
+Shuffles with seeds 0-3 (`gur_shuffled`, `gur_shuffled_1..3`), identical settings. Baseline = how much two shuffled
+runs agree with each other. Tables: `unagi_null_pairs.csv`, `unagi_null_items.csv`, `unagi_null_summary.csv`.
+
+| Mean over pairs | Real vs shuffled | Shuffled vs shuffled |
+|---|---|---|
+| Spearman, compounds | 0.88 | 0.87 |
+| Spearman, pathways | 0.98 | 0.98 |
+| Pathways, gene-set size removed | 0.95 | 0.94 |
+| Jaccard of significant pathways | 0.75 | 0.76 |
+| Jaccard of top-20 pathways | 0.83 | 0.72 |
+
+- Significant (padj < 0.05): real 9 compounds / 222 pathways; shuffles 8-11 / 187-264.
+- 8 of 9 real compounds and all top-20 pathways are significant in every shuffle; the real score is never the highest
+  of the 5 runs for the top-20 pathways.
+- 15 pathways are significant only with real ages and score above all shuffles (several complement / immune), all
+  borderline (padj 0.015-0.045): expected from selection at the threshold; with 4 shuffles the smallest empirical p
+  is 0.2, and the real score exceeds all shuffles for 13% of all pathways (20% expected by chance).
+- Conclusion confirmed: UNAGI's compound and pathway outputs are not age-specific.
+- Caveat: stages were permuted across the 91 samples, not the 53 people (see the note at the top). A sample-level
+  shuffle is an easier null (it breaks person identity), and the real labels still showed no advantage.
 
 ## 5. Same genes: A' (Gur on our 3,000 HVG) (`unagi_compare_gur_gur_hvg3000.csv`, `unagi_compare_gur_hvg3000_int_raw_int_cellanova_int_scviage.csv`)
 
@@ -104,5 +126,9 @@ shared gene-set and cell-state structure, not shared ageing biology.
 1. UNAGI runs end to end on our integrated fibroblasts, and its output is stable across integration methods.
 2. The trajectory is informative: with age, A1 (CTSK/MMP2/DCN-high) and A4 fibroblasts expand and C subtypes shrink
    (section 3), which explains why bulk and within-state directions disagree.
-3. The in-silico perturbation scores are not age-specific: a shuffled-age control reproduces them (rho 0.89-0.97). A
-   Phase 2 virtual-ageing study must calibrate against label permutations and use trajectory directions.
+3. The in-silico perturbation scores are not age-specific: four shuffled-age runs reproduce them as well as they
+   reproduce each other (pathways rho 0.98 vs 0.98; section 4b). A Phase 2 virtual-ageing study must calibrate against
+   label permutations and use trajectory directions.
+4. Contrast (2026-12-05): MrVI's counterfactual cell states DO carry a calibrated age signal (per-cell age effect
+   z 2.9-3.5 vs shuffled ages, 3 seeds; `docs/notes_mrvi_gur.md`), so the virtual-ageing preview should build on a
+   model whose counterfactuals depend on age, not on UNAGI's perturbation scores.
