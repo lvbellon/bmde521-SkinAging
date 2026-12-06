@@ -63,3 +63,36 @@ Overlap (top 100 up genes vs GTEx Skin 60-69 Up, 19 in universe): 3-4 genes vs 0
 Limits: 7 old people (all women); 100 permutations (p >= 0.0099); GSEA FDR uses gene-set permutation on gene z
 (genes are correlated), so treat FDR as descriptive; no single gene is significant after correction; unmeasured
 age-linked variables (processing date, body site) cannot be excluded; one study.
+
+## Held-out counterfactual-ageing twin (2026-12-06, `scripts/mrvi_gur_twin.py`, branch `mrvi/gur-twin`)
+
+Question: does the age direction learned on some people predict how UNSEEN people's fibroblasts deviate with their
+age? 5 folds of people (stratified by age group and sex; balanced design); MrVI retrained on the training people of
+each fold; age slope per gene and subtype from MrVI's counterfactuals (twin) or from a plain pseudobulk regression on
+the same covariates (baseline). Prediction for a held-out person = slope x their standardised age; compared with their
+observed pseudobulk deviation from the training mean (1,000 most expressed genes, Spearman over genes, weighted by
+|age difference|). Null: 50 within-sex shuffles of the training ages per fold (minimum p 0.02). Tables:
+`mrvi_gur_twin.csv`, `mrvi_gur_twin_people.csv`.
+
+| Seed (folds differ per seed) | MrVI twin: score, z, p | Pseudobulk baseline: score, z, p |
+|---|---|---|
+| 0 | 0.012, 2.1, 0.06 | 0.015, 2.6, 0.02 |
+| 1 | 0.008, 1.8, 0.04 | 0.014, 2.5, 0.02 |
+| 2 | 0.011, 3.3, 0.02 | 0.014, 3.6, 0.02 |
+
+| Held-out group | MrVI twin mean score | Pseudobulk mean score |
+|---|---|---|
+| young + middle (46 people) | -0.004 | 0.000 |
+| old (7 people) | 0.035 | 0.036 |
+
+Reading:
+1. The age direction transfers to unseen people above shuffled ages (z 1.8-3.3 MrVI, 2.5-3.6 pseudobulk), so the
+   twin is not memorising the training people.
+2. But the effect is tiny (Spearman ~0.01 over genes): one person's age explains very little of how their fibroblasts
+   differ from others. The signal comes almost entirely from the 7 old women; nothing is predicted for young vs middle.
+3. MrVI's counterfactuals do NOT beat a plain pseudobulk regression for this task (slightly lower in every seed;
+   per-person scores of the two agree only r 0.29). MrVI's added value is the per-cell / per-subtype resolution
+   (sections above), not better prediction for new people.
+4. For the report: "a held-out virtual-ageing test is feasible and calibrated; with 53 people (7 old) the transferable
+   age signal is real but small, and a simple pseudobulk model does as well". This is a methods result: it sets the
+   bar any digital-twin model (MrVI, biolord, UNAGI) must clear with more old donors.
