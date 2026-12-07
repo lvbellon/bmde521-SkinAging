@@ -143,3 +143,46 @@ Reading:
 3. Conclusion for the report: two different generative twins (MrVI: age not seen in training; biolord: age as an
    attribute) give the same calibrated, small, transferable age direction, and neither beats pseudobulk at n = 53
    (7 old). The bottleneck is the cohort, not the model.
+
+## Why the twin scores are small (2026-12-07, `scripts/twin_diagnostics.py`, branch `eval/twin-diagnostics`)
+
+Three checks, no retraining (pseudobulk refits + decoding of the saved biolord models).
+
+**1. Age explains very little between people** (`twin_diag_variance.csv`; OLS per gene of person pseudobulk on
+age + sex + log cells + log UMI, 1,000 genes, subtypes with >= 15 people). All four terms together: median R2
+0.13-0.19. Age alone: partial R2 mean 0.021-0.055 per subtype vs 0.018-0.048 with within-sex shuffled ages (20 shuffles);
+90th percentile 0.056-0.144 vs 0.049-0.129. So 80+ % of between-person variation is person-specific or noise, and
+the age part is only slightly above chance per gene. This is the ceiling for every twin.
+
+**2. The score was diluted by sex, cell number and depth** (`twin_diag_scores.csv`, `twin_diag_null.csv`; pseudobulk
+twin, same folds). Removing the training-fit effects of sex, log cells and log UMI from the observed deviation:
+
+| Pseudobulk twin | Score (3 seeds) | z vs 50 shuffles | young + middle | old |
+|---|---|---|---|---|
+| raw observed (as in the twin) | 0.014-0.015 | 2.6-3.0 | 0.000 | 0.036 |
+| adjusted observed | 0.044-0.050 | 5.3-6.8 | 0.024 | 0.058 |
+| in-sample slopes, raw (test person in the fit; not valid, shows slope noise) | 0.15-0.16 | - | 0.072 | 0.282 |
+
+The adjusted score is 3x higher and shuffles stay at ~0, so age signal is real for young vs middle too, once
+non-age differences are removed. Including the test person in the fit raises the score 10x: the slopes from ~42
+people are mostly noise, so held-out transfer is limited by cohort size.
+
+**3. biolord's age curve is not linear** (`twin_diag_biolord*.csv`). The decoded change from age_std 0 to 1 and from
+1 to 2 are uncorrelated (median r -0.01 to 0.15 per seed; most subtypes ~0), with similar size (ratio 1.1-1.2). The old
+people sit 1.5-2.5 SD above the mean, so the twin's linear readout (dz x slope 0->1) points the wrong way for them.
+Decoding each person at their own age instead:
+
+| biolord readout | Score raw (3 seeds) | z vs 10 shuffles | old (raw) | Score adjusted | z adjusted |
+|---|---|---|---|---|---|
+| linear (as in the twin) | 0.007-0.015 | 1.7-2.9 | 0.018 | 0.010-0.016 | - |
+| nonlinear (decode at own age) | 0.016-0.020 | 2.0-3.6 | 0.043 | 0.017-0.023 | 3.6-3.8 |
+
+All nonlinear runs are above every shuffled model (p = 1/11 each seed).
+
+Reading for the report:
+- The twins' low scores are mostly the cohort: age is a small part of between-person variation (partial R2 ~2-5 %),
+  and slopes from ~42 people are noisy. The metric also mixed in sex / cells / depth; the adjusted score is the fairer one.
+- biolord was handicapped by the linear readout; decoded at each person's age it beats MrVI (0.008-0.012) and matches
+  pseudobulk for the old people (0.043 vs 0.036 raw). It still does not beat pseudobulk overall (adjusted 0.017-0.023
+  vs 0.044-0.050); young vs middle is where it fails (~0).
+- Not done: MrVI scored against adjusted observed deviations (needs its DE re-run in skin-main).
