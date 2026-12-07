@@ -138,8 +138,8 @@ Per-person scores agree: biolord vs MrVI r 0.50, biolord vs pseudobulk 0.12, MrV
 Reading:
 1. biolord's real-age score is above all 10 shuffles in every seed (z 1.7-2.9), so seeing age during training does not
    turn into memorising the training people: the direction transfers to unseen people.
-2. It is no better than MrVI (similar score, lower in 2 of 3 seeds than pseudobulk) and does not beat the plain
-   pseudobulk regression in any seed. For the old people it predicts about half as much as MrVI or pseudobulk.
+2. It is no better than MrVI (higher in seed 0, lower in seeds 1 and 2) and is below the plain pseudobulk
+   regression in every seed. For the old people it predicts about half as much as MrVI or pseudobulk.
 3. Conclusion for the report: two different generative twins (MrVI: age not seen in training; biolord: age as an
    attribute) give the same calibrated, small, transferable age direction, and neither beats pseudobulk at n = 53
    (7 old). The bottleneck is the cohort, not the model.
