@@ -109,7 +109,7 @@ Gur person-level pseudobulk age t over 449 shared genes; 10 shuffled-age retrain
 
 | Seed | Real: Spearman vs pseudobulk / vs MrVI z | Shuffles: mean (max) vs pseudobulk | Real above all shuffles |
 |---|---|---|---|
-| 0 | 0.39 / 0.40 | 0.09 (0.29) | yes (p = 1/11) |
+| 0 | 0.39 / 0.40 | 0.10 (0.29) | yes (p = 1/11) |
 | 1 | 0.38 / 0.44 | -0.06 (0.09) | yes (p = 1/11) |
 | 2 | 0.40 / 0.45 | 0.07 (0.22) | yes (p = 1/11) |
 
