@@ -96,3 +96,27 @@ Reading:
 4. For the report: "a held-out virtual-ageing test is feasible and calibrated; with 53 people (7 old) the transferable
    age signal is real but small, and a simple pseudobulk model does as well". This is a methods result: it sets the
    bar any digital-twin model (MrVI, biolord, UNAGI) must clear with more old donors.
+
+## biolord counterfactual-ageing twin (option B, 2026-12-06, `scripts/biolord_gur_twin.py`, branch `biolord/gur-twin`)
+
+biolord (Piran et al. 2024) is given age, sex, subtype, log cells and log UMI as known attributes and decodes any
+combination, so each cell can be re-aged directly. Unlike MrVI it sees age while training, so every shuffled-age null
+is a full retrain (within-sex shuffles), and the age network could memorise the 53 people instead of learning age.
+Same balanced design as MrVI (one sample per person, <= 150 cells); log-normalised, normal likelihood, 200 epochs.
+
+**Full stage** (all 53 people; every cell decoded at age 30 and at 70; mean difference over all cells compared with the
+Gur person-level pseudobulk age t over 449 shared genes; 10 shuffled-age retrains per seed; `biolord_gur_full.csv`):
+
+| Seed | Real: Spearman vs pseudobulk / vs MrVI z | Shuffles: mean (max) vs pseudobulk | Real above all shuffles |
+|---|---|---|---|
+| 0 | 0.39 / 0.40 | 0.09 (0.29) | yes (p = 1/11) |
+| 1 | 0.38 / 0.44 | -0.06 (0.09) | yes (p = 1/11) |
+| 2 | 0.40 / 0.45 | 0.07 (0.22) | yes (p = 1/11) |
+
+Reading: biolord's counterfactual age direction matches the pseudobulk (and MrVI's, rho 0.40-0.45) about as well as
+MrVI does (0.40-0.43), and random ages do not reproduce it, so it does not simply memorise people at this level. The
+effect size (mean |decoded difference|) is no larger than for shuffled ages (0.034-0.041 vs 0.026-0.046): shuffled
+models also produce "age" effects, just in random directions, so the null must be judged on direction, not on size.
+Minimum p is 0.09 with 10 shuffles per seed; the three seeds together are consistent.
+
+**Held-out stage**: running (3 seeds x 5 folds x [real + 10 shuffles], same folds and score as the MrVI twin).
