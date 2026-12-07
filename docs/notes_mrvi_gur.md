@@ -119,4 +119,27 @@ effect size (mean |decoded difference|) is no larger than for shuffled ages (0.0
 models also produce "age" effects, just in random directions, so the null must be judged on direction, not on size.
 Minimum p is 0.09 with 10 shuffles per seed; the three seeds together are consistent.
 
-**Held-out stage**: running (3 seeds x 5 folds x [real + 10 shuffles], same folds and score as the MrVI twin).
+**Held-out stage** (same folds, score and weighting as the MrVI twin; 10 shuffled-age retrains per fold, so minimum
+p = 1/11 = 0.09; `biolord_gur_twin.csv`, `biolord_gur_twin_people.csv`; 165 models per seed, ~19 h for 3 seeds in parallel):
+
+| Seed | biolord: score, z, p | MrVI: score, z, p | Pseudobulk: score, z, p |
+|---|---|---|---|
+| 0 | 0.015, 2.9, 0.09 | 0.012, 2.1, 0.06 | 0.015, 2.6, 0.02 |
+| 1 | 0.008, 2.0, 0.09 | 0.008, 1.8, 0.04 | 0.014, 2.5, 0.02 |
+| 2 | 0.007, 1.7, 0.09 | 0.011, 3.3, 0.02 | 0.014, 3.6, 0.02 |
+
+| Held-out group (mean over 3 seeds) | biolord | MrVI | Pseudobulk |
+|---|---|---|---|
+| young + middle (46 people) | 0.005 | -0.004 | 0.000 |
+| old (7 people) | 0.018 | 0.035 | 0.036 |
+
+Per-person scores agree: biolord vs MrVI r 0.50, biolord vs pseudobulk 0.12, MrVI vs pseudobulk 0.29.
+
+Reading:
+1. biolord's real-age score is above all 10 shuffles in every seed (z 1.7-2.9), so seeing age during training does not
+   turn into memorising the training people: the direction transfers to unseen people.
+2. It is no better than MrVI (similar score, lower in 2 of 3 seeds than pseudobulk) and does not beat the plain
+   pseudobulk regression in any seed. For the old people it predicts about half as much as MrVI or pseudobulk.
+3. Conclusion for the report: two different generative twins (MrVI: age not seen in training; biolord: age as an
+   attribute) give the same calibrated, small, transferable age direction, and neither beats pseudobulk at n = 53
+   (7 old). The bottleneck is the cohort, not the model.
