@@ -31,7 +31,11 @@ GT = Path.home() / "bmde521_data" / "external" / "gtex"
 TISSUES = {"sun-exposed (lower leg)": ("gene_reads_2017-06-05_v8_skin_sun_exposed_lower_leg.gct.gz",
                                        "Skin - Sun Exposed (Lower leg)"),
            "not sun-exposed (suprapubic)": ("gene_reads_2017-06-05_v8_skin_not_sun_exposed_suprapubic.gct.gz",
-                                            "Skin - Not Sun Exposed (Suprapubic)")}
+                                            "Skin - Not Sun Exposed (Suprapubic)"),
+           # added 2026-12-08 (stage-2 feasibility): same cell type as Gur, ~500 people; effects + sexleak only
+           "cultured fibroblasts": ("gene_reads_2017-06-05_v8_cells_cultured_fibroblasts.gct.gz",
+                                    "Cells - Cultured fibroblasts")}
+POWER_TISSUES = ["sun-exposed (lower leg)", "not sun-exposed (suprapubic)"]
 DESIGNS = [  # (name, young women, old women, young men)
     ("Gur design: 17 young women vs 7 old women", 17, 7, 0),
     ("Gur mix: + 6 young men (as Gur, all old are women)", 17, 7, 6),
@@ -121,7 +125,7 @@ def lpo_auc(Z, y, rng, max_pairs=120):
 
 def power(reps):
     rows = []
-    for tissue in TISSUES:
+    for tissue in POWER_TISSUES:
         L, meta = load(tissue)
         R = L.values - tech_design(meta).values @ np.linalg.lstsq(tech_design(meta).values, L.values, rcond=None)[0]
         top = np.argsort(-R.var(0))[:5000]
