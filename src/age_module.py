@@ -64,7 +64,7 @@ class AgeModule(nn.Module):
     def __init__(self, latent_dim: int, mode: str = "classification",
                  n_datasets: int | None = None, hidden: int = 64, dropout: float = 0.1,
                  grl_alpha: float = 1.0, n_offset_datasets: int | None = None, head: str = "mlp",
-                 head_l2: float = 0.0, ridge_alpha: float = 0.1):
+                 head_l2: float = 0.0, ridge_alpha: float = 0.1, pool_person: bool = False):
         super().__init__()
         if mode not in ("classification", "regression"):
             raise ValueError(f"unknown mode {mode!r}")
@@ -76,6 +76,7 @@ class AgeModule(nn.Module):
             raise ValueError("the crossfit head needs mode='regression'")
         self.head = head
         self.ridge_alpha = float(ridge_alpha)
+        self.pool_person = bool(pool_person)   # v3b: fit / score on person means of z (one row per person)
         self.age_head = (_mlp(latent_dim, hidden, 1, dropout) if head == "mlp" else
                          nn.Linear(latent_dim, 1) if head == "linear" else None)
         self.head_l2 = float(head_l2)
@@ -123,6 +124,15 @@ class AgeModule(nn.Module):
         in_a = torch.zeros(int(p.max().item()) + 1, dtype=torch.bool, device=p.device)
         in_a[perm[: len(people) // 2]] = True
         in_a = in_a[p]
+        if self.pool_person:
+            # one row per person: weighted mean of the person's cells in this batch, person target, weight 1
+            pid = torch.unique(p, return_inverse=True)[1]
+            oh = F.one_hot(pid, len(people)).to(z.dtype) * w.unsqueeze(1)
+            tot = oh.sum(0).clamp_min(1e-8)
+            zc = (oh.T @ zc) / tot.unsqueeze(1)
+            y = (oh.T @ y) / tot
+            in_a = (oh.T @ in_a.to(z.dtype)) / tot > 0.5
+            w = torch.ones_like(y)
         eye = torch.eye(z.shape[1], dtype=z.dtype, device=z.device)
         losses = []
         for fit, test in ((in_a, ~in_a), (~in_a, in_a)):

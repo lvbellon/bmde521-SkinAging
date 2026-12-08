@@ -121,3 +121,19 @@ def test_center_dataset_targets():
                         "age_used": [30, 30, 70, 70, 50, 50, 60, 60]})
     t, m, _ = scvi_age.age_labels(obs, mode="regression", center_dataset=True)
     assert m.all() and abs(t[:4].mean()) < 1e-6 and abs(t[4:].mean()) < 1e-6 and t[2] > t[0]
+
+
+def test_crossfit_pooled_person_variant():
+    import torch
+    from src.age_module import AgeModule
+    g, person, age = _people_batch()
+    n = len(person)
+    y = age[person]
+    z = torch.randn(n, 10, generator=g) * 0.3
+    z[:, 0] += y
+    code = torch.randn(40, 10, generator=g)
+    z_id = code[person] + 0.05 * torch.randn(n, 10, generator=g)
+    m = AgeModule(10, mode="regression", head="crossfit", pool_person=True)
+    args = (torch.ones(n), torch.zeros(n, dtype=torch.long), torch.ones(n), person)
+    assert float(m.age_loss(z, y, *args)) < 0.3 * float(y.var())
+    assert float(m.age_loss(z_id, y, *args)) > 0.7 * float(y.var())

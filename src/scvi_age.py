@@ -92,13 +92,13 @@ def _classes():
     class AgeVAE(VAE):
         def __init__(self, n_input: int, n_batch: int = 0, *, lambda_age: float = 0.0, lambda_adv: float = 0.0,
                      age_mode: str = "classification", age_head: str = "mlp", head_l2: float = 0.0,
-                     ridge_alpha: float = 0.1, **kwargs):
+                     ridge_alpha: float = 0.1, pool_person: bool = False, **kwargs):
             super().__init__(n_input, n_batch=n_batch, **kwargs)
             self.lambda_age, self.lambda_adv = float(lambda_age), float(lambda_adv)
             self.age_module = AgeModule(self.n_latent, mode=age_mode,
                                         n_datasets=n_batch if lambda_adv > 0 else None,
                                         n_offset_datasets=n_batch, head=age_head, head_l2=head_l2,
-                                        ridge_alpha=ridge_alpha)
+                                        ridge_alpha=ridge_alpha, pool_person=pool_person)
 
         def loss(self, tensors, inference_outputs, generative_outputs, kl_weight=1.0):
             lo = super().loss(tensors, inference_outputs, generative_outputs, kl_weight=kl_weight)
@@ -144,10 +144,13 @@ def run_scvi_age(adata, lambda_age: float, lambda_adv: float = 0.0, shuffle: boo
     version v1: young/old classification, MLP head, per-cell loss.
     version v2: continuous age (all adult TRAIN donors), linear head with L2 penalty, donor-balanced loss.
     version v3: as v2, but the cross-fitted ridge head (person halves; docs/notes_age_module_math.md) and targets
-        centred within dataset."""
+        centred within dataset.
+    version v3b: v3 fitted and scored on person means of z (one row per person per batch)."""
     opts = {"v1": dict(age_mode="classification", age_head="mlp", head_l2=0.0, balanced=False, center=False),
             "v2": dict(age_mode="regression", age_head="linear", head_l2=0.01, balanced=True, center=False),
-            "v3": dict(age_mode="regression", age_head="crossfit", head_l2=0.0, balanced=True, center=True)}[version]
+            "v3": dict(age_mode="regression", age_head="crossfit", head_l2=0.0, balanced=True, center=True),
+            "v3b": dict(age_mode="regression", age_head="crossfit", head_l2=0.0, balanced=True, center=True,
+                        pool_person=True)}[version]
     import scvi
     if accelerator == "auto" and not torch.cuda.is_available() and torch.backends.mps.is_available():
         accelerator = "mps"
@@ -161,7 +164,7 @@ def run_scvi_age(adata, lambda_age: float, lambda_adv: float = 0.0, shuffle: boo
     SCVIAge.setup_anndata(a, batch_key="dataset")
     model = SCVIAge(a, n_latent=10, n_layers=2, gene_likelihood="nb",
                     lambda_age=lambda_age, lambda_adv=lambda_adv, age_mode=opts["age_mode"],
-                    age_head=opts["age_head"], head_l2=opts["head_l2"])
+                    age_head=opts["age_head"], head_l2=opts["head_l2"], pool_person=opts.get("pool_person", False))
     model.train(max_epochs=1 if smoke else max_epochs, early_stopping=not smoke,
                 batch_size=128 if smoke else 512, accelerator=accelerator)
     info = {"version": version, **opts, "lambda_age": lambda_age, "lambda_adv": lambda_adv, "shuffle": shuffle,
