@@ -23,8 +23,8 @@ import pandas as pd  # noqa: E402
 
 from src import config, metrics  # noqa: E402
 
-DATA = config.PROCESSED_DIR / "combined_hvg_gur.h5ad"
-EMB = config.PROCESSED_DIR / "embeddings_gur"
+DATA = config.GUR_DATA   # SKIN_GUR_VARIANT selects the gene-set variant
+EMB = config.GUR_EMB
 GUR = "Gur_2022_external"
 BASE = "scvi_age_la0_ad0"
 MARGIN = 0.02

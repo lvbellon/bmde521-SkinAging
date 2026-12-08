@@ -24,8 +24,8 @@ from src import baselines, config  # noqa: E402
 from src import gpu_baselines as gb  # noqa: E402
 
 ATLAS = Path.home() / "bmde521_data" / "external" / "steele" / "human_dermal_fibroblast_atlas.h5ad"
-DATA = config.PROCESSED_DIR / "combined_hvg_gur.h5ad"
-EMB = config.PROCESSED_DIR / "embeddings_gur"
+DATA = config.GUR_DATA   # SKIN_GUR_VARIANT selects the gene-set variant
+EMB = config.GUR_EMB
 GUR = "Gur_2022_external"
 N_DIMS = 10
 METHODS = ["pca", "harmony", "scvi", "cellanova", "sccobra"]

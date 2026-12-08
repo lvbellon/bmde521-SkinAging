@@ -18,8 +18,8 @@ import numpy as np  # noqa: E402
 
 from src import config, scvi_age  # noqa: E402
 
-DATA = config.PROCESSED_DIR / "combined_hvg_gur.h5ad"
-EMB = config.PROCESSED_DIR / "embeddings_gur"
+DATA = config.GUR_DATA   # SKIN_GUR_VARIANT selects the gene-set variant
+EMB = config.GUR_EMB
 DEFAULT = ["0:0", "0:10", "0:100", "10:0", "100:0", "1000:0", "100:10", "1000:10"]
 
 

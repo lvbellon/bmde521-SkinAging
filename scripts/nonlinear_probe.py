@@ -34,8 +34,8 @@ from sklearn.model_selection import GroupKFold  # noqa: E402
 
 from src import config, gur, metrics  # noqa: E402
 
-DATA = config.PROCESSED_DIR / "combined_hvg_gur.h5ad"
-EMB = config.PROCESSED_DIR / "embeddings_gur"
+DATA = config.GUR_DATA   # SKIN_GUR_VARIANT selects the gene-set variant
+EMB = config.GUR_EMB
 GUR = "Gur_2022_external"
 OUT = config.TABLE_DIR / "nonlinear_probe.csv"
 SEEDS = ("", "_s1", "_s2")
