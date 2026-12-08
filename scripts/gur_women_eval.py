@@ -28,6 +28,8 @@ from src import config, gur, metrics  # noqa: E402
 
 GUR = "Gur_2022_external"
 DATA, EMB = config.GUR_DATA, config.GUR_EMB
+COLS = ["method", "probe", "auc_women", "null_mean", "null_sd", "p", "spearman", "spearman_null_mean", "spearman_p",
+        "seconds"]
 OUT = config.TABLE_DIR / (f"gur_women_{config.GUR_VARIANT}.csv" if config.GUR_VARIANT else "gur_women.csv")
 
 
@@ -115,7 +117,8 @@ def main():
                            spearman_p=((nl2 >= ob - 1e-12).sum() + 1) / (len(nl2) + 1))
             metrics.set_probe("linear")
             row["seconds"] = round(time.time() - t)
-            pd.DataFrame([row]).to_csv(OUT, mode="a", header=not OUT.exists(), index=False)
+            # fixed column order: rows with / without a null or Spearman must line up when appended
+            pd.DataFrame([row]).reindex(columns=COLS).to_csv(OUT, mode="a", header=not OUT.exists(), index=False)
             print(time.strftime("%H:%M:%S"), {k: (round(float(v), 3) if isinstance(v, (float, np.floating)) else v)
                                               for k, v in row.items()},
                   flush=True)
