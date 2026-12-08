@@ -1,0 +1,86 @@
+family,cohort,n_young,n_old,auc,seeds,var0
+No integration (PCA),Gur (women),17,7,0.5630252100840336,1,0.01750700280112045
+No integration (PCA),Belote_Torres_NatureCellBiology_2021,1,1,0.0,1,0.25
+No integration (PCA),Boldo_Lyko_CommunicationsBiology_2020,1,1,0.75,1,0.25
+No integration (PCA),Tabib_Lafyatis_NatureCommunications_2021,1,1,0.4,1,0.25
+No integration (PCA),Zou_Liu_DevelopmentalCell_2021,1,1,1.0,1,0.25
+Harmony,Gur (women),17,7,0.6050420168067228,3,0.01750700280112045
+Harmony,Belote_Torres_NatureCellBiology_2021,1,1,0.0,3,0.25
+Harmony,Boldo_Lyko_CommunicationsBiology_2020,1,1,0.75,3,0.25
+Harmony,Tabib_Lafyatis_NatureCommunications_2021,1,1,0.4000000000000001,3,0.25
+Harmony,Zou_Liu_DevelopmentalCell_2021,1,1,0.0,3,0.25
+CellANOVA,Gur (women),17,7,0.453781512605042,1,0.01750700280112045
+CellANOVA,Belote_Torres_NatureCellBiology_2021,1,1,0.0,1,0.25
+CellANOVA,Boldo_Lyko_CommunicationsBiology_2020,1,1,1.0,1,0.25
+CellANOVA,Tabib_Lafyatis_NatureCommunications_2021,1,1,0.4,1,0.25
+CellANOVA,Zou_Liu_DevelopmentalCell_2021,1,1,0.0,1,0.25
+scCobra,Gur (women),17,7,0.5854341736694678,3,0.01750700280112045
+scCobra,Belote_Torres_NatureCellBiology_2021,1,1,0.3333333333333333,3,0.25
+scCobra,Boldo_Lyko_CommunicationsBiology_2020,1,1,0.9166666666666666,3,0.25
+scCobra,Tabib_Lafyatis_NatureCommunications_2021,1,1,0.4666666666666666,3,0.25
+scCobra,Zou_Liu_DevelopmentalCell_2021,1,1,0.3333333333333333,3,0.25
+scVI,Gur (women),17,7,0.7546218487394958,10,0.01750700280112045
+scVI,Belote_Torres_NatureCellBiology_2021,1,1,0.8,10,0.25
+scVI,Boldo_Lyko_CommunicationsBiology_2020,1,1,0.925,10,0.25
+scVI,Tabib_Lafyatis_NatureCommunications_2021,1,1,0.28,10,0.25
+scVI,Zou_Liu_DevelopmentalCell_2021,1,1,1.0,10,0.25
+"scVI, Gur projected (true external)",Gur (women),17,7,0.6862745098039215,3,0.01750700280112045
+"scVI, Gur projected (true external)",Belote_Torres_NatureCellBiology_2021,1,1,1.0,3,0.25
+"scVI, Gur projected (true external)",Boldo_Lyko_CommunicationsBiology_2020,1,1,0.9166666666666666,3,0.25
+"scVI, Gur projected (true external)",Tabib_Lafyatis_NatureCommunications_2021,1,1,0.3333333333333333,3,0.25
+"scVI, Gur projected (true external)",Zou_Liu_DevelopmentalCell_2021,1,1,1.0,3,0.25
+scVI-Age lambda 0,Gur (women),17,7,0.7450980392156863,3,0.01750700280112045
+scVI-Age lambda 0,Belote_Torres_NatureCellBiology_2021,1,1,1.0,3,0.25
+scVI-Age lambda 0,Boldo_Lyko_CommunicationsBiology_2020,1,1,1.0,3,0.25
+scVI-Age lambda 0,Tabib_Lafyatis_NatureCommunications_2021,1,1,0.26666666666666666,3,0.25
+scVI-Age lambda 0,Zou_Liu_DevelopmentalCell_2021,1,1,1.0,3,0.25
+scVI-Age v2,Gur (women),17,7,0.7974789915966387,10,0.01750700280112045
+scVI-Age v2,Belote_Torres_NatureCellBiology_2021,1,1,0.3,10,0.25
+scVI-Age v2,Boldo_Lyko_CommunicationsBiology_2020,1,1,1.0,10,0.25
+scVI-Age v2,Tabib_Lafyatis_NatureCommunications_2021,1,1,0.74,10,0.25
+scVI-Age v2,Zou_Liu_DevelopmentalCell_2021,1,1,1.0,10,0.25
+"scVI-Age v2, shuffled ages",Gur (women),17,7,0.6162464985994397,3,0.01750700280112045
+"scVI-Age v2, shuffled ages",Belote_Torres_NatureCellBiology_2021,1,1,1.0,3,0.25
+"scVI-Age v2, shuffled ages",Boldo_Lyko_CommunicationsBiology_2020,1,1,1.0,3,0.25
+"scVI-Age v2, shuffled ages",Tabib_Lafyatis_NatureCommunications_2021,1,1,0.26666666666666666,3,0.25
+"scVI-Age v2, shuffled ages",Zou_Liu_DevelopmentalCell_2021,1,1,1.0,3,0.25
+scVI-Age v3,Gur (women),17,7,0.8039215686274511,3,0.01750700280112045
+scVI-Age v3,Belote_Torres_NatureCellBiology_2021,1,1,1.0,3,0.25
+scVI-Age v3,Boldo_Lyko_CommunicationsBiology_2020,1,1,1.0,3,0.25
+scVI-Age v3,Tabib_Lafyatis_NatureCommunications_2021,1,1,0.4666666666666666,3,0.25
+scVI-Age v3,Zou_Liu_DevelopmentalCell_2021,1,1,0.6666666666666666,3,0.25
+"scVI-Age v3, shuffled ages",Gur (women),17,7,0.6694677871148459,3,0.01750700280112045
+"scVI-Age v3, shuffled ages",Belote_Torres_NatureCellBiology_2021,1,1,0.6666666666666666,3,0.25
+"scVI-Age v3, shuffled ages",Boldo_Lyko_CommunicationsBiology_2020,1,1,1.0,3,0.25
+"scVI-Age v3, shuffled ages",Tabib_Lafyatis_NatureCommunications_2021,1,1,0.4666666666666666,3,0.25
+"scVI-Age v3, shuffled ages",Zou_Liu_DevelopmentalCell_2021,1,1,1.0,3,0.25
+scVI-Age v3b,Gur (women),17,7,0.815126050420168,3,0.01750700280112045
+scVI-Age v3b,Belote_Torres_NatureCellBiology_2021,1,1,0.6666666666666666,3,0.25
+scVI-Age v3b,Boldo_Lyko_CommunicationsBiology_2020,1,1,1.0,3,0.25
+scVI-Age v3b,Tabib_Lafyatis_NatureCommunications_2021,1,1,0.8000000000000002,3,0.25
+scVI-Age v3b,Zou_Liu_DevelopmentalCell_2021,1,1,1.0,3,0.25
+"scVI-Age v3b, shuffled ages",Gur (women),17,7,0.7226890756302521,3,0.01750700280112045
+"scVI-Age v3b, shuffled ages",Belote_Torres_NatureCellBiology_2021,1,1,1.0,3,0.25
+"scVI-Age v3b, shuffled ages",Boldo_Lyko_CommunicationsBiology_2020,1,1,1.0,3,0.25
+"scVI-Age v3b, shuffled ages",Tabib_Lafyatis_NatureCommunications_2021,1,1,0.4000000000000001,3,0.25
+"scVI-Age v3b, shuffled ages",Zou_Liu_DevelopmentalCell_2021,1,1,1.0,3,0.25
+scVI-Age v2m,Gur (women),17,7,0.7591036414565826,3,0.01750700280112045
+scVI-Age v2m,Belote_Torres_NatureCellBiology_2021,1,1,0.3333333333333333,3,0.25
+scVI-Age v2m,Boldo_Lyko_CommunicationsBiology_2020,1,1,1.0,3,0.25
+scVI-Age v2m,Tabib_Lafyatis_NatureCommunications_2021,1,1,0.4000000000000001,3,0.25
+scVI-Age v2m,Zou_Liu_DevelopmentalCell_2021,1,1,0.6666666666666666,3,0.25
+"scVI-Age v2m, shuffled ages",Gur (women),17,7,0.700280112044818,3,0.01750700280112045
+"scVI-Age v2m, shuffled ages",Belote_Torres_NatureCellBiology_2021,1,1,0.6666666666666666,3,0.25
+"scVI-Age v2m, shuffled ages",Boldo_Lyko_CommunicationsBiology_2020,1,1,0.9166666666666666,3,0.25
+"scVI-Age v2m, shuffled ages",Tabib_Lafyatis_NatureCommunications_2021,1,1,0.26666666666666666,3,0.25
+"scVI-Age v2m, shuffled ages",Zou_Liu_DevelopmentalCell_2021,1,1,0.6666666666666666,3,0.25
+scVI-Age v4,Gur (women),17,7,0.7142857142857143,3,0.01750700280112045
+scVI-Age v4,Belote_Torres_NatureCellBiology_2021,1,1,0.6666666666666666,3,0.25
+scVI-Age v4,Boldo_Lyko_CommunicationsBiology_2020,1,1,0.9166666666666666,3,0.25
+scVI-Age v4,Tabib_Lafyatis_NatureCommunications_2021,1,1,0.3333333333333333,3,0.25
+scVI-Age v4,Zou_Liu_DevelopmentalCell_2021,1,1,1.0,3,0.25
+scVI-Age v4g,Gur (women),17,7,0.6498599439775911,3,0.01750700280112045
+scVI-Age v4g,Belote_Torres_NatureCellBiology_2021,1,1,0.3333333333333333,3,0.25
+scVI-Age v4g,Boldo_Lyko_CommunicationsBiology_2020,1,1,0.75,3,0.25
+scVI-Age v4g,Tabib_Lafyatis_NatureCommunications_2021,1,1,0.3333333333333333,3,0.25
+scVI-Age v4g,Zou_Liu_DevelopmentalCell_2021,1,1,1.0,3,0.25
