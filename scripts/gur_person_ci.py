@@ -35,6 +35,7 @@ CACHE = config.TABLE_DIR / f"gur_pairs{SUF}"
 # family name -> regex over method names (one entry per seed). Order = report order.
 FAMILIES = {
     "Gur alone (reference)": r"reference_gur_pca50",
+    "Gur alone, 10 PCs (same size as integrated)": r"reference_gur_pca10",
     "No integration (PCA)": r"unintegrated_pca_d10",
     "Harmony": r"harmony_d10_s[0-2]",
     "CellANOVA": r"cellanova_d10",
@@ -52,7 +53,9 @@ FAMILIES = {
     "scVI-Age v4": r"scvi_age4_la10_ad0(_s[12])?",
     "scVI-Age v4g": r"scvi_age4g_la10_ad0(_s[12])?",
 }
-COMPARISONS = [("scVI-Age v2", "scVI"), ("scVI", "Gur alone (reference)"), ("scVI-Age v2", "Gur alone (reference)"),
+COMPARISONS = [("scVI-Age v2", "scVI"), ("scVI", "Gur alone (reference)"),
+               ("scVI", "Gur alone, 10 PCs (same size as integrated)"),
+               ("scVI-Age v2", "Gur alone, 10 PCs (same size as integrated)"), ("scVI-Age v2", "Gur alone (reference)"),
                ("scVI-Age v2", "scVI-Age v2, shuffled ages"), ("scVI-Age v2", "scVI-Age lambda 0"),
                ("scVI-Age lambda 0", "scVI"), ("scVI-Age v3", "scVI"), ("scVI-Age v3", "scVI-Age v2"),
                ("scVI-Age v3", "scVI-Age v3, shuffled ages"), ("scVI-Age v3b", "scVI"),
@@ -78,8 +81,9 @@ def pair_matrices(names, probes):
         if f.exists():
             embs[m] = (pd.DataFrame(np.load(f), index=np.load(EMB / f"{m}.obs_names.npy")).reindex(obs.index).values,
                        obs)
-    zr, rn = metrics.reference_embeddings(adata, [GUR], n_pcs=50)[GUR]
-    embs["reference_gur_pca50"] = (zr, obs.loc[rn])
+    for npc in (50, 10):   # 10 PCs: same dimension as every integrated embedding (fair for kNN)
+        zr, rn = metrics.reference_embeddings(adata, [GUR], n_pcs=npc)[GUR]
+        embs[f"reference_gur_pca{npc}"] = (zr, obs.loc[rn])
     out = {}
     for m, (z_all, o_all) in embs.items():
         is_g = o_all.dataset.astype(str).values == GUR
