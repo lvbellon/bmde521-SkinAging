@@ -62,3 +62,62 @@ def test_regression_labels_balanced():
     assert abs(w[m > 0].mean() - 1) < 1e-6
     per_donor = pd.Series(w[m > 0]).groupby(used.donor_key.values).sum()
     assert np.allclose(per_donor, per_donor.iloc[0])                            # each donor counts equally
+
+
+def _people_batch(n_people=40, cells=6, seed=0):
+    import torch
+    g = torch.Generator().manual_seed(seed)
+    person = torch.arange(n_people).repeat_interleave(cells)
+    age = torch.randn(n_people, generator=g)
+    age = age - age.mean()
+    return g, person, age
+
+
+def test_crossfit_loss_rewards_shared_age_not_person_identity():
+    """v3: an age direction shared across people gives a low cross-fitted loss; a per-person code that fits the
+    (shuffled) ages perfectly in-sample does not transfer to the other half of the people and stays near var(y)."""
+    import torch
+    from src.age_module import AgeModule
+    g, person, age = _people_batch()
+    n = len(person)
+    y = age[person]
+    mask, ds, w = torch.ones(n), torch.zeros(n, dtype=torch.long), torch.ones(n)
+    m = AgeModule(10, mode="regression", head="crossfit", ridge_alpha=0.1)
+    # shared direction: dim 0 = age + noise
+    z_age = torch.randn(n, 10, generator=g) * 0.3
+    z_age[:, 0] += y
+    # person identity: 10 random dims per person + a dim that equals each person's (random) value
+    code = torch.randn(40, 10, generator=g)
+    z_id = code[person] + 0.05 * torch.randn(n, 10, generator=g)
+    torch.manual_seed(0)
+    l_age = float(m.age_loss(z_age, y, mask, ds, w, person))
+    l_id = float(m.age_loss(z_id, y, mask, ds, w, person))
+    assert l_age < 0.3 * float(y.var())
+    assert l_id > 0.7 * float(y.var())
+
+
+def test_crossfit_loss_ignores_between_dataset_shift_and_backprops():
+    import torch
+    from src.age_module import AgeModule
+    g, person, age = _people_batch()
+    n = len(person)
+    ds = (person >= 20).long()
+    y = age[person]
+    z = torch.randn(n, 10, generator=g) * 0.3
+    z[:, 0] += y
+    z[ds == 1] += 5.0                                    # dataset shift in z must not matter
+    z.requires_grad_(True)
+    m = AgeModule(10, mode="regression", head="crossfit")
+    loss = m.age_loss(z, y, torch.ones(n), ds, torch.ones(n), person)
+    loss.backward()
+    assert float(loss) < 0.3 * float(y.var()) and z.grad is not None and torch.isfinite(z.grad).all()
+
+
+def test_center_dataset_targets():
+    import pandas as pd
+    from src import scvi_age
+    obs = pd.DataFrame({"split": "train", "dataset": ["a"] * 4 + ["b"] * 4,
+                        "donor_key": ["a1", "a1", "a2", "a2", "b1", "b1", "b2", "b2"],
+                        "age_used": [30, 30, 70, 70, 50, 50, 60, 60]})
+    t, m, _ = scvi_age.age_labels(obs, mode="regression", center_dataset=True)
+    assert m.all() and abs(t[:4].mean()) < 1e-6 and abs(t[4:].mean()) < 1e-6 and t[2] > t[0]

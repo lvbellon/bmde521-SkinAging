@@ -33,8 +33,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--runs", nargs="*", default=DEFAULT, help="lambda_age:lambda_adv[:shuffled]")
     p.add_argument("--smoke", action="store_true")
-    p.add_argument("--version", default="v1", choices=["v1", "v2"],
-                   help="v1: young/old, MLP head; v2: continuous age, linear head + L2, donor-balanced loss")
+    p.add_argument("--version", default="v1", choices=["v1", "v2", "v3"],
+                   help="v1: young/old, MLP head; v2: continuous age, linear head + L2, donor-balanced loss; "
+                        "v3: v2 with the cross-fitted person-level ridge loss")
     args = p.parse_args()
     adata = ad.read_h5ad(DATA)
     adata.X = adata.X.tocsr()

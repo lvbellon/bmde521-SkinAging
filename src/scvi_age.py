@@ -23,11 +23,16 @@ import torch
 from . import config
 from .age_module import AgeModule
 
-AGE_TARGET, AGE_MASK, AGE_WEIGHT = "age_target", "age_mask", "age_weight"
+AGE_TARGET, AGE_MASK, AGE_WEIGHT, AGE_PERSON = "age_target", "age_mask", "age_weight", "age_person"
+
+
+def person_codes(obs: pd.DataFrame) -> np.ndarray:
+    """Integer code of the person (donor_key) of every cell, as float32 for an scvi-tools numerical field (v3)."""
+    return pd.factorize(obs["donor_key"].astype(str))[0].astype(np.float32)
 
 
 def age_labels(obs: pd.DataFrame, shuffle: bool = False, seed: int = config.SEED, mode: str = "classification",
-               balanced: bool = False) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+               balanced: bool = False, center_dataset: bool = False) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """(age_target, age_mask, age_weight) per cell; mask 1 only for cells the age loss may use (TRAIN donors).
 
     classification (v1): target 1 = old, 0 = young; donors with a usable young/old label (`age_label_ok`).
@@ -35,6 +40,8 @@ def age_labels(obs: pd.DataFrame, shuffle: bool = False, seed: int = config.SEED
         donor with a known age, including 40-59-year-olds.
     balanced (v2): weight = 1 / (labelled cells of the donor), rescaled to mean 1, so each donor counts equally.
     shuffle: donor targets permuted inside each dataset (same donors, same values per dataset).
+    center_dataset (v3): subtract the mean target of each dataset's labelled donors (after any shuffle), so only
+        within-dataset age differences remain.
     Never used: test donors, the external Gur data, pediatric donors, masked datasets (Ji, Boothby)."""
     base = ((obs["split"].astype(str) == "train")
             & ~obs["dataset"].astype(str).isin(config.AGE_LABEL_EXCLUDED_DATASETS)).values
@@ -60,6 +67,9 @@ def age_labels(obs: pd.DataFrame, shuffle: bool = False, seed: int = config.SEED
             keys = ds.index[ds == d]
             new.update(dict(zip(keys, rng.permutation(donor_v[keys].values))))
         donor_v = pd.Series(new)
+    if center_dataset:
+        ds = donors["dataset"].astype(str).reindex(donor_v.index)
+        donor_v = donor_v - donor_v.groupby(ds).transform("mean")
     target = obs["donor_key"].astype(str).map(donor_v).astype(float).fillna(0.0).values
     target = np.where(ok, target, 0.0)
     weight = np.ones(len(obs))
@@ -81,19 +91,21 @@ def _classes():
 
     class AgeVAE(VAE):
         def __init__(self, n_input: int, n_batch: int = 0, *, lambda_age: float = 0.0, lambda_adv: float = 0.0,
-                     age_mode: str = "classification", age_head: str = "mlp", head_l2: float = 0.0, **kwargs):
+                     age_mode: str = "classification", age_head: str = "mlp", head_l2: float = 0.0,
+                     ridge_alpha: float = 0.1, **kwargs):
             super().__init__(n_input, n_batch=n_batch, **kwargs)
             self.lambda_age, self.lambda_adv = float(lambda_age), float(lambda_adv)
             self.age_module = AgeModule(self.n_latent, mode=age_mode,
                                         n_datasets=n_batch if lambda_adv > 0 else None,
-                                        n_offset_datasets=n_batch, head=age_head, head_l2=head_l2)
+                                        n_offset_datasets=n_batch, head=age_head, head_l2=head_l2,
+                                        ridge_alpha=ridge_alpha)
 
         def loss(self, tensors, inference_outputs, generative_outputs, kl_weight=1.0):
             lo = super().loss(tensors, inference_outputs, generative_outputs, kl_weight=kl_weight)
             z = inference_outputs["qz"].loc
             out = self.age_module(z, tensors[AGE_TARGET], tensors[AGE_MASK], tensors[REGISTRY_KEYS.BATCH_KEY],
                                   lambda_age=self.lambda_age, lambda_adv=self.lambda_adv,
-                                  age_weight=tensors[AGE_WEIGHT])
+                                  age_weight=tensors[AGE_WEIGHT], person=tensors.get(AGE_PERSON))
             lo.loss = lo.loss + out["total"]
             lo.extra_metrics.update({"age_loss": out["age_loss"].detach(), "adv_loss": out["adv_loss"].detach()})
             return lo
@@ -116,6 +128,7 @@ def _classes():
                 NumericalObsField(AGE_TARGET, AGE_TARGET),
                 NumericalObsField(AGE_MASK, AGE_MASK),
                 NumericalObsField(AGE_WEIGHT, AGE_WEIGHT),
+                NumericalObsField(AGE_PERSON, AGE_PERSON),
             ]
             manager = AnnDataManager(fields=fields, setup_method_args=setup_method_args)
             manager.register_fields(adata, **kwargs)
@@ -129,9 +142,12 @@ def run_scvi_age(adata, lambda_age: float, lambda_adv: float = 0.0, shuffle: boo
                  version: str = "v1"):
     """Train scVI-Age on `adata` (raw counts in X, batch = dataset). Returns (latent z, model, info).
     version v1: young/old classification, MLP head, per-cell loss.
-    version v2: continuous age (all adult TRAIN donors), linear head with L2 penalty, donor-balanced loss."""
-    opts = (dict(age_mode="classification", age_head="mlp", head_l2=0.0, balanced=False) if version == "v1" else
-            dict(age_mode="regression", age_head="linear", head_l2=0.01, balanced=True))
+    version v2: continuous age (all adult TRAIN donors), linear head with L2 penalty, donor-balanced loss.
+    version v3: as v2, but the cross-fitted ridge head (person halves; docs/notes_age_module_math.md) and targets
+        centred within dataset."""
+    opts = {"v1": dict(age_mode="classification", age_head="mlp", head_l2=0.0, balanced=False, center=False),
+            "v2": dict(age_mode="regression", age_head="linear", head_l2=0.01, balanced=True, center=False),
+            "v3": dict(age_mode="regression", age_head="crossfit", head_l2=0.0, balanced=True, center=True)}[version]
     import scvi
     if accelerator == "auto" and not torch.cuda.is_available() and torch.backends.mps.is_available():
         accelerator = "mps"
@@ -139,7 +155,9 @@ def run_scvi_age(adata, lambda_age: float, lambda_adv: float = 0.0, shuffle: boo
     scvi.settings.seed = seed
     a = adata.copy()
     a.obs[AGE_TARGET], a.obs[AGE_MASK], a.obs[AGE_WEIGHT] = age_labels(
-        a.obs, shuffle=shuffle, seed=seed, mode=opts["age_mode"], balanced=opts["balanced"])
+        a.obs, shuffle=shuffle, seed=seed, mode=opts["age_mode"], balanced=opts["balanced"],
+        center_dataset=opts["center"])
+    a.obs[AGE_PERSON] = person_codes(a.obs)
     SCVIAge.setup_anndata(a, batch_key="dataset")
     model = SCVIAge(a, n_latent=10, n_layers=2, gene_likelihood="nb",
                     lambda_age=lambda_age, lambda_adv=lambda_adv, age_mode=opts["age_mode"],
