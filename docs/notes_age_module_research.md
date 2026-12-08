@@ -35,3 +35,18 @@ on. If v3 (linear, cross-fitted) beats v2 on Gur, v3c (linear + RBF kernel, cros
 - scAgeClock, bioRxiv 2025: https://www.biorxiv.org/content/10.1101/2025.08.29.673183.full.pdf
 
 Limits: search snippets only; the pages above were not opened, so titles, venues and numbers need checking before citing; cross-dataset numbers of the clocks not checked.
+
+## Ideas from outside single-cell (2026-12-08)
+
+Sources were read only as search snippets, not opened in full. Zhao et al. 2019 is cited from memory and must be checked before it goes in the report.
+
+| Field | Idea | How it maps to our problem | Cost | Priority |
+|---|---|---|---|---|
+| Domain-adaptation theory | Zhao et al. 2019, "On learning invariant representations for domain adaptation" (ICML): when label distributions differ across domains, matching the marginal p(z) across domains forces error on the label. Conditional / label-shift methods align p(z given y) instead (CASUAL arXiv 2305.18458; Infer-Align-Iterate arXiv 2107.13469; OT arXiv 2006.08161) | Datasets have different age mixes, so batch-invariant latents can lose age even with a perfect model. Gives the report its "mathematical" framing. Cheap test: reweight cells so every dataset has the same age distribution during training | 0 (framing); ~0.5 day (reweighting) | 1 |
+| Neuroimaging harmonisation | ComBat with age as a protected covariate; ComBatLS also keeps age effects on variance; warning that harmonising before the train/test split leaks | Direct precedent (site = dataset). Explains why we can't feed Gur ages into the correction (leakage). Their check (holdout age model on harmonised features) = our Gur probe | 0 (related work) | 1 |
+| Knowledge distillation | Relational KD (Park et al. 2019, arXiv 1904.05068): the student keeps the teacher's pairwise distances | Teacher = each dataset's own PCA; student = integrated latent. Loss = match person-level distance matrices within each dataset. **No age labels**, so nothing to memorise, and it keeps what each dataset already knows (Gur alone 0.81) | ~1 day + 1 night | 1 |
+| Regression augmentation | C-Mixup (Yao et al. NeurIPS 2022, arXiv 2210.05775): mix pairs chosen by label similarity | Mix latents of different people with similar ages in the age loss, so the head can't use person identity (attacks the memorisation we found) | ~0.5 day | 2 |
+| Vision (face / brain age) | Rank-N-Contrast (NeurIPS 2023, arXiv 2210.01189); later used for brain age from MRI (arXiv 2511.22102) | Literature support for our within-dataset ranking loss; apply at person level, cross-fitted | ~1 day | 2 |
+| LLM gene embeddings | GenePT (Chen and Zou; precomputed embeddings on Zenodo); "GenePT Revisited" (ICLR 2026): newer text encoders do better | GenePT-w cell embedding = expression-weighted mean of gene text embeddings. Batch-agnostic baseline on Gur; gives the report an LLM angle | ~2-3 h | 2 |
+| Pathology (weak labels) | Attention-based MIL (Ilse et al. 2018); CLAM (Lu et al. 2021). A 2025 sebocyte study found attention MIL less stable than a simple baseline | Person = bag of cells with one age label. Train on Skin Explorer, test on Gur. Attention says which cells carry age (composition idea) | ~1 day | 3 |
+| Genomics (RUV) | RUV-III / scMerge: negative-control genes + pseudo-replicates; RUV-III-NB. A 2025 study warns RUV can strip biology | Removes only variation seen in stable genes. R-only; risky | 1-2 days | skip |
