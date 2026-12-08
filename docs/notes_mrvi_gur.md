@@ -63,3 +63,83 @@ Overlap (top 100 up genes vs GTEx Skin 60-69 Up, 19 in universe): 3-4 genes vs 0
 Limits: 7 old people (all women); 100 permutations (p >= 0.0099); GSEA FDR uses gene-set permutation on gene z
 (genes are correlated), so treat FDR as descriptive; no single gene is significant after correction; unmeasured
 age-linked variables (processing date, body site) cannot be excluded; one study.
+
+## Held-out counterfactual-ageing twin (2026-12-06, `scripts/mrvi_gur_twin.py`, branch `mrvi/gur-twin`)
+
+Question: does the age direction learned on some people predict how UNSEEN people's fibroblasts deviate with their
+age? 5 folds of people (stratified by age group and sex; balanced design); MrVI retrained on the training people of
+each fold; age slope per gene and subtype from MrVI's counterfactuals (twin) or from a plain pseudobulk regression on
+the same covariates (baseline). Prediction for a held-out person = slope x their standardised age; compared with their
+observed pseudobulk deviation from the training mean (1,000 most expressed genes, Spearman over genes, weighted by
+|age difference|). Null: 50 within-sex shuffles of the training ages per fold (minimum p 0.02). Tables:
+`mrvi_gur_twin.csv`, `mrvi_gur_twin_people.csv`.
+
+| Seed (folds differ per seed) | MrVI twin: score, z, p | Pseudobulk baseline: score, z, p |
+|---|---|---|
+| 0 | 0.012, 2.1, 0.06 | 0.015, 2.6, 0.02 |
+| 1 | 0.008, 1.8, 0.04 | 0.014, 2.5, 0.02 |
+| 2 | 0.011, 3.3, 0.02 | 0.014, 3.6, 0.02 |
+
+| Held-out group | MrVI twin mean score | Pseudobulk mean score |
+|---|---|---|
+| young + middle (46 people) | -0.004 | 0.000 |
+| old (7 people) | 0.035 | 0.036 |
+
+Reading:
+1. The age direction transfers to unseen people above shuffled ages (z 1.8-3.3 MrVI, 2.5-3.6 pseudobulk), so the
+   twin is not memorising the training people.
+2. But the effect is tiny (Spearman ~0.01 over genes): one person's age explains very little of how their fibroblasts
+   differ from others. The signal comes almost entirely from the 7 old women; nothing is predicted for young vs middle.
+3. MrVI's counterfactuals do NOT beat a plain pseudobulk regression for this task (slightly lower in every seed;
+   per-person scores of the two agree only r 0.29). MrVI's added value is the per-cell / per-subtype resolution
+   (sections above), not better prediction for new people.
+4. For the report: "a held-out virtual-ageing test is feasible and calibrated; with 53 people (7 old) the transferable
+   age signal is real but small, and a simple pseudobulk model does as well". This is a methods result: it sets the
+   bar any digital-twin model (MrVI, biolord, UNAGI) must clear with more old donors.
+
+## biolord counterfactual-ageing twin (option B, 2026-12-06, `scripts/biolord_gur_twin.py`, branch `biolord/gur-twin`)
+
+biolord (Piran et al. 2024) is given age, sex, subtype, log cells and log UMI as known attributes and decodes any
+combination, so each cell can be re-aged directly. Unlike MrVI it sees age while training, so every shuffled-age null
+is a full retrain (within-sex shuffles), and the age network could memorise the 53 people instead of learning age.
+Same balanced design as MrVI (one sample per person, <= 150 cells); log-normalised, normal likelihood, 200 epochs.
+
+**Full stage** (all 53 people; every cell decoded at age 30 and at 70; mean difference over all cells compared with the
+Gur person-level pseudobulk age t over 449 shared genes; 10 shuffled-age retrains per seed; `biolord_gur_full.csv`):
+
+| Seed | Real: Spearman vs pseudobulk / vs MrVI z | Shuffles: mean (max) vs pseudobulk | Real above all shuffles |
+|---|---|---|---|
+| 0 | 0.39 / 0.40 | 0.10 (0.29) | yes (p = 1/11) |
+| 1 | 0.38 / 0.44 | -0.06 (0.09) | yes (p = 1/11) |
+| 2 | 0.40 / 0.45 | 0.07 (0.22) | yes (p = 1/11) |
+
+Reading: biolord's counterfactual age direction matches the pseudobulk (and MrVI's, rho 0.40-0.45) about as well as
+MrVI does (0.40-0.43), and random ages do not reproduce it, so it does not simply memorise people at this level. The
+effect size (mean |decoded difference|) is no larger than for shuffled ages (0.034-0.041 vs 0.026-0.046): shuffled
+models also produce "age" effects, just in random directions, so the null must be judged on direction, not on size.
+Minimum p is 0.09 with 10 shuffles per seed; the three seeds together are consistent.
+
+**Held-out stage** (same folds, score and weighting as the MrVI twin; 10 shuffled-age retrains per fold, so minimum
+p = 1/11 = 0.09; `biolord_gur_twin.csv`, `biolord_gur_twin_people.csv`; 165 models per seed, ~19 h for 3 seeds in parallel):
+
+| Seed | biolord: score, z, p | MrVI: score, z, p | Pseudobulk: score, z, p |
+|---|---|---|---|
+| 0 | 0.015, 2.9, 0.09 | 0.012, 2.1, 0.06 | 0.015, 2.6, 0.02 |
+| 1 | 0.008, 2.0, 0.09 | 0.008, 1.8, 0.04 | 0.014, 2.5, 0.02 |
+| 2 | 0.007, 1.7, 0.09 | 0.011, 3.3, 0.02 | 0.014, 3.6, 0.02 |
+
+| Held-out group (mean over 3 seeds) | biolord | MrVI | Pseudobulk |
+|---|---|---|---|
+| young + middle (46 people) | 0.005 | -0.004 | 0.000 |
+| old (7 people) | 0.018 | 0.035 | 0.036 |
+
+Per-person scores agree: biolord vs MrVI r 0.50, biolord vs pseudobulk 0.12, MrVI vs pseudobulk 0.29.
+
+Reading:
+1. biolord's real-age score is above all 10 shuffles in every seed (z 1.7-2.9), so seeing age during training does not
+   turn into memorising the training people: the direction transfers to unseen people.
+2. It is no better than MrVI (higher in seed 0, lower in seeds 1 and 2) and is below the plain pseudobulk
+   regression in every seed. For the old people it predicts about half as much as MrVI or pseudobulk.
+3. Conclusion for the report: two different generative twins (MrVI: age not seen in training; biolord: age as an
+   attribute) give the same calibrated, small, transferable age direction, and neither beats pseudobulk at n = 53
+   (7 old). The bottleneck is the cohort, not the model.
