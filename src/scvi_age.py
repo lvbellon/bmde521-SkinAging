@@ -21,9 +21,12 @@ import pandas as pd
 import torch
 
 from . import config
+from . import distill
 from .age_module import AgeModule
 
 AGE_TARGET, AGE_MASK, AGE_WEIGHT, AGE_PERSON = "age_target", "age_mask", "age_weight", "age_person"
+DIST_TARGET, DIST_MASK, DIST_WEIGHT, DIST_GROUP = "dist_target", "dist_mask", "dist_weight", "dist_group"
+DIST_COLS = [f"dist_t{i}" for i in range(distill.K)]
 
 
 def person_codes(obs: pd.DataFrame) -> np.ndarray:
@@ -92,9 +95,13 @@ def _classes():
     class AgeVAE(VAE):
         def __init__(self, n_input: int, n_batch: int = 0, *, lambda_age: float = 0.0, lambda_adv: float = 0.0,
                      age_mode: str = "classification", age_head: str = "mlp", head_l2: float = 0.0,
-                     ridge_alpha: float = 0.1, pool_person: bool = False, **kwargs):
+                     ridge_alpha: float = 0.1, pool_person: bool = False, mixup_sigma: float = 0.0,
+                     lambda_distill: float = 0.0, n_distill_groups: int = 0, **kwargs):
             super().__init__(n_input, n_batch=n_batch, **kwargs)
             self.lambda_age, self.lambda_adv = float(lambda_age), float(lambda_adv)
+            self.mixup_sigma, self.lambda_distill = float(mixup_sigma), float(lambda_distill)
+            self.distill_head = (distill.DistillHead(self.n_latent, n_distill_groups)
+                                 if self.lambda_distill > 0 else None)
             self.age_module = AgeModule(self.n_latent, mode=age_mode,
                                         n_datasets=n_batch if lambda_adv > 0 else None,
                                         n_offset_datasets=n_batch, head=age_head, head_l2=head_l2,
@@ -103,12 +110,57 @@ def _classes():
         def loss(self, tensors, inference_outputs, generative_outputs, kl_weight=1.0):
             lo = super().loss(tensors, inference_outputs, generative_outputs, kl_weight=kl_weight)
             z = inference_outputs["qz"].loc
-            out = self.age_module(z, tensors[AGE_TARGET], tensors[AGE_MASK], tensors[REGISTRY_KEYS.BATCH_KEY],
-                                  lambda_age=self.lambda_age, lambda_adv=self.lambda_adv,
-                                  age_weight=tensors[AGE_WEIGHT], person=tensors.get(AGE_PERSON))
-            lo.loss = lo.loss + out["total"]
-            lo.extra_metrics.update({"age_loss": out["age_loss"].detach(), "adv_loss": out["adv_loss"].detach()})
+            batch = tensors[REGISTRY_KEYS.BATCH_KEY]
+            out = self.age_module(z, tensors[AGE_TARGET], tensors[AGE_MASK], batch,
+                                  lambda_age=0.0 if self.mixup_sigma > 0 else self.lambda_age,
+                                  lambda_adv=self.lambda_adv, age_weight=tensors[AGE_WEIGHT],
+                                  person=tensors.get(AGE_PERSON))
+            extra = out["total"]
+            age_loss = out["age_loss"]
+            if self.mixup_sigma > 0 and self.lambda_age > 0:
+                age_loss = self._mixup_age_loss(tensors, batch)
+                extra = extra + self.lambda_age * age_loss
+            if self.distill_head is not None:
+                d_loss = self.distill_head(z, tensors[DIST_TARGET], tensors[DIST_MASK], tensors[DIST_WEIGHT],
+                                           tensors[DIST_GROUP])
+                extra = extra + self.lambda_distill * d_loss
+                lo.extra_metrics["distill_loss"] = d_loss.detach()
+            lo.loss = lo.loss + extra
+            lo.extra_metrics.update({"age_loss": age_loss.detach(), "adv_loss": out["adv_loss"].detach()})
             return lo
+
+        def _mixup_age_loss(self, tensors, batch):
+            """v2m (C-Mixup on the INPUT, Yao et al. 2022): each labelled cell is mixed with a labelled cell of ANOTHER
+            person of the same dataset, partner drawn with probability ~ exp(-(age difference)^2 / 2 sigma^2); counts
+            and targets mixed with lam ~ Beta(2, 2); the mix goes through the encoder (nonlinear), so a per-person
+            lookup in z does not fit mixed cells. Mixing latents instead would not help: with a linear head, the loss
+            of a mix is zero whenever every person is fitted exactly."""
+            y, w = tensors[AGE_TARGET].view(-1), tensors[AGE_WEIGHT].view(-1)
+            p, d = tensors[AGE_PERSON].view(-1), batch.view(-1)
+            idx = torch.nonzero(tensors[AGE_MASK].view(-1) > 0).view(-1)
+            zero = y.sum() * 0.0
+            if len(idx) < 2:
+                return zero
+            ok = (d[idx][:, None] == d[idx][None, :]) & (p[idx][:, None] != p[idx][None, :])
+            has = ok.any(1)
+            if not has.any():
+                return zero
+            yi = y[idx]
+            logits = (-(yi[:, None] - yi[None, :]) ** 2 / (2 * self.mixup_sigma ** 2)).masked_fill(~ok, float("-inf"))
+            rows = idx[has]
+            j = idx[torch.multinomial(torch.softmax(logits[has], 1).cpu(), 1).view(-1).to(idx.device)]
+            lam = torch.distributions.Beta(2.0, 2.0).sample((len(rows),)).to(y.device)
+            x = tensors[REGISTRY_KEYS.X_KEY]
+            xm = lam[:, None] * x[rows] + (1 - lam)[:, None] * x[j]
+            zm = self._regular_inference(xm, batch[rows])["qz"].loc
+            ym, wm = lam * y[rows] + (1 - lam) * y[j], lam * w[rows] + (1 - lam) * w[j]
+            pred = self.age_module.predict_age(zm, d[rows])
+            loss = (wm * (pred - ym) ** 2).sum() / wm.sum().clamp_min(1e-8)
+            am = self.age_module
+            if am.head_l2 > 0 and am.age_head is not None:
+                loss = loss + am.head_l2 * sum((q ** 2).sum() for nm, q in am.age_head.named_parameters()
+                                               if nm.endswith("weight"))
+            return loss
 
     class SCVIAge(SCVI):
         _module_cls = AgeVAE
@@ -129,6 +181,10 @@ def _classes():
                 NumericalObsField(AGE_MASK, AGE_MASK),
                 NumericalObsField(AGE_WEIGHT, AGE_WEIGHT),
                 NumericalObsField(AGE_PERSON, AGE_PERSON),
+                NumericalJointObsField(DIST_TARGET, DIST_COLS),
+                NumericalObsField(DIST_MASK, DIST_MASK),
+                NumericalObsField(DIST_WEIGHT, DIST_WEIGHT),
+                NumericalObsField(DIST_GROUP, DIST_GROUP),
             ]
             manager = AnnDataManager(fields=fields, setup_method_args=setup_method_args)
             manager.register_fields(adata, **kwargs)
@@ -145,12 +201,21 @@ def run_scvi_age(adata, lambda_age: float, lambda_adv: float = 0.0, shuffle: boo
     version v2: continuous age (all adult TRAIN donors), linear head with L2 penalty, donor-balanced loss.
     version v3: as v2, but the cross-fitted ridge head (person halves; docs/notes_age_module_math.md) and targets
         centred within dataset.
-    version v3b: v3 fitted and scored on person means of z (one row per person per batch)."""
+    version v3b: v3 fitted and scored on person means of z (one row per person per batch).
+    version v2m: v2 with input mixup between people of similar age (C-Mixup; AgeVAE._mixup_age_loss).
+    version v4: NO age loss; person-structure distillation (src/distill.py), weight = lambda_age; Gur not in teacher.
+    version v4g: v4 with Gur in the teacher (transductive, still no ages)."""
     opts = {"v1": dict(age_mode="classification", age_head="mlp", head_l2=0.0, balanced=False, center=False),
             "v2": dict(age_mode="regression", age_head="linear", head_l2=0.01, balanced=True, center=False),
             "v3": dict(age_mode="regression", age_head="crossfit", head_l2=0.0, balanced=True, center=True),
             "v3b": dict(age_mode="regression", age_head="crossfit", head_l2=0.0, balanced=True, center=True,
-                        pool_person=True)}[version]
+                        pool_person=True),
+            "v2m": dict(age_mode="regression", age_head="linear", head_l2=0.01, balanced=True, center=False,
+                        mixup_sigma=0.5),
+            "v4": dict(age_mode="regression", age_head="linear", head_l2=0.0, balanced=True, center=False,
+                       distill=True, distill_gur=False),
+            "v4g": dict(age_mode="regression", age_head="linear", head_l2=0.0, balanced=True, center=False,
+                        distill=True, distill_gur=True)}[version]
     import scvi
     if accelerator == "auto" and not torch.cuda.is_available() and torch.backends.mps.is_available():
         accelerator = "mps"
@@ -161,13 +226,27 @@ def run_scvi_age(adata, lambda_age: float, lambda_adv: float = 0.0, shuffle: boo
         a.obs, shuffle=shuffle, seed=seed, mode=opts["age_mode"], balanced=opts["balanced"],
         center_dataset=opts["center"])
     a.obs[AGE_PERSON] = person_codes(a.obs)
+    lambda_distill, n_groups, dist_info = 0.0, 0, {}
+    if opts.get("distill"):
+        t, m, w, g, summ = distill.teacher_targets(a, include_gur=opts["distill_gur"])
+        lambda_distill, lambda_age, n_groups = lambda_age, 0.0, int(g.max()) + 1
+        dist_info = {"lambda_distill": lambda_distill, "distill_groups": n_groups,
+                     "distill_people": int(summ.people.sum()), "distill_cells": int(m.sum())}
+    else:
+        t, m, w, g = (np.zeros((a.n_obs, distill.K), np.float32), np.zeros(a.n_obs, np.float32),
+                      np.zeros(a.n_obs, np.float32), np.zeros(a.n_obs))
+    for i, c in enumerate(DIST_COLS):
+        a.obs[c] = t[:, i]
+    a.obs[DIST_MASK], a.obs[DIST_WEIGHT], a.obs[DIST_GROUP] = m, w, np.maximum(g, 0).astype(np.float32)
     SCVIAge.setup_anndata(a, batch_key="dataset")
     model = SCVIAge(a, n_latent=10, n_layers=2, gene_likelihood="nb",
                     lambda_age=lambda_age, lambda_adv=lambda_adv, age_mode=opts["age_mode"],
-                    age_head=opts["age_head"], head_l2=opts["head_l2"], pool_person=opts.get("pool_person", False))
+                    age_head=opts["age_head"], head_l2=opts["head_l2"], pool_person=opts.get("pool_person", False),
+                    mixup_sigma=opts.get("mixup_sigma", 0.0), lambda_distill=lambda_distill,
+                    n_distill_groups=n_groups)
     model.train(max_epochs=1 if smoke else max_epochs, early_stopping=not smoke,
                 batch_size=128 if smoke else 512, accelerator=accelerator)
-    info = {"version": version, **opts, "lambda_age": lambda_age, "lambda_adv": lambda_adv, "shuffle": shuffle,
+    info = {"version": version, **opts, **dist_info, "lambda_age": lambda_age, "lambda_adv": lambda_adv, "shuffle": shuffle,
             "n_cells_age_loss": int(a.obs[AGE_MASK].sum()),
             "n_donors_age_loss": int(a.obs.loc[a.obs[AGE_MASK] > 0, "donor_key"].nunique()),
             "epochs": int(len(model.history["elbo_train"]))}

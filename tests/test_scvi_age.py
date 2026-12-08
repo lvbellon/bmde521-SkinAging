@@ -137,3 +137,48 @@ def test_crossfit_pooled_person_variant():
     args = (torch.ones(n), torch.zeros(n, dtype=torch.long), torch.ones(n), person)
     assert float(m.age_loss(z, y, *args)) < 0.3 * float(y.var())
     assert float(m.age_loss(z_id, y, *args)) > 0.7 * float(y.var())
+
+
+# ---- v4 person-structure distillation (src/distill.py)
+def _toy_counts(n_people=6, cells=30, genes=40, seed=0):
+    import anndata as ad
+    import pandas as pd
+    rng = np.random.default_rng(seed)
+    base = rng.gamma(2, 1, genes)
+    shift = rng.normal(0, 0.8, (n_people, genes))
+    X = np.vstack([rng.poisson(base * np.exp(shift[p]) * 5, (cells, genes)) for p in range(n_people)])
+    obs = pd.DataFrame({"dataset": ["A"] * len(X), "cell_type": ["Fib"] * len(X),
+                        "donor_key": np.repeat([f"p{p}" for p in range(n_people)], cells)},
+                       index=[f"c{i}" for i in range(len(X))])
+    return ad.AnnData(X.astype(np.float32), obs=obs)
+
+
+def test_teacher_targets_person_level_and_gur_excluded():
+    from src import distill
+    a = _toy_counts()
+    t, m, w, g, s = distill.teacher_targets(a)
+    assert m.all() and len(s) == 1 and s.k.iloc[0] == 5            # k = people - 1
+    assert np.allclose(t[:30], t[0])                                 # same person -> same target
+    assert np.isclose((t[::30] ** 2).sum() / 6, 1.0, atol=1e-4)      # total person variance 1
+    a.obs["dataset"] = "Gur_2022_external"
+    assert distill.teacher_targets(a)[1].sum() == 0
+    assert distill.teacher_targets(a, include_gur=True)[1].all()
+
+
+def test_distill_head_fits_targets():
+    from src import distill
+    torch.manual_seed(0)
+    z = torch.randn(60, 10)
+    target = torch.zeros(60, distill.K)
+    target[:, :3] = z[:, :3] * 2
+    head = distill.DistillHead(10, 1)
+    opt = torch.optim.Adam(head.parameters(), lr=0.05)
+    ones, grp = torch.ones(60), torch.zeros(60)
+    first = head(z, target, ones, ones, grp).item()
+    for _ in range(300):
+        opt.zero_grad()
+        loss = head(z, target, ones, ones, grp)
+        loss.backward()
+        opt.step()
+    assert loss.item() < 0.05 * first
+    assert head(z, target, torch.zeros(60), ones, grp).item() == 0.0

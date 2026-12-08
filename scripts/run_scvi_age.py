@@ -33,7 +33,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--runs", nargs="*", default=DEFAULT, help="lambda_age:lambda_adv[:shuffled]")
     p.add_argument("--smoke", action="store_true")
-    p.add_argument("--version", default="v1", choices=["v1", "v2", "v3", "v3b"],
+    p.add_argument("--version", default="v1", choices=["v1", "v2", "v3", "v3b", "v2m", "v4", "v4g"],
                    help="v1: young/old, MLP head; v2: continuous age, linear head + L2, donor-balanced loss; "
                         "v3: v2 with the cross-fitted person-level ridge loss; v3b: v3 on person means")
     args = p.parse_args()
@@ -54,7 +54,7 @@ def main():
                                                 seed=config.SEED + seed, version=args.version)
         h = model.history
         info["seed"] = config.SEED + seed
-        info.update({k: float(h[k].iloc[-1, 0]) for k in ("elbo_train", "age_loss_train", "adv_loss_train") if k in h},
+        info.update({k: float(h[k].iloc[-1, 0]) for k in ("elbo_train", "age_loss_train", "adv_loss_train", "distill_loss_train") if k in h},
                     seconds=round(time.time() - t))
         np.save(EMB / f"{n}.npy", z.astype(np.float32))
         np.save(EMB / f"{n}.obs_names.npy", np.asarray(adata.obs_names, dtype=str))
