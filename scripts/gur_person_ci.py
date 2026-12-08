@@ -41,6 +41,7 @@ FAMILIES = {
     "CellANOVA": r"cellanova_d10",
     "scCobra": r"sccobra_s[0-2]",
     "scVI": r"scvi_seed[0-9]",
+    "scVI, Gur projected (true external)": r"scvi_refmap_s[0-2]",
     "scVI-Age lambda 0": r"scvi_age_la0_ad0(_s[12])?",
     "scVI-Age v2": r"scvi_age2_la10_ad0(_s[1-9])?",
     "scVI-Age v2, shuffled ages": r"scvi_age2_la10_ad0_shuffled(_s[12])?",
@@ -55,6 +56,9 @@ FAMILIES = {
 }
 COMPARISONS = [("scVI-Age v2", "scVI"), ("scVI", "Gur alone (reference)"),
                ("scVI", "Gur alone, 10 PCs (same size as integrated)"),
+               ("scVI, Gur projected (true external)", "scVI"),
+               ("scVI, Gur projected (true external)", "Gur alone (reference)"),
+               ("scVI, Gur projected (true external)", "Gur alone, 10 PCs (same size as integrated)"),
                ("scVI-Age v2", "Gur alone, 10 PCs (same size as integrated)"), ("scVI-Age v2", "Gur alone (reference)"),
                ("scVI-Age v2", "scVI-Age v2, shuffled ages"), ("scVI-Age v2", "scVI-Age lambda 0"),
                ("scVI-Age lambda 0", "scVI"), ("scVI-Age v3", "scVI"), ("scVI-Age v3", "scVI-Age v2"),
