@@ -1,0 +1,163 @@
+"""Report figures 2-4 (2026-12-08), drawn only from result tables (no model runs).
+
+| Figure | Panels | Source tables |
+|---|---|---|
+| fig_report2_gur.png | women-only Gur donor AUC with 95 % person-level CI, linear and kNN probe, per method family | gur_person_ci.csv |
+| fig_report3_age_module.png | (a) difference to scVI with 95 % CI per age-module version; (b) person structure vs age-loss strength (v1) | gur_person_ci_diff.csv, person_structure.csv |
+| fig_report4_people.png | (a) GTEx power vs number of old people (17 young); (b) person structure vs Gur cells kept next to their cell type | gtex_power.csv, person_structure.csv, scvi_age_newversions_gur.csv, gur_external.csv |
+Colours: reference categorical palette slots 1-3 (blue, orange, aqua; validated set) + grey for references; every
+colour is paired with a marker shape, so identity never relies on colour alone.
+Usage: python scripts/make_report_figures.py
+"""
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import matplotlib  # noqa: E402
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+
+from src import config  # noqa: E402
+
+T, F = config.TABLE_DIR, config.FIG_DIR if hasattr(config, "FIG_DIR") else Path("results/figures")
+BLUE, ORANGE, AQUA, GREY, INK, INK2 = "#257de0", "#f47230", "#00b894", "#8c8c8c", "#191919", "#666666"
+plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#bbbbbb", "axes.labelcolor": INK, "xtick.color": INK2,
+                     "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False,
+                     "axes.grid": True, "grid.color": "#eeeeee", "grid.linewidth": 0.8, "axes.axisbelow": True,
+                     "legend.frameon": False, "savefig.dpi": 300, "savefig.bbox": "tight"})
+
+# family -> (label in figure, group)
+FAM2 = [("Gur alone (reference)", "Gur alone, 50 PCs", "ref"),
+        ("Gur alone, 10 PCs (same size as integrated)", "Gur alone, 10 PCs", "ref"),
+        ("No integration (PCA)", "No integration (PCA)", "int"),
+        ("Harmony", "Harmony", "int"), ("CellANOVA", "CellANOVA", "int"), ("scCobra", "scCobra", "int"),
+        ("scVI", "scVI", "int"),
+        ("scVI, Gur projected (true external)", "scVI, Gur never seen", "int"),
+        ("scVI-Age v2", "scVI-Age v2", "age"), ("scVI-Age v2, shuffled ages", "scVI-Age v2, shuffled ages", "shuf")]
+STYLE = {"ref": (GREY, "s"), "int": (BLUE, "o"), "age": (ORANGE, "D"), "shuf": (AQUA, "v")}
+
+
+def fig2():
+    c = pd.read_csv(T / "gur_person_ci.csv").set_index(["family", "probe"])
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.6), sharey=True)
+    y = np.arange(len(FAM2))[::-1]
+    for ax, probe, title in zip(axes, ("linear", "knn"), ("Linear probe (main)", "kNN probe (sensitivity)")):
+        for yi, (fam, lab, grp) in zip(y, FAM2):
+            if (fam, probe) not in c.index:
+                continue
+            r = c.loc[(fam, probe)]
+            col, mk = STYLE[grp]
+            ax.plot([r.ci_low, r.ci_high], [yi, yi], color=col, lw=2, solid_capstyle="round")
+            ax.plot(r.auc_women, yi, mk, color=col, ms=7, mec="white", mew=1.5)
+            ax.text(1.02, yi, f"{r.auc_women:.2f}", va="center", fontsize=8, color=INK, transform=ax.get_yaxis_transform())
+        ax.axvline(0.5, color=INK2, lw=1, ls="--")
+        ax.set_xlim(0.2, 1.0)
+        ax.set_title(title, fontsize=9, color=INK, loc="left")
+    axes[0].set_yticks(y, [lab for _, lab, _ in FAM2])
+    handles = [plt.Line2D([], [], marker=STYLE[g][1], color=STYLE[g][0], lw=2, ms=7, mec="white", label=lab)
+               for g, lab in (("ref", "Gur alone"), ("int", "Integration"), ("age", "Age module"),
+                              ("shuf", "Age module, shuffled ages"))]
+    for ax in axes:
+        ax.set_xlabel("Donor AUC, old vs young women\n(95 % CI over people)")
+    fig.legend(handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.55, -0.12))
+    fig.savefig(F / "fig_report2_gur.png")
+    plt.close(fig)
+
+
+def fig3():
+    d = pd.read_csv(T / "gur_person_ci_diff.csv").set_index(["comparison", "probe"])
+    vers = [("scVI-Age lambda 0 - scVI", "lambda 0 (no age loss)"), ("scVI-Age v2 - scVI", "v2"),
+            ("scVI-Age v3 - scVI", "v3 (cross-fitted)"), ("scVI-Age v3b - scVI", "v3b"),
+            ("scVI-Age v2m - scVI", "v2m (similar-age mixing)"), ("scVI-Age v4 - scVI", "v4 (structure, no ages)"),
+            ("scVI-Age v4g - scVI", "v4g (structure + Gur)")]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.6, 3.4), gridspec_kw={"width_ratios": [1.3, 1]})
+    y = np.arange(len(vers))[::-1]
+    for probe, off, col, mk in (("linear", 0.15, ORANGE, "D"), ("knn", -0.15, BLUE, "o")):
+        for yi, (comp, _) in zip(y, vers):
+            if (comp, probe) not in d.index:
+                continue
+            r = d.loc[(comp, probe)]
+            a.plot([r.ci_low, r.ci_high], [yi + off] * 2, color=col, lw=2, solid_capstyle="round")
+            a.plot(r["diff"], yi + off, mk, color=col, ms=6, mec="white", mew=1.2)
+    a.axvline(0, color=INK2, lw=1, ls="--")
+    a.set_yticks(y, [lab for _, lab in vers])
+    a.set_xlabel("Difference in donor AUC vs scVI (95 % CI)")
+    a.set_title("a  Age module vs plain scVI (Gur, women)", fontsize=9, loc="left", color=INK)
+    a.legend(handles=[plt.Line2D([], [], marker="D", color=ORANGE, lw=2, label="linear"),
+                      plt.Line2D([], [], marker="o", color=BLUE, lw=2, label="kNN")], loc="lower center",
+             ncol=2, bbox_to_anchor=(0.5, -0.32))
+
+    p = pd.read_csv(T / "person_structure.csv")
+    m = p.method.str.extract(r"^scvi_age_la(\d+)_ad0(_shuffled)?(?:_s\d)?$")
+    p = p.assign(lam=pd.to_numeric(m[0]), shuf=m[1].notna()).dropna(subset=["lam"])
+    for shuf, col, mk, lab in ((False, ORANGE, "D", "real ages"), (True, AQUA, "v", "shuffled ages")):
+        q = p[p.shuf == shuf].groupby("lam").rho_skin_explorer.agg(["mean", "std"]).reset_index()
+        x = q.lam.replace(0, 0.3)
+        b.plot(x, q["mean"], "-" if not shuf else "", marker=mk, color=col, lw=2, ms=7, mec="white", label=lab)
+    sv = pd.read_csv(T / "person_structure.csv")
+    sv = sv[sv.method.str.match(r"^scvi_seed\d$")].rho_skin_explorer
+    b.axhspan(sv.mean() - sv.std(), sv.mean() + sv.std(), color="#eeeeee", zorder=0)
+    b.text(40, sv.mean() + 0.002, "plain scVI\n(10 seeds, ±1 SD)", fontsize=7.5, color=INK2, va="center")
+    b.set_xscale("log")
+    b.set_xticks([0.3, 3, 10, 30, 100, 1000], ["0", "3", "10", "30", "100", "1000"])
+    b.set_xlabel("Age-loss strength (lambda, v1)")
+    b.set_ylabel("Person structure kept (Spearman)")
+    b.set_title("b  The age loss reshapes people", fontsize=9, loc="left", color=INK)
+    b.legend(loc="lower left")
+    fig.tight_layout()
+    fig.savefig(F / "fig_report3_age_module.png")
+    plt.close(fig)
+
+
+def fig4():
+    g = pd.read_csv(T / "gtex_power.csv")
+    g = g[(g.young_women == 17) & (g.young_men == 0)]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.6, 3.3))
+    for tis, col, mk in (("sun-exposed (lower leg)", BLUE, "o"), ("not sun-exposed (suprapubic)", ORANGE, "D")):
+        q = g[g.tissue == tis].sort_values("old_women")
+        short = "sun-exposed" if tis.startswith("sun") else "not sun-exposed"
+        a.plot(q.old_women, q.power, "-", marker=mk, color=col, lw=2, ms=6, mec="white", label=short)
+    a.axhline(0.8, color=INK2, lw=1, ls="--")
+    a.axvline(7, color=GREY, lw=1, ls=":")
+    a.text(7.4, 0.93, "Gur: 7 old women", fontsize=7.5, color=INK2)
+    a.set_ylim(0, 1)
+    a.set_xlabel("Old people (with 17 young)")
+    a.set_ylabel("Power (donor AUC, permutation p < 0.05)")
+    a.set_title("a  GTEx skin: how many old people?", fontsize=9, loc="left", color=INK)
+    a.legend(loc="center right")
+
+    p = pd.read_csv(T / "person_structure.csv")
+    ck = pd.concat([pd.read_csv(T / f)[["method", "gur_celltype_kept"]]
+                    for f in ("scvi_age_newversions_gur.csv", "gur_external.csv", "gur_seeds_all.csv")]) \
+        .drop_duplicates("method", keep="last")
+    p = p.merge(ck, on="method", how="inner")
+    fams = [("No integration (PCA)", r"^unintegrated_pca_d10$"), ("Harmony", r"^harmony_d10(_s\d)?$"),
+            ("CellANOVA", r"^cellanova_d10$"), ("scCobra", r"^sccobra(_s\d)?$"), ("scVI", r"^scvi(_seed\d)?$"),
+            ("scVI-Age v2", r"^scvi_age2_la10_ad0(_s\d)?$")]
+    for lab, rx in fams:
+        q = p[p.method.str.match(rx)]
+        if q.empty:
+            continue
+        col, mk = (ORANGE, "D") if "Age" in lab else (BLUE, "o")
+        x, yv = q.gur_celltype_kept.mean(), q.rho_gur.mean()
+        b.plot(x, yv, mk, color=col, ms=8, mec="white", mew=1.5)
+        b.annotate(lab, (x, yv), xytext=(5, 4), textcoords="offset points", fontsize=7.5, color=INK)
+    b.set_xlim(-0.05, 1.1)
+    b.set_xlabel("Gur cells next to their own cell type")
+    b.set_ylabel("Gur person structure kept (Spearman)")
+    b.set_title("b  Keeping people and cell types", fontsize=9, loc="left", color=INK)
+    fig.tight_layout()
+    fig.savefig(F / "fig_report4_people.png")
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    F.mkdir(parents=True, exist_ok=True)
+    fig2()
+    fig3()
+    fig4()
+    print("written:", *sorted(f.name for f in F.glob("fig_report*.png")))
