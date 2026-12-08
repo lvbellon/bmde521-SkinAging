@@ -253,11 +253,13 @@ def _lodo_predicted_age(z, age, donors, alpha: float = 1.0) -> pd.Series:
 
 
 def age_regression_permutation(obs: pd.DataFrame, z: np.ndarray, groups: pd.DataFrame, dataset: str,
-                               n_perm: int = 1000, seed: int = config.SEED) -> pd.DataFrame:
+                               n_perm: int = 1000, seed: int = config.SEED,
+                               strata: pd.Series | None = None) -> pd.DataFrame:
     """Continuous-age version of the age signal, for one wide-age dataset. Uses every adult donor with an age
     (also 40-59 years, left out of the young / old metric). Per (dataset, cell type) group: Spearman correlation
     between leave-one-donor-out predicted age and true age, over donors; then mean over cell types.
-    Row 0 = true ages; rows 1..n_perm = donor ages permuted inside the dataset (jointly over cell types)."""
+    Row 0 = true ages; rows 1..n_perm = donor ages permuted inside the dataset (jointly over cell types).
+    strata: optional donor_key -> group (e.g. sex); ages are then permuted only inside each group."""
     from scipy.stats import spearmanr
     rng = np.random.default_rng(seed)
     g = groups[groups[BATCH_KEY] == dataset]
@@ -271,7 +273,16 @@ def age_regression_permutation(obs: pd.DataFrame, z: np.ndarray, groups: pd.Data
         arrays.append((z[m][keep], donors[keep]))
     rows = []
     for i in range(n_perm + 1):
-        ages = donor_age if i == 0 else pd.Series(rng.permutation(donor_age.values), index=donor_age.index)
+        if i == 0:
+            ages = donor_age
+        elif strata is None:
+            ages = pd.Series(rng.permutation(donor_age.values), index=donor_age.index)
+        else:
+            v, s = donor_age.values.copy(), strata.reindex(donor_age.index).astype(str).values
+            for level in np.unique(s):
+                idx = np.where(s == level)[0]
+                v[idx] = v[rng.permutation(idx)]
+            ages = pd.Series(v, index=donor_age.index)
         rs, nd = [], []
         for zz, donors in arrays:
             pred = _lodo_predicted_age(zz, ages.reindex(donors).values, donors)
