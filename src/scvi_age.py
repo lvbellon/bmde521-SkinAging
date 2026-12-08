@@ -16,6 +16,7 @@ binomial, batch size 512, early stopping, Apple GPU when available.
 """
 from __future__ import annotations
 
+import anndata as ad_lib
 import numpy as np
 import pandas as pd
 import torch
@@ -228,7 +229,10 @@ def run_scvi_age(adata, lambda_age: float, lambda_adv: float = 0.0, shuffle: boo
     a.obs[AGE_PERSON] = person_codes(a.obs)
     lambda_distill, n_groups, dist_info = 0.0, 0, {}
     if opts.get("distill"):
-        t, m, w, g, summ = distill.teacher_targets(a, include_gur=opts["distill_gur"])
+        # teacher on PEOPLE: Gur donor_key is a sample id in the data files (91 samples = 53 people, src/gur.py)
+        from . import gur
+        tmp = ad_lib.AnnData(a.X, obs=gur.to_person_level(a.obs) if opts["distill_gur"] else a.obs)
+        t, m, w, g, summ = distill.teacher_targets(tmp, include_gur=opts["distill_gur"])
         lambda_distill, lambda_age, n_groups = lambda_age, 0.0, int(g.max()) + 1
         dist_info = {"lambda_distill": lambda_distill, "distill_groups": n_groups,
                      "distill_people": int(summ.people.sum()), "distill_cells": int(m.sum())}
