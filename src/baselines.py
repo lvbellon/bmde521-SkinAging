@@ -48,9 +48,10 @@ def pca(adata: ad.AnnData) -> np.ndarray:
     return a.obsm["X_pca"]
 
 
-def harmony(pcs: np.ndarray, obs) -> np.ndarray:
+def harmony(pcs: np.ndarray, obs, seed: int | None = None) -> np.ndarray:
     import harmonypy
-    ho = harmonypy.run_harmony(pcs, obs, [BATCH_KEY], random_state=config.SEED, verbose=False)
+    ho = harmonypy.run_harmony(pcs, obs, [BATCH_KEY], random_state=config.SEED if seed is None else seed,
+                               verbose=False)
     z = ho.Z_corr
     return np.asarray(z.T if z.shape[0] == pcs.shape[1] else z)  # (cells, PCs) in all harmonypy versions
 

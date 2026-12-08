@@ -43,7 +43,8 @@ def run_scvi(adata, smoke: bool = False, max_epochs: int | None = None,
 
 
 # ---------------------------------------------------------------- scCobra
-def run_sccobra(adata, smoke: bool = False, max_iteration: int = 30000, outdir: str | None = None):
+def run_sccobra(adata, smoke: bool = False, max_iteration: int = 30000, outdir: str | None = None,
+                seed: int = 124):
     """scCobra with its own preprocessing (normalize, log1p, per-batch MaxAbs scaling),
     keeping all cells and our 3,000 HVG."""
     import torch
@@ -56,7 +57,7 @@ def run_sccobra(adata, smoke: bool = False, max_iteration: int = 30000, outdir: 
         a, batch_name="batch", min_features=0, min_cells=0,
         n_top_features=list(a.var_names),          # keep our HVG, no new selection
         max_iteration=20 if smoke else max_iteration,
-        batch_size=64, lr=2e-4, seed=124, outdir=outdir,
+        batch_size=64, lr=2e-4, seed=seed, outdir=outdir,
         ignore_umap=True, show=False, eval=True,
         num_workers=0 if smoke else 2,
     )
