@@ -1,0 +1,15 @@
+          method  cell_auc  donor_auc  cell_auc_shuffled  spearman  spearman_null_mean  spearman_p  gur_mixing  gur_celltype_kept
+scvi_reweight_s0     0.603      0.727              0.516     0.297              -0.025       0.045       0.104              0.906
+scvi_reweight_s1 0.623 0.767 0.515 0.282 -0.019 0.05 0.089 0.86
+scvi_reweight_s2 0.64 0.82 0.511 0.287 -0.025 0.045 0.098 0.912
+scvi_resample_s0 0.564 0.74 0.514 0.286 -0.023 0.045 0.089 0.875
+scvi_resample_s1 0.604 0.747 0.508 0.331 -0.028 0.02 0.098 0.866
+scvi_resample_s2 0.583 0.733 0.514 0.242 -0.024 0.08 0.089 0.861
+
+           method  cell_auc  donor_auc  cell_auc_shuffled  spearman  spearman_null_mean  spearman_p  gur_mixing  gur_celltype_kept
+scvi_reweight_s0     0.603      0.727              0.516     0.297              -0.025       0.045       0.104              0.906
+scvi_reweight_s1     0.623      0.767              0.515     0.282              -0.019       0.050       0.089              0.860
+scvi_reweight_s2     0.640      0.820              0.511     0.287              -0.025       0.045       0.098              0.912
+scvi_resample_s0     0.564      0.740              0.514     0.286              -0.023       0.045       0.089              0.875
+scvi_resample_s1     0.604      0.747              0.508     0.331              -0.028       0.020       0.098              0.866
+scvi_resample_s2     0.583      0.733              0.514     0.242              -0.024       0.080       0.089              0.861

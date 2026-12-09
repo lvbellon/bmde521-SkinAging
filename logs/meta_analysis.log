@@ -1,0 +1,43 @@
+No integration (PCA) {'Gur (women)': np.float64(0.56), 'Belote_Torre': 0.0, 'Boldo_Lyko_C': 0.75, 'Tabib_Lafyat': 0.4, 'Zou_Liu_Deve': 1.0}
+Harmony {'Gur (women)': np.float64(0.61), 'Belote_Torre': 0.0, 'Boldo_Lyko_C': 0.75, 'Tabib_Lafyat': 0.4, 'Zou_Liu_Deve': 0.0}
+CellANOVA {'Gur (women)': np.float64(0.45), 'Belote_Torre': 0.0, 'Boldo_Lyko_C': 1.0, 'Tabib_Lafyat': 0.4, 'Zou_Liu_Deve': 0.0}
+scCobra {'Gur (women)': np.float64(0.59), 'Belote_Torre': 0.33, 'Boldo_Lyko_C': 0.92, 'Tabib_Lafyat': 0.47, 'Zou_Liu_Deve': 0.33}
+scVI {'Gur (women)': np.float64(0.75), 'Belote_Torre': 0.8, 'Boldo_Lyko_C': 0.93, 'Tabib_Lafyat': 0.28, 'Zou_Liu_Deve': 1.0}
+scVI, Gur projected (true external) {'Gur (women)': np.float64(0.69), 'Belote_Torre': 1.0, 'Boldo_Lyko_C': 0.92, 'Tabib_Lafyat': 0.33, 'Zou_Liu_Deve': 1.0}
+scVI-Age lambda 0 {'Gur (women)': np.float64(0.75), 'Belote_Torre': 1.0, 'Boldo_Lyko_C': 1.0, 'Tabib_Lafyat': 0.27, 'Zou_Liu_Deve': 1.0}
+scVI-Age v2 {'Gur (women)': np.float64(0.8), 'Belote_Torre': 0.3, 'Boldo_Lyko_C': 1.0, 'Tabib_Lafyat': 0.74, 'Zou_Liu_Deve': 1.0}
+scVI-Age v2, shuffled ages {'Gur (women)': np.float64(0.62), 'Belote_Torre': 1.0, 'Boldo_Lyko_C': 1.0, 'Tabib_Lafyat': 0.27, 'Zou_Liu_Deve': 1.0}
+scVI-Age v3 {'Gur (women)': np.float64(0.8), 'Belote_Torre': 1.0, 'Boldo_Lyko_C': 1.0, 'Tabib_Lafyat': 0.47, 'Zou_Liu_Deve': 0.67}
+scVI-Age v3, shuffled ages {'Gur (women)': np.float64(0.67), 'Belote_Torre': 0.67, 'Boldo_Lyko_C': 1.0, 'Tabib_Lafyat': 0.47, 'Zou_Liu_Deve': 1.0}
+scVI-Age v3b {'Gur (women)': np.float64(0.82), 'Belote_Torre': 0.67, 'Boldo_Lyko_C': 1.0, 'Tabib_Lafyat': 0.8, 'Zou_Liu_Deve': 1.0}
+scVI-Age v3b, shuffled ages {'Gur (women)': np.float64(0.72), 'Belote_Torre': 1.0, 'Boldo_Lyko_C': 1.0, 'Tabib_Lafyat': 0.4, 'Zou_Liu_Deve': 1.0}
+scVI-Age v2m {'Gur (women)': np.float64(0.76), 'Belote_Torre': 0.33, 'Boldo_Lyko_C': 1.0, 'Tabib_Lafyat': 0.4, 'Zou_Liu_Deve': 0.67}
+scVI-Age v2m, shuffled ages {'Gur (women)': np.float64(0.7), 'Belote_Torre': 0.67, 'Boldo_Lyko_C': 0.92, 'Tabib_Lafyat': 0.27, 'Zou_Liu_Deve': 0.67}
+scVI-Age v4 {'Gur (women)': np.float64(0.71), 'Belote_Torre': 0.67, 'Boldo_Lyko_C': 0.92, 'Tabib_Lafyat': 0.33, 'Zou_Liu_Deve': 1.0}
+scVI-Age v4g {'Gur (women)': np.float64(0.65), 'Belote_Torre': 0.33, 'Boldo_Lyko_C': 0.75, 'Tabib_Lafyat': 0.33, 'Zou_Liu_Deve': 1.0}
+Geneformer (zero-shot, 10 PCs) {'Gur (women)': np.float64(0.42), 'Belote_Torre': 0.0, 'Boldo_Lyko_C': 1.0, 'Tabib_Lafyat': 0.8, 'Zou_Liu_Deve': 0.0}
+Geneformer (zero-shot, full 768-d) {'Gur (women)': np.float64(0.68), 'Belote_Torre': 0.0, 'Boldo_Lyko_C': 1.0, 'Tabib_Lafyat': 1.0, 'Zou_Liu_Deve': 1.0}
+scVI, age-mix reweighted {'Gur (women)': np.float64(0.73), 'Belote_Torre': 1.0, 'Boldo_Lyko_C': 0.92, 'Tabib_Lafyat': 0.27, 'Zou_Liu_Deve': 1.0}
+scVI, resampled (equal weights) {'Gur (women)': np.float64(0.68), 'Belote_Torre': 1.0, 'Boldo_Lyko_C': 0.92, 'Tabib_Lafyat': 0.33, 'Zou_Liu_Deve': 1.0}
+                             family  cohorts  fixed  fixed_low  fixed_high  random  random_low  random_high  tau2     Q  weight_first  diff_vs_scvi  diff_low  diff_high  diff_random
+               No integration (PCA)        5  0.557      0.328       0.787   0.557       0.328        0.787   0.0 2.276         0.781        -0.196    -0.521      0.128       -0.196
+                            Harmony        5  0.536      0.306       0.765   0.536       0.306        0.765   0.0 2.828         0.781        -0.218    -0.542      0.106       -0.218
+                          CellANOVA        5  0.431      0.202       0.660   0.431       0.202        0.660   0.0 2.815         0.781        -0.323    -0.647      0.001       -0.323
+                            scCobra        5  0.569      0.340       0.799   0.569       0.340        0.799   0.0 0.985         0.781        -0.184    -0.509      0.140       -0.184
+                               scVI        5  0.754      0.525       0.983   0.754       0.525        0.983   0.0 1.266         0.781           NaN       NaN        NaN          NaN
+scVI, Gur projected (true external)        5  0.714      0.485       0.943   0.714       0.485        0.943   0.0 1.442         0.781        -0.040    -0.364      0.284       -0.040
+                  scVI-Age lambda 0        5  0.761      0.532       0.990   0.761       0.532        0.990   0.0 1.677         0.781         0.007    -0.317      0.331        0.007
+                        scVI-Age v2        5  0.789      0.560       1.018   0.789       0.560        1.018   0.0 1.326         0.781         0.035    -0.289      0.360        0.035
+         scVI-Age v2, shuffled ages        5  0.660      0.431       0.889   0.660       0.431        0.889   0.0 2.115         0.781        -0.094    -0.418      0.230       -0.094
+                        scVI-Age v3        5  0.799      0.570       1.029   0.799       0.570        1.029   0.0 0.836         0.781         0.046    -0.279      0.370        0.046
+         scVI-Age v3, shuffled ages        5  0.694      0.465       0.924   0.694       0.465        0.924   0.0 0.993         0.781        -0.060    -0.384      0.265       -0.060
+                       scVI-Age v3b        5  0.826      0.597       1.056   0.826       0.597        1.056   0.0 0.353         0.781         0.073    -0.252      0.397        0.073
+        scVI-Age v3b, shuffled ages        5  0.751      0.521       0.980   0.751       0.521        0.980   0.0 1.283         0.781        -0.003    -0.327      0.321       -0.003
+                       scVI-Age v2m        5  0.724      0.495       0.954   0.724       0.495        0.954   0.0 1.419         0.781        -0.030    -0.354      0.295       -0.030
+        scVI-Age v2m, shuffled ages        5  0.685      0.456       0.914   0.685       0.456        0.914   0.0 0.931         0.781        -0.069    -0.393      0.255       -0.069
+                        scVI-Age v4        5  0.718      0.488       0.947   0.718       0.488        0.947   0.0 1.079         0.781        -0.036    -0.360      0.288       -0.036
+                       scVI-Age v4g        5  0.640      0.411       0.869   0.640       0.411        0.869   0.0 1.325         0.781        -0.114    -0.438      0.210       -0.114
+     Geneformer (zero-shot, 10 PCs)        5  0.427      0.197       0.656   0.427       0.197        0.656   0.0 3.331         0.781        -0.327    -0.651     -0.003       -0.327
+ Geneformer (zero-shot, full 768-d)        5  0.696      0.467       0.925   0.696       0.467        0.925   0.0 3.060         0.781        -0.058    -0.382      0.266       -0.058
+           scVI, age-mix reweighted        5  0.747      0.518       0.977   0.747       0.518        0.977   0.0 1.560         0.781        -0.006    -0.331      0.318       -0.006
+    scVI, resampled (equal weights)        5  0.707      0.478       0.937   0.707       0.478        0.937   0.0 1.470         0.781        -0.047    -0.371      0.278       -0.047

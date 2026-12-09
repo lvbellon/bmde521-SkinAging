@@ -84,3 +84,23 @@ scVI-Age v4g,Belote_Torres_NatureCellBiology_2021,1,1,0.3333333333333333,3,0.25
 scVI-Age v4g,Boldo_Lyko_CommunicationsBiology_2020,1,1,0.75,3,0.25
 scVI-Age v4g,Tabib_Lafyatis_NatureCommunications_2021,1,1,0.3333333333333333,3,0.25
 scVI-Age v4g,Zou_Liu_DevelopmentalCell_2021,1,1,1.0,3,0.25
+"Geneformer (zero-shot, 10 PCs)",Gur (women),17,7,0.42016806722689076,1,0.01750700280112045
+"Geneformer (zero-shot, 10 PCs)",Belote_Torres_NatureCellBiology_2021,1,1,0.0,1,0.25
+"Geneformer (zero-shot, 10 PCs)",Boldo_Lyko_CommunicationsBiology_2020,1,1,1.0,1,0.25
+"Geneformer (zero-shot, 10 PCs)",Tabib_Lafyatis_NatureCommunications_2021,1,1,0.8,1,0.25
+"Geneformer (zero-shot, 10 PCs)",Zou_Liu_DevelopmentalCell_2021,1,1,0.0,1,0.25
+"Geneformer (zero-shot, full 768-d)",Gur (women),17,7,0.680672268907563,1,0.01750700280112045
+"Geneformer (zero-shot, full 768-d)",Belote_Torres_NatureCellBiology_2021,1,1,0.0,1,0.25
+"Geneformer (zero-shot, full 768-d)",Boldo_Lyko_CommunicationsBiology_2020,1,1,1.0,1,0.25
+"Geneformer (zero-shot, full 768-d)",Tabib_Lafyatis_NatureCommunications_2021,1,1,1.0,1,0.25
+"Geneformer (zero-shot, full 768-d)",Zou_Liu_DevelopmentalCell_2021,1,1,1.0,1,0.25
+"scVI, age-mix reweighted",Gur (women),17,7,0.7338935574229692,3,0.01750700280112045
+"scVI, age-mix reweighted",Belote_Torres_NatureCellBiology_2021,1,1,1.0,3,0.25
+"scVI, age-mix reweighted",Boldo_Lyko_CommunicationsBiology_2020,1,1,0.9166666666666666,3,0.25
+"scVI, age-mix reweighted",Tabib_Lafyatis_NatureCommunications_2021,1,1,0.26666666666666666,3,0.25
+"scVI, age-mix reweighted",Zou_Liu_DevelopmentalCell_2021,1,1,1.0,3,0.25
+"scVI, resampled (equal weights)",Gur (women),17,7,0.6778711484593837,3,0.01750700280112045
+"scVI, resampled (equal weights)",Belote_Torres_NatureCellBiology_2021,1,1,1.0,3,0.25
+"scVI, resampled (equal weights)",Boldo_Lyko_CommunicationsBiology_2020,1,1,0.9166666666666666,3,0.25
+"scVI, resampled (equal weights)",Tabib_Lafyatis_NatureCommunications_2021,1,1,0.3333333333333333,3,0.25
+"scVI, resampled (equal weights)",Zou_Liu_DevelopmentalCell_2021,1,1,1.0,3,0.25
