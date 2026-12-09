@@ -1,0 +1,45 @@
+{'method': 'unintegrated_pca_d10', 'family': 'No integration (PCA)', 'iLISI': np.float64(0.05461949110031128), 'kmeans_ari_robust': np.float64(0.4166840908110846)}
+{'method': 'harmony_d10_s0', 'family': 'Harmony', 'iLISI': np.float64(0.13869859278202057), 'kmeans_ari_robust': np.float64(0.43987784630832766)}
+{'method': 'harmony_d10_s1', 'family': 'Harmony', 'iLISI': np.float64(0.1388346403837204), 'kmeans_ari_robust': np.float64(0.4312579775480187)}
+{'method': 'harmony_d10_s2', 'family': 'Harmony', 'iLISI': np.float64(0.13929642736911774), 'kmeans_ari_robust': np.float64(0.4486282943344026)}
+{'method': 'cellanova_d10', 'family': 'CellANOVA', 'iLISI': np.float64(0.12428820133209229), 'kmeans_ari_robust': np.float64(0.44971108467866994)}
+{'method': 'sccobra_s0', 'family': 'scCobra', 'iLISI': np.float64(0.062379974871873856), 'kmeans_ari_robust': np.float64(0.3994121350918693)}
+{'method': 'sccobra_s1', 'family': 'scCobra', 'iLISI': np.float64(0.06201307103037834), 'kmeans_ari_robust': np.float64(0.41463593129863846)}
+{'method': 'sccobra_s2', 'family': 'scCobra', 'iLISI': np.float64(0.06018908694386482), 'kmeans_ari_robust': np.float64(0.41295091971694803)}
+{'method': 'scvi_seed0', 'family': 'scVI', 'iLISI': np.float64(0.07550596445798874), 'kmeans_ari_robust': np.float64(0.45652229647278164)}
+{'method': 'scvi_seed1', 'family': 'scVI', 'iLISI': np.float64(0.07158777862787247), 'kmeans_ari_robust': np.float64(0.4357169085748037)}
+{'method': 'scvi_seed2', 'family': 'scVI', 'iLISI': np.float64(0.07336137443780899), 'kmeans_ari_robust': np.float64(0.4461324311355681)}
+{'method': 'scvi_seed3', 'family': 'scVI', 'iLISI': np.float64(0.074187271296978), 'kmeans_ari_robust': np.float64(0.43370505408931576)}
+{'method': 'scvi_seed4', 'family': 'scVI', 'iLISI': np.float64(0.07187163829803467), 'kmeans_ari_robust': np.float64(0.44583601861895944)}
+{'method': 'scvi_seed5', 'family': 'scVI', 'iLISI': np.float64(0.07131576538085938), 'kmeans_ari_robust': np.float64(0.4291994125745425)}
+{'method': 'scvi_seed6', 'family': 'scVI', 'iLISI': np.float64(0.07395418733358383), 'kmeans_ari_robust': np.float64(0.45816715448656237)}
+{'method': 'scvi_seed7', 'family': 'scVI', 'iLISI': np.float64(0.07247764617204666), 'kmeans_ari_robust': np.float64(0.42361703441424386)}
+{'method': 'scvi_seed8', 'family': 'scVI', 'iLISI': np.float64(0.07339974492788315), 'kmeans_ari_robust': np.float64(0.43225533752187006)}
+{'method': 'scvi_seed9', 'family': 'scVI', 'iLISI': np.float64(0.07308722287416458), 'kmeans_ari_robust': np.float64(0.4250757496644374)}
+{'method': 'scvi_refmap_s0', 'family': 'scVI, Gur never seen (projected)', 'iLISI': np.float64(0.0727832242846489), 'kmeans_ari_robust': np.float64(0.46526409062257496)}
+{'method': 'scvi_refmap_s1', 'family': 'scVI, Gur never seen (projected)', 'iLISI': np.float64(0.07264386862516403), 'kmeans_ari_robust': np.float64(0.44385697354739495)}
+{'method': 'scvi_refmap_s2', 'family': 'scVI, Gur never seen (projected)', 'iLISI': np.float64(0.071888767182827), 'kmeans_ari_robust': np.float64(0.42666822199698845)}
+{'method': 'scvi_age2_la10_ad0', 'family': 'scVI-Age v2', 'iLISI': np.float64(0.06488579511642456), 'kmeans_ari_robust': np.float64(0.4353260147311799)}
+{'method': 'scvi_age2_la10_ad0_s1', 'family': 'scVI-Age v2', 'iLISI': np.float64(0.06652534008026123), 'kmeans_ari_robust': np.float64(0.43367192187864034)}
+{'method': 'scvi_age2_la10_ad0_s2', 'family': 'scVI-Age v2', 'iLISI': np.float64(0.06431875377893448), 'kmeans_ari_robust': np.float64(0.44339226195229153)}
+{'method': 'scvi_age2_la10_ad0_s3', 'family': 'scVI-Age v2', 'iLISI': np.float64(0.0641082152724266), 'kmeans_ari_robust': np.float64(0.4350485811620592)}
+{'method': 'scvi_age2_la10_ad0_s4', 'family': 'scVI-Age v2', 'iLISI': np.float64(0.065865658223629), 'kmeans_ari_robust': np.float64(0.41784973794282243)}
+{'method': 'scvi_age2_la10_ad0_s5', 'family': 'scVI-Age v2', 'iLISI': np.float64(0.06570539623498917), 'kmeans_ari_robust': np.float64(0.4040487699948826)}
+{'method': 'scvi_age2_la10_ad0_s6', 'family': 'scVI-Age v2', 'iLISI': np.float64(0.06744023412466049), 'kmeans_ari_robust': np.float64(0.41967624579537083)}
+{'method': 'scvi_age2_la10_ad0_s7', 'family': 'scVI-Age v2', 'iLISI': np.float64(0.06584111601114273), 'kmeans_ari_robust': np.float64(0.4204578587657923)}
+{'method': 'scvi_age2_la10_ad0_s8', 'family': 'scVI-Age v2', 'iLISI': np.float64(0.06498690694570541), 'kmeans_ari_robust': np.float64(0.41007010578844205)}
+{'method': 'scvi_age2_la10_ad0_s9', 'family': 'scVI-Age v2', 'iLISI': np.float64(0.06749629974365234), 'kmeans_ari_robust': np.float64(0.41879934094543325)}
+{'method': 'scvi_age2_la10_ad0_shuffled', 'family': 'scVI-Age v2, shuffled ages', 'iLISI': np.float64(0.06581864506006241), 'kmeans_ari_robust': np.float64(0.43039800319846444)}
+{'method': 'scvi_age2_la10_ad0_shuffled_s1', 'family': 'scVI-Age v2, shuffled ages', 'iLISI': np.float64(0.06384751945734024), 'kmeans_ari_robust': np.float64(0.4135667305655189)}
+{'method': 'scvi_age2_la10_ad0_shuffled_s2', 'family': 'scVI-Age v2, shuffled ages', 'iLISI': np.float64(0.06715750694274902), 'kmeans_ari_robust': np.float64(0.41991039248208856)}
+                                  iLISI              kmeans_ari_robust             
+                                   mean    std count              mean    std count
+family                                                                             
+No integration (PCA)              0.055    NaN     1             0.417    NaN     1
+Harmony                           0.139  0.000     3             0.440  0.009     3
+CellANOVA                         0.124    NaN     1             0.450    NaN     1
+scCobra                           0.062  0.001     3             0.409  0.008     3
+scVI                              0.073  0.001    10             0.439  0.012    10
+scVI, Gur never seen (projected)  0.072  0.000     3             0.445  0.019     3
+scVI-Age v2                       0.066  0.001    10             0.424  0.013    10
+scVI-Age v2, shuffled ages        0.066  0.002     3             0.421  0.009     3
