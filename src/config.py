@@ -14,6 +14,12 @@ RESULTS_DIR = REPO_DIR / "results"
 FIG_DIR = RESULTS_DIR / "figures"
 TABLE_DIR = RESULTS_DIR / "tables"
 
+# Gene-set variant of the Gur evaluation data (2026-12-07). Unset = the 3,000-HVG files used so far.
+# SKIN_GUR_VARIANT=pv -> combined_pv_gur.h5ad (HVG + person-variable genes) and embeddings_gur_pv/.
+GUR_VARIANT = os.environ.get("SKIN_GUR_VARIANT", "")
+GUR_DATA = PROCESSED_DIR / (f"combined_{GUR_VARIANT}_gur.h5ad" if GUR_VARIANT else "combined_hvg_gur.h5ad")
+GUR_EMB = PROCESSED_DIR / (f"embeddings_gur_{GUR_VARIANT}" if GUR_VARIANT else "embeddings_gur")
+
 # Age groups (code_agent_handoff.md, section 6b): donors aged 40-59 are masked.
 ADULT_MIN = 18   # pediatric: age < 18 (neonatal foreskin in Skin Explorer), masked
 YOUNG_MAX = 40   # young: 18 <= age < 40

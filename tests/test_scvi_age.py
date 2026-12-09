@@ -62,3 +62,123 @@ def test_regression_labels_balanced():
     assert abs(w[m > 0].mean() - 1) < 1e-6
     per_donor = pd.Series(w[m > 0]).groupby(used.donor_key.values).sum()
     assert np.allclose(per_donor, per_donor.iloc[0])                            # each donor counts equally
+
+
+def _people_batch(n_people=40, cells=6, seed=0):
+    import torch
+    g = torch.Generator().manual_seed(seed)
+    person = torch.arange(n_people).repeat_interleave(cells)
+    age = torch.randn(n_people, generator=g)
+    age = age - age.mean()
+    return g, person, age
+
+
+def test_crossfit_loss_rewards_shared_age_not_person_identity():
+    """v3: an age direction shared across people gives a low cross-fitted loss; a per-person code that fits the
+    (shuffled) ages perfectly in-sample does not transfer to the other half of the people and stays near var(y)."""
+    import torch
+    from src.age_module import AgeModule
+    g, person, age = _people_batch()
+    n = len(person)
+    y = age[person]
+    mask, ds, w = torch.ones(n), torch.zeros(n, dtype=torch.long), torch.ones(n)
+    m = AgeModule(10, mode="regression", head="crossfit", ridge_alpha=0.1)
+    # shared direction: dim 0 = age + noise
+    z_age = torch.randn(n, 10, generator=g) * 0.3
+    z_age[:, 0] += y
+    # person identity: 10 random dims per person + a dim that equals each person's (random) value
+    code = torch.randn(40, 10, generator=g)
+    z_id = code[person] + 0.05 * torch.randn(n, 10, generator=g)
+    torch.manual_seed(0)
+    l_age = float(m.age_loss(z_age, y, mask, ds, w, person))
+    l_id = float(m.age_loss(z_id, y, mask, ds, w, person))
+    assert l_age < 0.3 * float(y.var())
+    assert l_id > 0.7 * float(y.var())
+
+
+def test_crossfit_loss_ignores_between_dataset_shift_and_backprops():
+    import torch
+    from src.age_module import AgeModule
+    g, person, age = _people_batch()
+    n = len(person)
+    ds = (person >= 20).long()
+    y = age[person]
+    z = torch.randn(n, 10, generator=g) * 0.3
+    z[:, 0] += y
+    z[ds == 1] += 5.0                                    # dataset shift in z must not matter
+    z.requires_grad_(True)
+    m = AgeModule(10, mode="regression", head="crossfit")
+    loss = m.age_loss(z, y, torch.ones(n), ds, torch.ones(n), person)
+    loss.backward()
+    assert float(loss) < 0.3 * float(y.var()) and z.grad is not None and torch.isfinite(z.grad).all()
+
+
+def test_center_dataset_targets():
+    import pandas as pd
+    from src import scvi_age
+    obs = pd.DataFrame({"split": "train", "dataset": ["a"] * 4 + ["b"] * 4,
+                        "donor_key": ["a1", "a1", "a2", "a2", "b1", "b1", "b2", "b2"],
+                        "age_used": [30, 30, 70, 70, 50, 50, 60, 60]})
+    t, m, _ = scvi_age.age_labels(obs, mode="regression", center_dataset=True)
+    assert m.all() and abs(t[:4].mean()) < 1e-6 and abs(t[4:].mean()) < 1e-6 and t[2] > t[0]
+
+
+def test_crossfit_pooled_person_variant():
+    import torch
+    from src.age_module import AgeModule
+    g, person, age = _people_batch()
+    n = len(person)
+    y = age[person]
+    z = torch.randn(n, 10, generator=g) * 0.3
+    z[:, 0] += y
+    code = torch.randn(40, 10, generator=g)
+    z_id = code[person] + 0.05 * torch.randn(n, 10, generator=g)
+    m = AgeModule(10, mode="regression", head="crossfit", pool_person=True)
+    args = (torch.ones(n), torch.zeros(n, dtype=torch.long), torch.ones(n), person)
+    assert float(m.age_loss(z, y, *args)) < 0.3 * float(y.var())
+    assert float(m.age_loss(z_id, y, *args)) > 0.7 * float(y.var())
+
+
+# ---- v4 person-structure distillation (src/distill.py)
+def _toy_counts(n_people=6, cells=30, genes=40, seed=0):
+    import anndata as ad
+    import pandas as pd
+    rng = np.random.default_rng(seed)
+    base = rng.gamma(2, 1, genes)
+    shift = rng.normal(0, 0.8, (n_people, genes))
+    X = np.vstack([rng.poisson(base * np.exp(shift[p]) * 5, (cells, genes)) for p in range(n_people)])
+    obs = pd.DataFrame({"dataset": ["A"] * len(X), "cell_type": ["Fib"] * len(X),
+                        "donor_key": np.repeat([f"p{p}" for p in range(n_people)], cells)},
+                       index=[f"c{i}" for i in range(len(X))])
+    return ad.AnnData(X.astype(np.float32), obs=obs)
+
+
+def test_teacher_targets_person_level_and_gur_excluded():
+    from src import distill
+    a = _toy_counts()
+    t, m, w, g, s = distill.teacher_targets(a)
+    assert m.all() and len(s) == 1 and s.k.iloc[0] == 5            # k = people - 1
+    assert np.allclose(t[:30], t[0])                                 # same person -> same target
+    assert np.isclose((t[::30] ** 2).sum() / 6, 1.0, atol=1e-4)      # total person variance 1
+    a.obs["dataset"] = "Gur_2022_external"
+    assert distill.teacher_targets(a)[1].sum() == 0
+    assert distill.teacher_targets(a, include_gur=True)[1].all()
+
+
+def test_distill_head_fits_targets():
+    from src import distill
+    torch.manual_seed(0)
+    z = torch.randn(60, 10)
+    target = torch.zeros(60, distill.K)
+    target[:, :3] = z[:, :3] * 2
+    head = distill.DistillHead(10, 1)
+    opt = torch.optim.Adam(head.parameters(), lr=0.05)
+    ones, grp = torch.ones(60), torch.zeros(60)
+    first = head(z, target, ones, ones, grp).item()
+    for _ in range(300):
+        opt.zero_grad()
+        loss = head(z, target, ones, ones, grp)
+        loss.backward()
+        opt.step()
+    assert loss.item() < 0.05 * first
+    assert head(z, target, torch.zeros(60), ones, grp).item() == 0.0

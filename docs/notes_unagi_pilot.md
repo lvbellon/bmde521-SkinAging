@@ -132,3 +132,20 @@ shared gene-set and cell-state structure, not shared ageing biology.
 4. Contrast (2026-12-05): MrVI's counterfactual cell states DO carry a calibrated age signal (per-cell age effect
    z 2.9-3.5 vs shuffled ages, 3 seeds; `docs/notes_mrvi_gur.md`), so the virtual-ageing preview should build on a
    model whose counterfactuals depend on age, not on UNAGI's perturbation scores.
+
+## 7. Correction 2026-12-08: composition at person level (`scripts/composition_person.py`, `composition_person.csv`)
+
+Section 3 treated Gur's 91 samples as donors (pseudo-replication: 24 people gave 2-7 samples). Redone on 53 people
+(samples pooled per person), null = ages permuted within sex, and on the 42 women alone:
+
+| Subtype | rho with age, 91 samples (old) | 53 people, q | 42 women, q | Share young -> old women |
+|---|---|---|---|---|
+| A1 (CTSK/MMP2/DCN-high) | +0.37 (q 0.018) | +0.33 (q 0.37) | +0.24 (q 0.30) | 19% -> 23% |
+| A4 | +0.30 (q 0.032) | +0.23 (q 0.38) | +0.25 (q 0.30) | 7.7% -> 12.6% |
+| C3 | -0.30 (q 0.021) | -0.22 (q 0.38) | -0.29 (q 0.30) | 2.8% -> 1.3% |
+| C2 / C1 | -0.26 / -0.23 | -0.20 / -0.27 | -0.26 / -0.23 (q 0.30) | 4.6 -> 3.1% / 6.9 -> 4.7% |
+
+Reading: same directions and similar sizes, but no subtype survives multiple testing at person level; the q < 0.05 of
+section 3 came from counting samples as people. Men (all young) have less A1 (12%) than young women (19%), so part
+of the all-people A1 trend is sex. Report as a direction consistent with the Simpson's-paradox explanation, not as a
+significant composition change.

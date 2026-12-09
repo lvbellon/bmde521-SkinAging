@@ -15,7 +15,7 @@ all datasets), CellANOVA (denoised). scCobra has no corrected expression. Genes:
 Marker and pathway sets are used ONLY here (evaluation), never in training or gene selection.
 Gene sets: <data>/external/genesets/ (Enrichr libraries via gseapy, MSigDB SAUL_SEN_MAYO, GenAge human build).
 Outputs (results/tables/): markers_gene_effects.csv, markers_overlap.csv, markers_gsea.csv
-Usage: python scripts/run_markers_pathways.py [--seeds 3]
+Usage: python scripts/run_markers_pathways.py [--seeds 3] [--save-pseudobulk]
 """
 import argparse
 import json
@@ -37,6 +37,7 @@ GS = Path.home() / "bmde521_data" / "external" / "genesets"
 GUR = "Gur_2022_external"
 T = config.TABLE_DIR
 TOP = 200
+PB_CACHE = config.PROCESSED_DIR / "markers_pseudobulk.pkl"
 
 
 def log(*a):
@@ -90,6 +91,8 @@ def overlap_rows(name, t, universe, sets):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, default=3)
+    ap.add_argument("--save-pseudobulk", action="store_true",
+                    help=f"also save the per-person pseudobulks to {PB_CACHE.name} (for markers_null.py)")
     args = ap.parse_args()
     import gseapy as gp
     adata = ad.read_h5ad(DATA)
@@ -124,6 +127,13 @@ def main():
     pbs["CellANOVA"] = donor_pseudobulk(np.asarray(den)[gi][:, present], donors)
     log("cellanova", f"{time.time() - t0:.0f}s")
 
+    if args.save_pseudobulk:
+        import pickle
+        for pb in pbs.values():
+            pb.columns = genes
+        with open(PB_CACHE, "wb") as fh:
+            pickle.dump(dict(pbs=pbs, info=info, genes=list(genes)), fh)
+        log("saved", PB_CACHE)
     sets = gene_sets()
     universe = set(genes)
     ts, ov, gs_rows = {}, [], []

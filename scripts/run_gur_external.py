@@ -24,8 +24,8 @@ from src import baselines, config  # noqa: E402
 from src import gpu_baselines as gb  # noqa: E402
 
 ATLAS = Path.home() / "bmde521_data" / "external" / "steele" / "human_dermal_fibroblast_atlas.h5ad"
-DATA = config.PROCESSED_DIR / "combined_hvg_gur.h5ad"
-EMB = config.PROCESSED_DIR / "embeddings_gur"
+DATA = config.GUR_DATA   # SKIN_GUR_VARIANT selects the gene-set variant
+EMB = config.GUR_EMB
 GUR = "Gur_2022_external"
 N_DIMS = 10
 METHODS = ["pca", "harmony", "scvi", "cellanova", "sccobra"]
@@ -40,6 +40,11 @@ def age_group(a):
 
 
 def build():
+    # REPRODUCIBILITY NOTE (2026-12-08, code review): combined_hvg_gur.h5ad used for EVERY reported result was built on
+    # 2026-12-01 by commit ac20d95: Gur donor_id = SAMPLE id (91), at most 500 cells per SAMPLE (15,393 cells).
+    # Evaluations convert samples to the 53 people afterwards (src/gur.to_person_level). The code below (since
+    # 35b8a72) writes PERSON ids and so subsamples <= 500 cells per PERSON: a different cell set. To reproduce the
+    # reported results, run build() from commit ac20d95 (git show ac20d95:scripts/run_gur_external.py).
     base = ad.read_h5ad(config.PROCESSED_DIR / "combined_hvg.h5ad")
     base = base[np.load(baselines.EMB_DIR / "eval_subset.obs_names.npy")].copy()
     a = ad.read_h5ad(ATLAS)

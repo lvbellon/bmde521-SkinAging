@@ -1,0 +1,12 @@
+dataset_id,collection_name,dataset_title,collection_doi,donors,with_age,young,old,old_with_20_fibroblasts,cells,fibroblasts
+a19d1667-a7b5-4556-9e5f-f9bfa690c0f1,Human and mouse dermal fibroblast atlas,Human dermal fibroblast atlas,10.1101/2024.09.05.611379,173,144,42,39,39,84990,84990
+e7c5ba7e-4be0-4696-af50-a07d0dc7aac5,Multi-scale spatial mapping of cell populations across anatomical sites in healthy human skin and basal cell carcinoma,BCC and Normal - scRNA-seq data,10.1073/pnas.2313326120,20,20,2,15,15,82259,14419
+124744b8-4681-474a-9894-683896122708,Single-cell transcriptomes of the human skin reveal age-related loss of fibroblast priming,Single-cell transcriptomes of the human skin reveal age-related loss of fibroblast priming,10.1038/s42003-020-0922-4,5,5,2,2,2,15457,5948
+1b350d0a-4535-4879-beb6-1142f3f94947,Multimodal profiling reveals tissue-directed signatures of human immune cells altered with age,Immune aging project - all cells,10.1038/s41590-025-02241-4,8,8,1,1,0,1748,0
+53d208b0-2cfd-4366-9866-c3c6114081bc,Tabula Sapiens,Tabula Sapiens - All Cells,10.1126/science.abl4896,4,4,1,1,1,17484,4069
+de94c504-4b58-4f42-b68d-74a8e4892f0e,"Differential cell composition and split epidermal differentiation in human palm, sole, and hip skin",UMAP visualization of all 12 datasets,10.1016/j.celrep.2023.111994,4,4,1,1,1,15243,3045
+2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Construction of a human cell landscape at single-cell level,10.1038/s41586-020-2157-4,2,0,0,0,0,6991,12
+4ed927e9-c099-49af-b8ce-a2652d069333,Single-nucleus cross-tissue molecular reference maps to decipher disease gene function,Single-nucleus cross-tissue molecular reference maps to decipher disease gene function,10.1126/science.abl4290,3,3,2,0,0,5327,505
+f0f0d7c4-3bec-428e-9539-c99d36548d96,Developmental cell programs are co-opted in inflammatory skin disease,Human healthy adult skin scRNA-seq data,10.1126/science.aba6500,5,0,0,0,0,195739,17456
+f512b8b6-369d-4a85-a695-116e0806857f,Transcriptional Programming of Normal and Inflamed Human Epidermis at Single-Cell Resolution,Skin,10.1016/j.celrep.2018.09.006,9,0,0,0,0,68036,0
+fd072bc3-2dfb-46f8-b4e3-467cb3223182,Mapping the developing human immune system across organs,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),10.1126/science.abo0510,13,0,0,0,0,180931,101887
