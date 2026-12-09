@@ -1,0 +1,52 @@
+unintegrated_pca_d10 done
+harmony_d10_s0 done
+harmony_d10_s1 done
+harmony_d10_s2 done
+cellanova_d10 done
+sccobra_s0 done
+sccobra_s1 done
+sccobra_s2 done
+scvi_seed0 done
+scvi_seed1 done
+scvi_seed2 done
+scvi_seed3 done
+scvi_seed4 done
+scvi_seed5 done
+scvi_seed6 done
+scvi_seed7 done
+scvi_seed8 done
+scvi_seed9 done
+                                                           CellANOVA  Harmony  No integration (PCA)  scCobra  scVI  cells  dominance
+dataset                                                                                                                             
+Gur_2022_external                                               0.98     0.90                  1.00     0.05  0.85  15393       1.00
+Cheng_Cho_CellReports_2018                                      0.99     0.99                  0.99     0.88  0.99   4500       0.91
+Takahashi_Lowry_JournalofInvestigativeDermatology_2020          0.92     0.85                  0.98     0.96  0.83   1903       0.90
+Wang_Atwood_NatureCommunications_2020                           0.98     0.98                  0.98     0.98  0.98   2500       0.85
+Zou_Liu_DevelopmentalCell_2021                                  0.99     0.99                  0.99     0.99  0.99   4487       0.85
+Alkon_Stingl_JournalofAllergyandClinicalImmunology_2022         0.93     0.86                  0.95     0.95  0.95   1500       0.78
+Belote_Torres_NatureCellBiology_2021                            0.98     0.97                  0.98     0.82  0.84   4924       0.75
+Boothby_Rosenblum_Nature_2021                                   0.90     0.84                  0.89     0.89  0.89   1500       0.71
+Ji_Khavari_Cell_2020                                            0.99     0.99                  1.00     0.99  1.00   4729       0.71
+Wiedemann_Andersen_CellReports_2023                             0.99     0.97                  0.98     0.98  0.99   2000       0.65
+Xu_Chen_Nature_2022                                             0.98     0.98                  0.98     0.98  0.98   2500       0.60
+Liu_Landen_CellStemCell_2025                                    0.98     0.93                  0.98     0.98  0.99   1498       0.48
+Rojahn_Brunner_JournalofAllergyandClinicalImmunology_2020       0.98     0.95                  0.99     0.99  0.99   3080       0.45
+Vorstandlechner_Mildner_NatureCommunications_2021               0.95     0.95                  0.97     0.98  0.98   1500       0.41
+Gao_Hu_CellDeathDisease_2021                                    0.98     0.97                  0.99     0.99  0.99   1500       0.40
+Gaydosik_Fuschiotti_ClinicalCancerResearch_2019                 0.97     0.92                  0.97     0.97  0.98   2000       0.39
+Theocharidis_Bhasin_NatureCommunications_2022                   0.97     0.95                  0.97     0.97  0.97   1484       0.38
+Boldo_Lyko_CommunicationsBiology_2020                           0.95     0.95                  0.94     0.94  0.93   2500       0.37
+Reynolds_Greenleaf_NatureGenetics_2023                          0.97     0.93                  0.97     0.97  0.98   2916       0.36
+Dunlap_Rao_JCIInsight_2022                                      0.98     0.96                  0.98     0.98  0.99   6637       0.35
+Hughes_Shalek_Immunity_2020                                     0.98     0.96                  0.98     0.99  0.99   1500       0.35
+Tabib_Lafyatis_NatureCommunications_2021                        0.97     0.92                  0.96     0.96  0.98   5000       0.32
+He_Guttman_JournalofAllergyandClinicalImmunology_2020           0.94     0.88                  0.91     0.93  0.95   3836       0.30
+Rindler_Brunner_MolecularCancer_2021                            0.94     0.92                  0.95     0.95  0.95   2000       0.29
+Kim_Nagao_NatureMedicine_2020                                   0.98     0.95                  0.98     0.98  0.98   2500       0.28
+Reynolds_Haniffa_Science_2021                                   0.98     0.96                  0.96     0.97  0.98   2452       0.28
+                 family  mean_kept    gur  cheng  takahashi  rho_dominance  p_dominance  rho_size  p_size
+0  No integration (PCA)      0.971  1.000  0.992      0.977          0.439        0.025     0.422   0.032
+1               Harmony      0.939  0.901  0.991      0.853          0.135        0.511     0.276   0.172
+2             CellANOVA      0.968  0.984  0.991      0.924          0.244        0.229     0.332   0.098
+3               scCobra      0.925  0.051  0.880      0.961         -0.112        0.587    -0.119   0.564
+4                  scVI      0.959  0.853  0.991      0.835         -0.042        0.838     0.071   0.731
