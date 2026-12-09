@@ -1,0 +1,50 @@
+women: 17 young, 7 old -> 119 pairs; 200 within-sex permutations
+14:21:56 {'method': 'reference_gur_pca50', 'probe': 'linear', 'auc_women': 0.857, 'null_mean': 0.486, 'null_sd': 0.199, 'p': 0.01, 'spearman': 0.384, 'spearman_null_mean': -0.014, 'spearman_p': 0.01, 'seconds': 100}
+14:23:19 {'method': 'reference_gur_pca50', 'probe': 'knn', 'auc_women': 0.866, 'null_mean': 0.486, 'null_sd': 0.2, 'p': 0.01, 'seconds': 84}
+14:24:41 {'method': 'harmony_d10', 'probe': 'linear', 'auc_women': 0.395, 'null_mean': 0.502, 'null_sd': 0.202, 'p': 0.697, 'spearman': 0.183, 'spearman_null_mean': -0.037, 'spearman_p': 0.104, 'seconds': 82}
+14:26:33 {'method': 'harmony_d10', 'probe': 'knn', 'auc_women': 0.471, 'null_mean': 0.491, 'null_sd': 0.197, 'p': 0.537, 'seconds': 112}
+14:27:51 {'method': 'scvi_age2_la10_ad0', 'probe': 'linear', 'auc_women': 0.714, 'null_mean': 0.482, 'null_sd': 0.207, 'p': 0.159, 'spearman': 0.435, 'spearman_null_mean': -0.006, 'spearman_p': 0.01, 'seconds': 78}
+14:29:59 {'method': 'scvi_age2_la10_ad0', 'probe': 'knn', 'auc_women': 0.933, 'null_mean': 0.484, 'null_sd': 0.195, 'p': 0.01, 'seconds': 128}
+14:30:24 {'method': 'scvi_age2_la10_ad0_s1', 'probe': 'linear', 'auc_women': 0.798, 'spearman': 0.381, 'spearman_null_mean': -0.002, 'spearman_p': 0.01, 'seconds': 25}
+14:30:26 {'method': 'scvi_age2_la10_ad0_s1', 'probe': 'knn', 'auc_women': 0.924, 'seconds': 2}
+14:30:52 {'method': 'scvi_age2_la10_ad0_s2', 'probe': 'linear', 'auc_women': 0.731, 'spearman': 0.392, 'spearman_null_mean': -0.009, 'spearman_p': 0.01, 'seconds': 25}
+14:30:54 {'method': 'scvi_age2_la10_ad0_s2', 'probe': 'knn', 'auc_women': 0.874, 'seconds': 2}
+14:32:15 {'method': 'scvi_age2_la10_ad0_shuffled', 'probe': 'linear', 'auc_women': 0.731, 'null_mean': 0.483, 'null_sd': 0.198, 'p': 0.129, 'spearman': 0.32, 'spearman_null_mean': -0.007, 'spearman_p': 0.025, 'seconds': 81}
+14:34:25 {'method': 'scvi_age2_la10_ad0_shuffled', 'probe': 'knn', 'auc_women': 0.807, 'null_mean': 0.486, 'null_sd': 0.201, 'p': 0.05, 'seconds': 130}
+14:34:49 {'method': 'scvi_age2_la10_ad0_shuffled_s1', 'probe': 'linear', 'auc_women': 0.672, 'spearman': 0.328, 'spearman_null_mean': -0.003, 'spearman_p': 0.02, 'seconds': 24}
+14:34:51 {'method': 'scvi_age2_la10_ad0_shuffled_s1', 'probe': 'knn', 'auc_women': 0.866, 'seconds': 2}
+14:35:16 {'method': 'scvi_age2_la10_ad0_shuffled_s2', 'probe': 'linear', 'auc_women': 0.739, 'spearman': 0.361, 'spearman_null_mean': -0.02, 'spearman_p': 0.015, 'seconds': 24}
+14:35:18 {'method': 'scvi_age2_la10_ad0_shuffled_s2', 'probe': 'knn', 'auc_women': 0.891, 'seconds': 3}
+14:36:38 {'method': 'scvi_age3_la10_ad0', 'probe': 'linear', 'auc_women': 0.773, 'null_mean': 0.474, 'null_sd': 0.2, 'p': 0.08, 'spearman': 0.386, 'spearman_null_mean': -0.01, 'spearman_p': 0.015, 'seconds': 79}
+14:38:44 {'method': 'scvi_age3_la10_ad0', 'probe': 'knn', 'auc_women': 0.941, 'null_mean': 0.479, 'null_sd': 0.207, 'p': 0.01, 'seconds': 126}
+14:39:07 {'method': 'scvi_age3_la10_ad0_s1', 'probe': 'linear', 'auc_women': 0.756, 'spearman': 0.347, 'spearman_null_mean': -0.016, 'spearman_p': 0.015, 'seconds': 23}
+14:39:10 {'method': 'scvi_age3_la10_ad0_s1', 'probe': 'knn', 'auc_women': 0.874, 'seconds': 2}
+14:39:33 {'method': 'scvi_age3_la10_ad0_s2', 'probe': 'linear', 'auc_women': 0.773, 'spearman': 0.365, 'spearman_null_mean': -0.012, 'spearman_p': 0.025, 'seconds': 24}
+14:39:36 {'method': 'scvi_age3_la10_ad0_s2', 'probe': 'knn', 'auc_women': 0.966, 'seconds': 2}
+14:40:52 {'method': 'scvi_age3_la10_ad0_shuffled', 'probe': 'linear', 'auc_women': 0.723, 'null_mean': 0.48, 'null_sd': 0.204, 'p': 0.134, 'spearman': 0.395, 'spearman_null_mean': -0.014, 'spearman_p': 0.01, 'seconds': 77}
+14:43:02 {'method': 'scvi_age3_la10_ad0_shuffled', 'probe': 'knn', 'auc_women': 0.891, 'null_mean': 0.483, 'null_sd': 0.19, 'p': 0.01, 'seconds': 130}
+14:44:21 {'method': 'scvi_age3b_la10_ad0', 'probe': 'linear', 'auc_women': 0.79, 'null_mean': 0.477, 'null_sd': 0.211, 'p': 0.085, 'spearman': 0.363, 'spearman_null_mean': -0.021, 'spearman_p': 0.015, 'seconds': 79}
+14:46:30 {'method': 'scvi_age3b_la10_ad0', 'probe': 'knn', 'auc_women': 0.866, 'null_mean': 0.484, 'null_sd': 0.206, 'p': 0.045, 'seconds': 129}
+14:46:54 {'method': 'scvi_age3b_la10_ad0_s1', 'probe': 'linear', 'auc_women': 0.807, 'spearman': 0.393, 'spearman_null_mean': -0.005, 'spearman_p': 0.015, 'seconds': 24}
+14:46:56 {'method': 'scvi_age3b_la10_ad0_s1', 'probe': 'knn', 'auc_women': 0.908, 'seconds': 2}
+14:47:20 {'method': 'scvi_age3b_la10_ad0_s2', 'probe': 'linear', 'auc_women': 0.782, 'spearman': 0.405, 'spearman_null_mean': -0.01, 'spearman_p': 0.01, 'seconds': 24}
+14:47:22 {'method': 'scvi_age3b_la10_ad0_s2', 'probe': 'knn', 'auc_women': 0.966, 'seconds': 2}
+14:48:39 {'method': 'scvi_age3b_la10_ad0_shuffled', 'probe': 'linear', 'auc_women': 0.571, 'null_mean': 0.476, 'null_sd': 0.206, 'p': 0.313, 'spearman': 0.293, 'spearman_null_mean': -0.016, 'spearman_p': 0.035, 'seconds': 77}
+14:50:45 {'method': 'scvi_age3b_la10_ad0_shuffled', 'probe': 'knn', 'auc_women': 0.807, 'null_mean': 0.482, 'null_sd': 0.201, 'p': 0.045, 'seconds': 125}
+14:52:03 {'method': 'scvi_seed0', 'probe': 'linear', 'auc_women': 0.613, 'null_mean': 0.479, 'null_sd': 0.2, 'p': 0.249, 'spearman': 0.322, 'spearman_null_mean': -0.01, 'spearman_p': 0.02, 'seconds': 78}
+14:54:16 {'method': 'scvi_seed0', 'probe': 'knn', 'auc_women': 0.857, 'null_mean': 0.492, 'null_sd': 0.197, 'p': 0.035, 'seconds': 133}
+14:54:41 {'method': 'scvi_seed1', 'probe': 'linear', 'auc_women': 0.756, 'spearman': 0.41, 'spearman_null_mean': -0.019, 'spearman_p': 0.01, 'seconds': 25}
+14:54:43 {'method': 'scvi_seed1', 'probe': 'knn', 'auc_women': 0.891, 'seconds': 2}
+14:55:08 {'method': 'scvi_seed2', 'probe': 'linear', 'auc_women': 0.647, 'spearman': 0.365, 'spearman_null_mean': -0.014, 'spearman_p': 0.02, 'seconds': 25}
+14:55:10 {'method': 'scvi_seed2', 'probe': 'knn', 'auc_women': 0.899, 'seconds': 2}
+14:56:32 {'method': 'unintegrated_pca_d10', 'probe': 'linear', 'auc_women': 0.353, 'null_mean': 0.498, 'null_sd': 0.201, 'p': 0.746, 'spearman': 0.18, 'spearman_null_mean': -0.03, 'spearman_p': 0.124, 'seconds': 82}
+14:58:37 {'method': 'unintegrated_pca_d10', 'probe': 'knn', 'auc_women': 0.42, 'null_mean': 0.49, 'null_sd': 0.199, 'p': 0.632, 'seconds': 125}
+women: 17 young, 7 old -> 119 pairs; 200 within-sex permutations
+15:05:00 {'method': 'scvi_age3_la10_ad0_shuffled_s1', 'probe': 'linear', 'auc_women': 0.824, 'spearman': 0.391, 'spearman_null_mean': -0.019, 'spearman_p': 0.01, 'seconds': 26}
+15:05:03 {'method': 'scvi_age3_la10_ad0_shuffled_s1', 'probe': 'knn', 'auc_women': 0.874, 'seconds': 2}
+15:05:31 {'method': 'scvi_age3_la10_ad0_shuffled_s2', 'probe': 'linear', 'auc_women': 0.63, 'spearman': 0.297, 'spearman_null_mean': -0.03, 'spearman_p': 0.025, 'seconds': 28}
+15:05:33 {'method': 'scvi_age3_la10_ad0_shuffled_s2', 'probe': 'knn', 'auc_women': 0.866, 'seconds': 3}
+15:05:59 {'method': 'scvi_age3b_la10_ad0_shuffled_s1', 'probe': 'linear', 'auc_women': 0.723, 'spearman': 0.366, 'spearman_null_mean': -0.012, 'spearman_p': 0.015, 'seconds': 26}
+15:06:01 {'method': 'scvi_age3b_la10_ad0_shuffled_s1', 'probe': 'knn', 'auc_women': 0.866, 'seconds': 2}
+15:06:29 {'method': 'scvi_age3b_la10_ad0_shuffled_s2', 'probe': 'linear', 'auc_women': 0.782, 'spearman': 0.392, 'spearman_null_mean': -0.011, 'spearman_p': 0.015, 'seconds': 28}
+15:06:31 {'method': 'scvi_age3b_la10_ad0_shuffled_s2', 'probe': 'knn', 'auc_women': 0.941, 'seconds': 2}

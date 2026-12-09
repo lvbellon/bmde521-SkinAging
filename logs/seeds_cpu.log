@@ -1,0 +1,202 @@
+2026-12-07 20:29:18,078 - scCobra - INFO - Raw dataset shape: (86522, 3000)
+2026-12-07 20:29:18,079 - scCobra - INFO - There are 26 batches under batch_name: batch
+2026-12-07 20:29:18,166 - scCobra - INFO - Preprocessing
+2026-12-07 20:29:18,166 - scCobra - INFO - Filtering out MT genes
+2026-12-07 20:29:18,192 - scCobra - INFO - Filtering cells
+2026-12-07 20:29:18,946 - scCobra - INFO - Filtering features
+2026-12-07 20:29:19,532 - scCobra - INFO - Normalizing total per cell
+2026-12-07 20:29:22,141 - scCobra - INFO - Log1p transforming
+2026-12-07 20:29:22,212 - scCobra - INFO - Finding variable features
+2026-12-07 20:29:22,380 - scCobra - INFO - Batch specific maxabs scaling
+2026-12-07 20:29:22,538 - scCobra - INFO - Processed dataset shape: (86522, 3000)
+Use local code
+There are 3000 gene in selected genes
+Epochs:   0%|          | 0/23 [00:00<?, ?it/s]Use local code
+Use local code
+Epochs:   0%|          | 0/23 [01:09<?, ?it/s, contrastive_loss=11.193,KLD=13.920,GAN_loss=42.492,rec_loss=1630.932,batch_loss=2.155,domin_loss=2.803]Epochs:   4%|▍         | 1/23 [01:09<25:22, 69.21s/it, contrastive_loss=11.193,KLD=13.920,GAN_loss=42.492,rec_loss=1630.932,batch_loss=2.155,domin_loss=2.803]Use local code
+Use local code
+Epochs:   4%|▍         | 1/23 [02:11<25:22, 69.21s/it, contrastive_loss=9.545,KLD=11.909,GAN_loss=20.332,rec_loss=912.331,batch_loss=0.639,domin_loss=2.514]  Epochs:   9%|▊         | 2/23 [02:11<22:45, 65.05s/it, contrastive_loss=9.545,KLD=11.909,GAN_loss=20.332,rec_loss=912.331,batch_loss=0.639,domin_loss=2.514]Use local code
+Use local code
+Epochs:   9%|▊         | 2/23 [03:17<22:45, 65.05s/it, contrastive_loss=7.588,KLD=9.147,GAN_loss=11.883,rec_loss=642.622,batch_loss=0.323,domin_loss=2.432] Epochs:  13%|█▎        | 3/23 [03:17<21:53, 65.70s/it, contrastive_loss=7.588,KLD=9.147,GAN_loss=11.883,rec_loss=642.622,batch_loss=0.323,domin_loss=2.432]Use local code
+Use local code
+Epochs:  13%|█▎        | 3/23 [04:23<21:53, 65.70s/it, contrastive_loss=6.799,KLD=7.769,GAN_loss=7.678,rec_loss=506.155,batch_loss=0.270,domin_loss=2.365] Epochs:  17%|█▋        | 4/23 [04:23<20:50, 65.84s/it, contrastive_loss=6.799,KLD=7.769,GAN_loss=7.678,rec_loss=506.155,batch_loss=0.270,domin_loss=2.365]Use local code
+Use local code
+Epochs:  17%|█▋        | 4/23 [05:27<20:50, 65.84s/it, contrastive_loss=6.160,KLD=7.041,GAN_loss=5.318,rec_loss=429.140,batch_loss=0.250,domin_loss=2.312]Epochs:  22%|██▏       | 5/23 [05:27<19:31, 65.10s/it, contrastive_loss=6.160,KLD=7.041,GAN_loss=5.318,rec_loss=429.140,batch_loss=0.250,domin_loss=2.312]Use local code
+Use local code
+Epochs:  22%|██▏       | 5/23 [06:28<19:31, 65.10s/it, contrastive_loss=5.511,KLD=6.736,GAN_loss=3.878,rec_loss=382.622,batch_loss=0.234,domin_loss=2.258]Epochs:  26%|██▌       | 6/23 [06:28<18:01, 63.64s/it, contrastive_loss=5.511,KLD=6.736,GAN_loss=3.878,rec_loss=382.622,batch_loss=0.234,domin_loss=2.258]Use local code
+Use local code
+Epochs:  26%|██▌       | 6/23 [07:29<18:01, 63.64s/it, contrastive_loss=4.859,KLD=6.573,GAN_loss=2.923,rec_loss=353.553,batch_loss=0.224,domin_loss=2.222]Epochs:  30%|███       | 7/23 [07:29<16:43, 62.69s/it, contrastive_loss=4.859,KLD=6.573,GAN_loss=2.923,rec_loss=353.553,batch_loss=0.224,domin_loss=2.222]Use local code
+Use local code
+Epochs:  30%|███       | 7/23 [08:30<16:43, 62.69s/it, contrastive_loss=4.316,KLD=6.550,GAN_loss=2.201,rec_loss=334.698,batch_loss=0.208,domin_loss=2.192]Epochs:  35%|███▍      | 8/23 [08:30<15:33, 62.22s/it, contrastive_loss=4.316,KLD=6.550,GAN_loss=2.201,rec_loss=334.698,batch_loss=0.208,domin_loss=2.192]Use local code
+Use local code
+Epochs:  35%|███▍      | 8/23 [09:31<15:33, 62.22s/it, contrastive_loss=3.923,KLD=6.528,GAN_loss=1.671,rec_loss=321.798,batch_loss=0.198,domin_loss=2.168]Epochs:  39%|███▉      | 9/23 [09:31<14:27, 62.00s/it, contrastive_loss=3.923,KLD=6.528,GAN_loss=1.671,rec_loss=321.798,batch_loss=0.198,domin_loss=2.168]Use local code
+Use local code
+Epochs:  39%|███▉      | 9/23 [10:33<14:27, 62.00s/it, contrastive_loss=3.642,KLD=6.519,GAN_loss=1.284,rec_loss=313.032,batch_loss=0.189,domin_loss=2.156]Epochs:  43%|████▎     | 10/23 [10:33<13:24, 61.90s/it, contrastive_loss=3.642,KLD=6.519,GAN_loss=1.284,rec_loss=313.032,batch_loss=0.189,domin_loss=2.156]Use local code
+Use local code
+Epochs:  43%|████▎     | 10/23 [11:34<13:24, 61.90s/it, contrastive_loss=3.374,KLD=6.526,GAN_loss=1.021,rec_loss=306.575,batch_loss=0.184,domin_loss=2.138]Epochs:  48%|████▊     | 11/23 [11:34<12:17, 61.48s/it, contrastive_loss=3.374,KLD=6.526,GAN_loss=1.021,rec_loss=306.575,batch_loss=0.184,domin_loss=2.138]Use local code
+Use local code
+Epochs:  48%|████▊     | 11/23 [12:36<12:17, 61.48s/it, contrastive_loss=3.204,KLD=6.511,GAN_loss=0.861,rec_loss=302.041,batch_loss=0.181,domin_loss=2.124]Epochs:  52%|█████▏    | 12/23 [12:36<11:18, 61.71s/it, contrastive_loss=3.204,KLD=6.511,GAN_loss=0.861,rec_loss=302.041,batch_loss=0.181,domin_loss=2.124]Use local code
+Use local code
+Epochs:  52%|█████▏    | 12/23 [13:38<11:18, 61.71s/it, contrastive_loss=3.054,KLD=6.531,GAN_loss=0.777,rec_loss=298.359,batch_loss=0.179,domin_loss=2.117]Epochs:  57%|█████▋    | 13/23 [13:38<10:19, 61.94s/it, contrastive_loss=3.054,KLD=6.531,GAN_loss=0.777,rec_loss=298.359,batch_loss=0.179,domin_loss=2.117]Use local code
+Use local code
+Epochs:  57%|█████▋    | 13/23 [14:41<10:19, 61.94s/it, contrastive_loss=2.939,KLD=6.526,GAN_loss=0.762,rec_loss=295.658,batch_loss=0.173,domin_loss=2.108]Epochs:  61%|██████    | 14/23 [14:41<09:18, 62.04s/it, contrastive_loss=2.939,KLD=6.526,GAN_loss=0.762,rec_loss=295.658,batch_loss=0.173,domin_loss=2.108]Use local code
+Use local code
+Epochs:  61%|██████    | 14/23 [15:43<09:18, 62.04s/it, contrastive_loss=2.868,KLD=6.527,GAN_loss=0.773,rec_loss=293.735,batch_loss=0.168,domin_loss=2.106]Epochs:  65%|██████▌   | 15/23 [15:43<08:16, 62.03s/it, contrastive_loss=2.868,KLD=6.527,GAN_loss=0.773,rec_loss=293.735,batch_loss=0.168,domin_loss=2.106]Use local code
+Use local code
+Epochs:  65%|██████▌   | 15/23 [16:43<08:16, 62.03s/it, contrastive_loss=2.757,KLD=6.519,GAN_loss=0.758,rec_loss=292.065,batch_loss=0.168,domin_loss=2.092]Epochs:  70%|██████▉   | 16/23 [16:43<07:11, 61.65s/it, contrastive_loss=2.757,KLD=6.519,GAN_loss=0.758,rec_loss=292.065,batch_loss=0.168,domin_loss=2.092]Use local code
+Use local code
+Epochs:  70%|██████▉   | 16/23 [17:41<07:11, 61.65s/it, contrastive_loss=2.682,KLD=6.522,GAN_loss=0.752,rec_loss=290.749,batch_loss=0.167,domin_loss=2.088]Epochs:  74%|███████▍  | 17/23 [17:41<06:02, 60.36s/it, contrastive_loss=2.682,KLD=6.522,GAN_loss=0.752,rec_loss=290.749,batch_loss=0.167,domin_loss=2.088]Use local code
+Use local code
+Epochs:  74%|███████▍  | 17/23 [18:41<06:02, 60.36s/it, contrastive_loss=2.623,KLD=6.530,GAN_loss=0.745,rec_loss=289.696,batch_loss=0.167,domin_loss=2.087]Epochs:  78%|███████▊  | 18/23 [18:41<05:02, 60.44s/it, contrastive_loss=2.623,KLD=6.530,GAN_loss=0.745,rec_loss=289.696,batch_loss=0.167,domin_loss=2.087]Use local code
+Use local code
+Epochs:  78%|███████▊  | 18/23 [19:42<05:02, 60.44s/it, contrastive_loss=2.565,KLD=6.516,GAN_loss=0.715,rec_loss=288.838,batch_loss=0.162,domin_loss=2.080]Epochs:  83%|████████▎ | 19/23 [19:42<04:01, 60.44s/it, contrastive_loss=2.565,KLD=6.516,GAN_loss=0.715,rec_loss=288.838,batch_loss=0.162,domin_loss=2.080]Use local code
+Use local code
+Epochs:  83%|████████▎ | 19/23 [20:41<04:01, 60.44s/it, contrastive_loss=2.518,KLD=6.514,GAN_loss=0.655,rec_loss=288.153,batch_loss=0.158,domin_loss=2.079]Epochs:  87%|████████▋ | 20/23 [20:41<03:00, 60.20s/it, contrastive_loss=2.518,KLD=6.514,GAN_loss=0.655,rec_loss=288.153,batch_loss=0.158,domin_loss=2.079]Use local code
+Use local code
+Epochs:  87%|████████▋ | 20/23 [21:43<03:00, 60.20s/it, contrastive_loss=2.472,KLD=6.512,GAN_loss=0.581,rec_loss=287.363,batch_loss=0.159,domin_loss=2.072]Epochs:  91%|█████████▏| 21/23 [21:43<02:00, 60.48s/it, contrastive_loss=2.472,KLD=6.512,GAN_loss=0.581,rec_loss=287.363,batch_loss=0.159,domin_loss=2.072]Use local code
+Use local code
+Epochs:  91%|█████████▏| 21/23 [22:42<02:00, 60.48s/it, contrastive_loss=2.430,KLD=6.526,GAN_loss=0.516,rec_loss=286.906,batch_loss=0.160,domin_loss=2.072]Epochs:  96%|█████████▌| 22/23 [22:42<01:00, 60.12s/it, contrastive_loss=2.430,KLD=6.526,GAN_loss=0.516,rec_loss=286.906,batch_loss=0.160,domin_loss=2.072]Use local code
+Use local code
+Epochs:  96%|█████████▌| 22/23 [23:41<01:00, 60.12s/it, contrastive_loss=2.408,KLD=6.521,GAN_loss=0.446,rec_loss=286.493,batch_loss=0.157,domin_loss=2.069]Epochs: 100%|██████████| 23/23 [23:41<00:00, 59.89s/it, contrastive_loss=2.408,KLD=6.521,GAN_loss=0.446,rec_loss=286.493,batch_loss=0.157,domin_loss=2.069]Epochs: 100%|██████████| 23/23 [23:41<00:00, 61.81s/it, contrastive_loss=2.408,KLD=6.521,GAN_loss=0.446,rec_loss=286.493,batch_loss=0.157,domin_loss=2.069]
+eval mode
+Use local code
+Use local code
+20:53:31 sccobra seed 0: 1454s
+2026-12-07 20:53:31,377 - scCobra - INFO - Raw dataset shape: (86522, 3000)
+2026-12-07 20:53:31,378 - scCobra - INFO - There are 26 batches under batch_name: batch
+2026-12-07 20:53:31,438 - scCobra - INFO - Preprocessing
+2026-12-07 20:53:31,438 - scCobra - INFO - Filtering out MT genes
+2026-12-07 20:53:31,459 - scCobra - INFO - Filtering cells
+2026-12-07 20:53:32,081 - scCobra - INFO - Filtering features
+2026-12-07 20:53:32,604 - scCobra - INFO - Normalizing total per cell
+2026-12-07 20:53:32,618 - scCobra - INFO - Log1p transforming
+2026-12-07 20:53:32,671 - scCobra - INFO - Finding variable features
+2026-12-07 20:53:32,787 - scCobra - INFO - Batch specific maxabs scaling
+2026-12-07 20:53:32,927 - scCobra - INFO - Processed dataset shape: (86522, 3000)
+There are 3000 gene in selected genes
+Epochs:   0%|          | 0/23 [00:00<?, ?it/s]Use local code
+Use local code
+Epochs:   0%|          | 0/23 [00:58<?, ?it/s, contrastive_loss=13.072,KLD=14.202,GAN_loss=42.713,rec_loss=1629.220,batch_loss=2.185,domin_loss=2.833]Epochs:   4%|▍         | 1/23 [00:58<21:30, 58.67s/it, contrastive_loss=13.072,KLD=14.202,GAN_loss=42.713,rec_loss=1629.220,batch_loss=2.185,domin_loss=2.833]Use local code
+Use local code
+Epochs:   4%|▍         | 1/23 [02:00<21:30, 58.67s/it, contrastive_loss=10.340,KLD=11.800,GAN_loss=21.073,rec_loss=916.967,batch_loss=0.652,domin_loss=2.536] Epochs:   9%|▊         | 2/23 [02:00<21:05, 60.27s/it, contrastive_loss=10.340,KLD=11.800,GAN_loss=21.073,rec_loss=916.967,batch_loss=0.652,domin_loss=2.536]Use local code
+Use local code
+Epochs:   9%|▊         | 2/23 [03:00<21:05, 60.27s/it, contrastive_loss=7.772,KLD=9.029,GAN_loss=12.639,rec_loss=646.820,batch_loss=0.321,domin_loss=2.448]  Epochs:  13%|█▎        | 3/23 [03:00<20:05, 60.27s/it, contrastive_loss=7.772,KLD=9.029,GAN_loss=12.639,rec_loss=646.820,batch_loss=0.321,domin_loss=2.448]Use local code
+Use local code
+Epochs:  13%|█▎        | 3/23 [04:04<20:05, 60.27s/it, contrastive_loss=6.846,KLD=7.684,GAN_loss=8.458,rec_loss=507.075,batch_loss=0.273,domin_loss=2.368] Epochs:  17%|█▋        | 4/23 [04:04<19:38, 62.00s/it, contrastive_loss=6.846,KLD=7.684,GAN_loss=8.458,rec_loss=507.075,batch_loss=0.273,domin_loss=2.368]Use local code
+Use local code
+Epochs:  17%|█▋        | 4/23 [05:06<19:38, 62.00s/it, contrastive_loss=6.273,KLD=7.040,GAN_loss=6.192,rec_loss=429.518,batch_loss=0.250,domin_loss=2.302]Epochs:  22%|██▏       | 5/23 [05:07<18:36, 62.01s/it, contrastive_loss=6.273,KLD=7.040,GAN_loss=6.192,rec_loss=429.518,batch_loss=0.250,domin_loss=2.302]Use local code
+Use local code
+Epochs:  22%|██▏       | 5/23 [06:05<18:36, 62.01s/it, contrastive_loss=5.525,KLD=6.745,GAN_loss=4.931,rec_loss=383.557,batch_loss=0.228,domin_loss=2.243]Epochs:  26%|██▌       | 6/23 [06:05<17:16, 60.95s/it, contrastive_loss=5.525,KLD=6.745,GAN_loss=4.931,rec_loss=383.557,batch_loss=0.228,domin_loss=2.243]Use local code
+Use local code
+Epochs:  26%|██▌       | 6/23 [07:04<17:16, 60.95s/it, contrastive_loss=4.836,KLD=6.620,GAN_loss=3.972,rec_loss=354.086,batch_loss=0.216,domin_loss=2.199]Epochs:  30%|███       | 7/23 [07:04<16:04, 60.28s/it, contrastive_loss=4.836,KLD=6.620,GAN_loss=3.972,rec_loss=354.086,batch_loss=0.216,domin_loss=2.199]Use local code
+Use local code
+Epochs:  30%|███       | 7/23 [08:03<16:04, 60.28s/it, contrastive_loss=4.321,KLD=6.567,GAN_loss=3.229,rec_loss=334.602,batch_loss=0.207,domin_loss=2.160]Epochs:  35%|███▍      | 8/23 [08:03<14:58, 59.88s/it, contrastive_loss=4.321,KLD=6.567,GAN_loss=3.229,rec_loss=334.602,batch_loss=0.207,domin_loss=2.160]Use local code
+Use local code
+Epochs:  35%|███▍      | 8/23 [09:02<14:58, 59.88s/it, contrastive_loss=3.919,KLD=6.575,GAN_loss=2.663,rec_loss=321.733,batch_loss=0.196,domin_loss=2.133]Epochs:  39%|███▉      | 9/23 [09:02<13:54, 59.59s/it, contrastive_loss=3.919,KLD=6.575,GAN_loss=2.663,rec_loss=321.733,batch_loss=0.196,domin_loss=2.133]Use local code
+Use local code
+Epochs:  39%|███▉      | 9/23 [10:01<13:54, 59.59s/it, contrastive_loss=3.619,KLD=6.555,GAN_loss=2.278,rec_loss=313.024,batch_loss=0.188,domin_loss=2.109]Epochs:  43%|████▎     | 10/23 [10:01<12:52, 59.39s/it, contrastive_loss=3.619,KLD=6.555,GAN_loss=2.278,rec_loss=313.024,batch_loss=0.188,domin_loss=2.109]Use local code
+Use local code
+Epochs:  43%|████▎     | 10/23 [11:00<12:52, 59.39s/it, contrastive_loss=3.372,KLD=6.568,GAN_loss=1.971,rec_loss=306.427,batch_loss=0.183,domin_loss=2.094]Epochs:  48%|████▊     | 11/23 [11:00<11:50, 59.22s/it, contrastive_loss=3.372,KLD=6.568,GAN_loss=1.971,rec_loss=306.427,batch_loss=0.183,domin_loss=2.094]Use local code
+Use local code
+Epochs:  48%|████▊     | 11/23 [11:59<11:50, 59.22s/it, contrastive_loss=3.221,KLD=6.563,GAN_loss=1.764,rec_loss=301.862,batch_loss=0.176,domin_loss=2.078]Epochs:  52%|█████▏    | 12/23 [11:59<10:51, 59.22s/it, contrastive_loss=3.221,KLD=6.563,GAN_loss=1.764,rec_loss=301.862,batch_loss=0.176,domin_loss=2.078]Use local code
+Use local code
+Epochs:  52%|█████▏    | 12/23 [44:43<10:51, 59.22s/it, contrastive_loss=3.051,KLD=6.553,GAN_loss=1.592,rec_loss=298.416,batch_loss=0.173,domin_loss=2.072]Epochs:  57%|█████▋    | 13/23 [44:43<1:46:02, 636.28s/it, contrastive_loss=3.051,KLD=6.553,GAN_loss=1.592,rec_loss=298.416,batch_loss=0.173,domin_loss=2.072]Use local code
+Use local code
+Epochs:  57%|█████▋    | 13/23 [1:12:55<1:46:02, 636.28s/it, contrastive_loss=2.924,KLD=6.554,GAN_loss=1.481,rec_loss=295.729,batch_loss=0.171,domin_loss=2.065]Epochs:  61%|██████    | 14/23 [1:12:55<2:23:14, 954.99s/it, contrastive_loss=2.924,KLD=6.554,GAN_loss=1.481,rec_loss=295.729,batch_loss=0.171,domin_loss=2.065]Use local code
+Use local code
+Epochs:  61%|██████    | 14/23 [2:06:31<2:23:14, 954.99s/it, contrastive_loss=2.852,KLD=6.580,GAN_loss=1.380,rec_loss=293.721,batch_loss=0.170,domin_loss=2.057]Epochs:  65%|██████▌   | 15/23 [2:06:31<3:38:11, 1636.46s/it, contrastive_loss=2.852,KLD=6.580,GAN_loss=1.380,rec_loss=293.721,batch_loss=0.170,domin_loss=2.057]Use local code
+Use local code
+Epochs:  65%|██████▌   | 15/23 [2:22:33<3:38:11, 1636.46s/it, contrastive_loss=2.756,KLD=6.565,GAN_loss=1.302,rec_loss=292.047,batch_loss=0.167,domin_loss=2.053]Epochs:  70%|██████▉   | 16/23 [2:22:33<2:47:15, 1433.61s/it, contrastive_loss=2.756,KLD=6.565,GAN_loss=1.302,rec_loss=292.047,batch_loss=0.167,domin_loss=2.053]Use local code
+Use local code
+Epochs:  70%|██████▉   | 16/23 [3:05:25<2:47:15, 1433.61s/it, contrastive_loss=2.676,KLD=6.581,GAN_loss=1.221,rec_loss=290.715,batch_loss=0.163,domin_loss=2.051]Epochs:  74%|███████▍  | 17/23 [3:05:25<2:57:35, 1775.91s/it, contrastive_loss=2.676,KLD=6.581,GAN_loss=1.221,rec_loss=290.715,batch_loss=0.163,domin_loss=2.051]Use local code
+Use local code
+Epochs:  74%|███████▍  | 17/23 [3:21:43<2:57:35, 1775.91s/it, contrastive_loss=2.606,KLD=6.562,GAN_loss=1.121,rec_loss=289.604,batch_loss=0.169,domin_loss=2.050]Epochs:  78%|███████▊  | 18/23 [3:21:43<2:08:00, 1536.18s/it, contrastive_loss=2.606,KLD=6.562,GAN_loss=1.121,rec_loss=289.604,batch_loss=0.169,domin_loss=2.050]Use local code
+Use local code
+Epochs:  78%|███████▊  | 18/23 [4:27:34<2:08:00, 1536.18s/it, contrastive_loss=2.563,KLD=6.547,GAN_loss=1.015,rec_loss=288.862,batch_loss=0.164,domin_loss=2.053]Epochs:  83%|████████▎ | 19/23 [4:27:34<2:30:45, 2261.43s/it, contrastive_loss=2.563,KLD=6.547,GAN_loss=1.015,rec_loss=288.862,batch_loss=0.164,domin_loss=2.053]Use local code
+Use local code
+Epochs:  83%|████████▎ | 19/23 [5:14:55<2:30:45, 2261.43s/it, contrastive_loss=2.487,KLD=6.553,GAN_loss=0.937,rec_loss=288.133,batch_loss=0.162,domin_loss=2.046]Epochs:  87%|████████▋ | 20/23 [5:14:55<2:01:46, 2435.42s/it, contrastive_loss=2.487,KLD=6.553,GAN_loss=0.937,rec_loss=288.133,batch_loss=0.162,domin_loss=2.046]Use local code
+Use local code
+Epochs:  87%|████████▋ | 20/23 [5:24:33<2:01:46, 2435.42s/it, contrastive_loss=2.453,KLD=6.566,GAN_loss=0.876,rec_loss=287.419,batch_loss=0.161,domin_loss=2.047]Epochs:  91%|█████████▏| 21/23 [5:24:33<1:02:35, 1877.81s/it, contrastive_loss=2.453,KLD=6.566,GAN_loss=0.876,rec_loss=287.419,batch_loss=0.161,domin_loss=2.047]Use local code
+Use local code
+Epochs:  91%|█████████▏| 21/23 [6:02:58<1:02:35, 1877.81s/it, contrastive_loss=2.460,KLD=6.542,GAN_loss=0.789,rec_loss=287.102,batch_loss=0.157,domin_loss=2.053]Epochs:  96%|█████████▌| 22/23 [6:02:58<33:26, 2006.16s/it, contrastive_loss=2.460,KLD=6.542,GAN_loss=0.789,rec_loss=287.102,batch_loss=0.157,domin_loss=2.053]  Use local code
+Use local code
+Epochs:  96%|█████████▌| 22/23 [6:14:12<33:26, 2006.16s/it, contrastive_loss=2.627,KLD=6.606,GAN_loss=0.801,rec_loss=286.741,batch_loss=0.160,domin_loss=2.181]Epochs: 100%|██████████| 23/23 [6:14:12<00:00, 1606.16s/it, contrastive_loss=2.627,KLD=6.606,GAN_loss=0.801,rec_loss=286.741,batch_loss=0.160,domin_loss=2.181]Epochs: 100%|██████████| 23/23 [6:14:12<00:00, 976.17s/it, contrastive_loss=2.627,KLD=6.606,GAN_loss=0.801,rec_loss=286.741,batch_loss=0.160,domin_loss=2.181] 
+eval mode
+Use local code
+Use local code
+03:54:41 sccobra seed 1: 25270s
+2026-12-08 03:54:42,521 - scCobra - INFO - Raw dataset shape: (86522, 3000)
+2026-12-08 03:54:42,521 - scCobra - INFO - Raw dataset shape: (86522, 3000)
+2026-12-08 03:54:42,522 - scCobra - INFO - There are 26 batches under batch_name: batch
+2026-12-08 03:54:42,522 - scCobra - INFO - There are 26 batches under batch_name: batch
+2026-12-08 03:54:42,595 - scCobra - INFO - Preprocessing
+2026-12-08 03:54:42,595 - scCobra - INFO - Preprocessing
+2026-12-08 03:54:42,595 - scCobra - INFO - Filtering out MT genes
+2026-12-08 03:54:42,595 - scCobra - INFO - Filtering out MT genes
+2026-12-08 03:54:42,615 - scCobra - INFO - Filtering cells
+2026-12-08 03:54:42,615 - scCobra - INFO - Filtering cells
+2026-12-08 03:54:43,234 - scCobra - INFO - Filtering features
+2026-12-08 03:54:43,234 - scCobra - INFO - Filtering features
+2026-12-08 03:54:43,749 - scCobra - INFO - Normalizing total per cell
+2026-12-08 03:54:43,749 - scCobra - INFO - Normalizing total per cell
+2026-12-08 03:54:43,770 - scCobra - INFO - Log1p transforming
+2026-12-08 03:54:43,770 - scCobra - INFO - Log1p transforming
+2026-12-08 03:54:43,824 - scCobra - INFO - Finding variable features
+2026-12-08 03:54:43,824 - scCobra - INFO - Finding variable features
+2026-12-08 03:54:43,933 - scCobra - INFO - Batch specific maxabs scaling
+2026-12-08 03:54:43,933 - scCobra - INFO - Batch specific maxabs scaling
+2026-12-08 03:54:44,076 - scCobra - INFO - Processed dataset shape: (86522, 3000)
+2026-12-08 03:54:44,076 - scCobra - INFO - Processed dataset shape: (86522, 3000)
+There are 3000 gene in selected genes
+Epochs:   0%|          | 0/23 [00:00<?, ?it/s]Use local code
+Use local code
+Epochs:   0%|          | 0/23 [17:02<?, ?it/s, contrastive_loss=11.270,KLD=14.535,GAN_loss=42.598,rec_loss=1634.915,batch_loss=2.170,domin_loss=2.899]Epochs:   4%|▍         | 1/23 [17:02<6:14:49, 1022.26s/it, contrastive_loss=11.270,KLD=14.535,GAN_loss=42.598,rec_loss=1634.915,batch_loss=2.170,domin_loss=2.899]Use local code
+Use local code
+Epochs:   4%|▍         | 1/23 [1:05:26<6:14:49, 1022.26s/it, contrastive_loss=9.078,KLD=11.828,GAN_loss=20.733,rec_loss=920.754,batch_loss=0.613,domin_loss=2.544]Epochs:   9%|▊         | 2/23 [1:05:26<12:25:14, 2129.26s/it, contrastive_loss=9.078,KLD=11.828,GAN_loss=20.733,rec_loss=920.754,batch_loss=0.613,domin_loss=2.544]Use local code
+Use local code
+Epochs:   9%|▊         | 2/23 [1:46:19<12:25:14, 2129.26s/it, contrastive_loss=7.384,KLD=9.109,GAN_loss=12.210,rec_loss=645.212,batch_loss=0.320,domin_loss=2.437] Epochs:  13%|█▎        | 3/23 [1:46:19<12:38:59, 2276.97s/it, contrastive_loss=7.384,KLD=9.109,GAN_loss=12.210,rec_loss=645.212,batch_loss=0.320,domin_loss=2.437]Use local code
+Use local code
+Epochs:  13%|█▎        | 3/23 [2:18:08<12:38:59, 2276.97s/it, contrastive_loss=6.786,KLD=7.766,GAN_loss=7.954,rec_loss=506.628,batch_loss=0.271,domin_loss=2.369] Epochs:  17%|█▋        | 4/23 [2:18:08<11:15:06, 2131.95s/it, contrastive_loss=6.786,KLD=7.766,GAN_loss=7.954,rec_loss=506.628,batch_loss=0.271,domin_loss=2.369]Use local code
+Use local code
+Epochs:  17%|█▋        | 4/23 [2:58:17<11:15:06, 2131.95s/it, contrastive_loss=6.495,KLD=7.245,GAN_loss=5.629,rec_loss=429.603,batch_loss=0.244,domin_loss=2.390]Epochs:  22%|██▏       | 5/23 [2:58:17<11:09:33, 2231.89s/it, contrastive_loss=6.495,KLD=7.245,GAN_loss=5.629,rec_loss=429.603,batch_loss=0.244,domin_loss=2.390]Use local code
+Use local code
+Epochs:  22%|██▏       | 5/23 [3:10:50<11:09:33, 2231.89s/it, contrastive_loss=5.473,KLD=6.782,GAN_loss=4.225,rec_loss=382.360,batch_loss=0.228,domin_loss=2.292]Epochs:  26%|██▌       | 6/23 [3:10:50<8:09:52, 1728.95s/it, contrastive_loss=5.473,KLD=6.782,GAN_loss=4.225,rec_loss=382.360,batch_loss=0.228,domin_loss=2.292] Use local code
+Use local code
+Epochs:  26%|██▌       | 6/23 [3:34:32<8:09:52, 1728.95s/it, contrastive_loss=4.818,KLD=6.668,GAN_loss=3.340,rec_loss=353.403,batch_loss=0.217,domin_loss=2.260]Epochs:  30%|███       | 7/23 [3:34:32<7:14:19, 1628.73s/it, contrastive_loss=4.818,KLD=6.668,GAN_loss=3.340,rec_loss=353.403,batch_loss=0.217,domin_loss=2.260]Use local code
+Use local code
+Epochs:  30%|███       | 7/23 [3:35:31<7:14:19, 1628.73s/it, contrastive_loss=4.331,KLD=6.603,GAN_loss=2.664,rec_loss=334.434,batch_loss=0.201,domin_loss=2.227]Epochs:  35%|███▍      | 8/23 [3:35:31<4:42:12, 1128.84s/it, contrastive_loss=4.331,KLD=6.603,GAN_loss=2.664,rec_loss=334.434,batch_loss=0.201,domin_loss=2.227]Use local code
+Use local code
+Epochs:  35%|███▍      | 8/23 [3:36:29<4:42:12, 1128.84s/it, contrastive_loss=3.941,KLD=6.589,GAN_loss=2.144,rec_loss=321.474,batch_loss=0.196,domin_loss=2.207]Epochs:  39%|███▉      | 9/23 [3:36:29<3:05:17, 794.10s/it, contrastive_loss=3.941,KLD=6.589,GAN_loss=2.144,rec_loss=321.474,batch_loss=0.196,domin_loss=2.207] Use local code
+Use local code
+Epochs:  39%|███▉      | 9/23 [3:53:29<3:05:17, 794.10s/it, contrastive_loss=3.693,KLD=6.544,GAN_loss=1.753,rec_loss=312.789,batch_loss=0.185,domin_loss=2.184]Epochs:  43%|████▎     | 10/23 [3:53:29<3:07:09, 863.77s/it, contrastive_loss=3.693,KLD=6.544,GAN_loss=1.753,rec_loss=312.789,batch_loss=0.185,domin_loss=2.184]Use local code
+Use local code
+Epochs:  43%|████▎     | 10/23 [3:54:27<3:07:09, 863.77s/it, contrastive_loss=3.431,KLD=6.580,GAN_loss=1.477,rec_loss=306.313,batch_loss=0.183,domin_loss=2.156]Epochs:  48%|████▊     | 11/23 [3:54:27<2:03:27, 617.27s/it, contrastive_loss=3.431,KLD=6.580,GAN_loss=1.477,rec_loss=306.313,batch_loss=0.183,domin_loss=2.156]Use local code
+Use local code
+Epochs:  48%|████▊     | 11/23 [4:05:50<2:03:27, 617.27s/it, contrastive_loss=3.260,KLD=6.606,GAN_loss=1.269,rec_loss=301.699,batch_loss=0.179,domin_loss=2.141]Epochs:  52%|█████▏    | 12/23 [4:05:50<1:56:49, 637.26s/it, contrastive_loss=3.260,KLD=6.606,GAN_loss=1.269,rec_loss=301.699,batch_loss=0.179,domin_loss=2.141]Use local code
+Use local code
+Epochs:  52%|█████▏    | 12/23 [4:07:03<1:56:49, 637.26s/it, contrastive_loss=3.131,KLD=6.584,GAN_loss=1.128,rec_loss=298.305,batch_loss=0.173,domin_loss=2.126]Epochs:  57%|█████▋    | 13/23 [4:07:03<1:17:42, 466.28s/it, contrastive_loss=3.131,KLD=6.584,GAN_loss=1.128,rec_loss=298.305,batch_loss=0.173,domin_loss=2.126]Use local code
+Use local code
+Epochs:  57%|█████▋    | 13/23 [4:08:00<1:17:42, 466.28s/it, contrastive_loss=3.009,KLD=6.586,GAN_loss=1.046,rec_loss=295.514,batch_loss=0.171,domin_loss=2.114]Epochs:  61%|██████    | 14/23 [4:08:00<51:24, 342.75s/it, contrastive_loss=3.009,KLD=6.586,GAN_loss=1.046,rec_loss=295.514,batch_loss=0.171,domin_loss=2.114]  Use local code
+Use local code
+Epochs:  61%|██████    | 14/23 [4:09:54<51:24, 342.75s/it, contrastive_loss=2.915,KLD=6.581,GAN_loss=0.969,rec_loss=293.549,batch_loss=0.170,domin_loss=2.103]Epochs:  65%|██████▌   | 15/23 [4:09:54<36:29, 273.74s/it, contrastive_loss=2.915,KLD=6.581,GAN_loss=0.969,rec_loss=293.549,batch_loss=0.170,domin_loss=2.103]Use local code
+Use local code
+Epochs:  65%|██████▌   | 15/23 [4:43:41<36:29, 273.74s/it, contrastive_loss=2.836,KLD=6.604,GAN_loss=0.915,rec_loss=291.891,batch_loss=0.166,domin_loss=2.099]Epochs:  70%|██████▉   | 16/23 [4:43:41<1:33:30, 801.50s/it, contrastive_loss=2.836,KLD=6.604,GAN_loss=0.915,rec_loss=291.891,batch_loss=0.166,domin_loss=2.099]Use local code
+Use local code
+Epochs:  70%|██████▉   | 16/23 [4:44:44<1:33:30, 801.50s/it, contrastive_loss=2.948,KLD=6.688,GAN_loss=0.877,rec_loss=290.877,batch_loss=0.164,domin_loss=2.219]Epochs:  74%|███████▍  | 17/23 [4:44:44<57:55, 579.27s/it, contrastive_loss=2.948,KLD=6.688,GAN_loss=0.877,rec_loss=290.877,batch_loss=0.164,domin_loss=2.219]  Use local code
+Use local code
+Epochs:  74%|███████▍  | 17/23 [4:45:44<57:55, 579.27s/it, contrastive_loss=2.980,KLD=6.609,GAN_loss=0.823,rec_loss=289.720,batch_loss=0.165,domin_loss=2.164]Epochs:  78%|███████▊  | 18/23 [4:45:44<35:16, 423.21s/it, contrastive_loss=2.980,KLD=6.609,GAN_loss=0.823,rec_loss=289.720,batch_loss=0.165,domin_loss=2.164]Use local code
+Use local code
+Epochs:  78%|███████▊  | 18/23 [4:46:48<35:16, 423.21s/it, contrastive_loss=2.799,KLD=6.578,GAN_loss=0.764,rec_loss=288.674,batch_loss=0.159,domin_loss=2.102]Epochs:  83%|████████▎ | 19/23 [4:46:48<21:02, 315.59s/it, contrastive_loss=2.799,KLD=6.578,GAN_loss=0.764,rec_loss=288.674,batch_loss=0.159,domin_loss=2.102]Use local code
+Use local code
+Epochs:  83%|████████▎ | 19/23 [4:47:54<21:02, 315.59s/it, contrastive_loss=2.629,KLD=6.574,GAN_loss=0.719,rec_loss=287.960,batch_loss=0.162,domin_loss=2.074]Epochs:  87%|████████▋ | 20/23 [4:47:54<12:01, 240.65s/it, contrastive_loss=2.629,KLD=6.574,GAN_loss=0.719,rec_loss=287.960,batch_loss=0.162,domin_loss=2.074]Use local code
+Use local code
+Epochs:  87%|████████▋ | 20/23 [4:48:58<12:01, 240.65s/it, contrastive_loss=2.574,KLD=6.580,GAN_loss=0.657,rec_loss=287.373,batch_loss=0.155,domin_loss=2.067]Epochs:  91%|█████████▏| 21/23 [4:48:58<06:15, 187.65s/it, contrastive_loss=2.574,KLD=6.580,GAN_loss=0.657,rec_loss=287.373,batch_loss=0.155,domin_loss=2.067]Use local code
+Use local code
+Epochs:  91%|█████████▏| 21/23 [4:50:03<06:15, 187.65s/it, contrastive_loss=2.517,KLD=6.570,GAN_loss=0.617,rec_loss=286.930,batch_loss=0.156,domin_loss=2.065]Epochs:  96%|█████████▌| 22/23 [4:50:03<02:30, 150.72s/it, contrastive_loss=2.517,KLD=6.570,GAN_loss=0.617,rec_loss=286.930,batch_loss=0.156,domin_loss=2.065]Use local code
+Use local code
+Epochs:  96%|█████████▌| 22/23 [4:51:07<02:30, 150.72s/it, contrastive_loss=2.505,KLD=6.536,GAN_loss=0.575,rec_loss=286.555,batch_loss=0.158,domin_loss=2.058]Epochs: 100%|██████████| 23/23 [4:51:07<00:00, 124.68s/it, contrastive_loss=2.505,KLD=6.536,GAN_loss=0.575,rec_loss=286.555,batch_loss=0.158,domin_loss=2.058]Epochs: 100%|██████████| 23/23 [4:51:07<00:00, 759.46s/it, contrastive_loss=2.505,KLD=6.536,GAN_loss=0.575,rec_loss=286.555,batch_loss=0.158,domin_loss=2.058]
+eval mode
+Use local code
+Use local code
+08:46:19 sccobra seed 2: 17498s
+CPU_DONE

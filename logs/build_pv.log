@@ -1,0 +1,31 @@
+20:56:49 25 files, 51,668 shared genes, base (86522, 3000)
+20:56:49   Gaydosik_Fuschiotti_ClinicalCancerResearch_2019: 800 cells, 3 cell-type groups
+20:56:49   Tabib_Lafyatis_NatureCommunications_2021: 2,000 cells, 4 cell-type groups
+20:56:49   He_Guttman_JournalofAllergyandClinicalImmunology_2020: 1,600 cells, 3 cell-type groups
+20:56:50   Zou_Liu_DevelopmentalCell_2021: 1,800 cells, 1 cell-type groups
+20:56:50   Wiedemann_Andersen_CellReports_2023: 800 cells, 2 cell-type groups
+20:56:50   Alkon_Stingl_JournalofAllergyandClinicalImmunology_2022: 600 cells, 1 cell-type groups
+20:56:51   Dunlap_Rao_JCIInsight_2022: 2,757 cells, 6 cell-type groups
+20:56:51   Boothby_Rosenblum_Nature_2021: 600 cells, 1 cell-type groups
+20:56:51   Gao_Hu_CellDeathDisease_2021: 600 cells, 3 cell-type groups
+20:56:51   Hughes_Shalek_Immunity_2020: 600 cells, 1 cell-type groups
+20:56:51   Kim_Nagao_NatureMedicine_2020: 1,000 cells, 4 cell-type groups
+20:56:52   Liu_Landen_CellStemCell_2025: 600 cells, 3 cell-type groups
+20:56:52   Rindler_Brunner_MolecularCancer_2021: 800 cells, 2 cell-type groups
+20:56:52   Rojahn_Brunner_JournalofAllergyandClinicalImmunology_2020: 1,280 cells, 4 cell-type groups
+20:56:52   Theocharidis_Bhasin_NatureCommunications_2022: 600 cells, 2 cell-type groups
+20:56:52   Vorstandlechner_Mildner_NatureCommunications_2021: 600 cells, 1 cell-type groups
+20:56:53   Xu_Chen_Nature_2022: 1,000 cells, 3 cell-type groups
+20:56:53   Reynolds_Greenleaf_NatureGenetics_2023: 1,200 cells, 5 cell-type groups
+20:56:54   Reynolds_Haniffa_Science_2021: 1,000 cells, 5 cell-type groups
+20:56:54   Wang_Atwood_NatureCommunications_2020: 1,000 cells, 1 cell-type groups
+20:56:54   Takahashi_Lowry_JournalofInvestigativeDermatology_2020: 916 cells, 1 cell-type groups
+20:56:55   Belote_Torres_NatureCellBiology_2021: 2,830 cells, 2 cell-type groups
+20:56:55   Boldo_Lyko_CommunicationsBiology_2020: 1,000 cells, 4 cell-type groups
+20:56:56   Cheng_Cho_CellReports_2018: 1,800 cells, 2 cell-type groups
+20:56:57   Ji_Khavari_Cell_2020: 2,000 cells, 2 cell-type groups
+20:57:00 25 datasets scored; 2000 person-variable genes added -> 5000 genes
+20:57:13 Skin Explorer part: (71129, 5000)
+20:57:32 Gur part: (15393, 5000)
+20:57:33 HVG counts identical to base: True (abs diff 0)
+20:57:39 wrote /Users/laurabellon/bmde521_data/processed/combined_pv_gur.h5ad (86522, 5000)

@@ -52,7 +52,7 @@ def main():
     ci = pd.read_csv(T / "gur_person_ci.csv").set_index(["family", "probe"])
     diff = pd.read_csv(T / "gur_person_ci_diff.csv").set_index(["comparison", "probe"])
     kept = pd.concat([pd.read_csv(T / f)[["method", "gur_celltype_kept"]] for f in
-                      ("gur_external.csv", "gur_seeds_all.csv", "gur_v3.csv", "gur_v4.csv") if (T / f).exists()]) \
+                      ("gur_external.csv", "gur_seeds_all.csv", "gur_v3.csv", "gur_v4.csv", "gur_geneformer.csv") if (T / f).exists()]) \
         .drop_duplicates("method", keep="last")
     ps = pd.read_csv(T / "person_structure.csv")
     sim = pd.read_csv(T / "simulation_embedding.csv")

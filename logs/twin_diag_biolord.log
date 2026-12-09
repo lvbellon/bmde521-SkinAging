@@ -1,0 +1,101 @@
+Seed set to 0
+[34mINFO    [0m File                                                                   
+         [35m/Users/laurabellon/bmde521_data/models/biolord_gur/fold0_real_seed0/[0m[95mmod[0m
+         [95mel.pt[0m already downloaded                                               
+Seed set to 0
+16:01:32 biolord seed 0 fold 0 done
+Seed set to 0
+[34mINFO    [0m File                                                                   
+         [35m/Users/laurabellon/bmde521_data/models/biolord_gur/fold1_real_seed0/[0m[95mmod[0m
+         [95mel.pt[0m already downloaded                                               
+Seed set to 0
+16:01:36 biolord seed 0 fold 1 done
+Seed set to 0
+[34mINFO    [0m File                                                                   
+         [35m/Users/laurabellon/bmde521_data/models/biolord_gur/fold2_real_seed0/[0m[95mmod[0m
+         [95mel.pt[0m already downloaded                                               
+Seed set to 0
+16:01:39 biolord seed 0 fold 2 done
+Seed set to 0
+[34mINFO    [0m File                                                                   
+         [35m/Users/laurabellon/bmde521_data/models/biolord_gur/fold3_real_seed0/[0m[95mmod[0m
+         [95mel.pt[0m already downloaded                                               
+Seed set to 0
+16:01:42 biolord seed 0 fold 3 done
+Seed set to 0
+[34mINFO    [0m File                                                                   
+         [35m/Users/laurabellon/bmde521_data/models/biolord_gur/fold4_real_seed0/[0m[95mmod[0m
+         [95mel.pt[0m already downloaded                                               
+Seed set to 0
+16:01:45 biolord seed 0 fold 4 done
+Seed set to 1
+[34mINFO    [0m File                                                                   
+         [35m/Users/laurabellon/bmde521_data/models/biolord_gur/fold0_real_seed1/[0m[95mmod[0m
+         [95mel.pt[0m already downloaded                                               
+Seed set to 1
+16:01:48 biolord seed 1 fold 0 done
+Seed set to 1
+[34mINFO    [0m File                                                                   
+         [35m/Users/laurabellon/bmde521_data/models/biolord_gur/fold1_real_seed1/[0m[95mmod[0m
+         [95mel.pt[0m already downloaded                                               
+Seed set to 1
+16:01:51 biolord seed 1 fold 1 done
+Seed set to 1
+[34mINFO    [0m File                                                                   
+         [35m/Users/laurabellon/bmde521_data/models/biolord_gur/fold2_real_seed1/[0m[95mmod[0m
+         [95mel.pt[0m already downloaded                                               
+Seed set to 1
+16:01:54 biolord seed 1 fold 2 done
+Seed set to 1
+[34mINFO    [0m File                                                                   
+         [35m/Users/laurabellon/bmde521_data/models/biolord_gur/fold3_real_seed1/[0m[95mmod[0m
+         [95mel.pt[0m already downloaded                                               
+Seed set to 1
+16:01:57 biolord seed 1 fold 3 done
+Seed set to 1
+[34mINFO    [0m File                                                                   
+         [35m/Users/laurabellon/bmde521_data/models/biolord_gur/fold4_real_seed1/[0m[95mmod[0m
+         [95mel.pt[0m already downloaded                                               
+Seed set to 1
+16:02:00 biolord seed 1 fold 4 done
+Seed set to 2
+[34mINFO    [0m File                                                                   
+         [35m/Users/laurabellon/bmde521_data/models/biolord_gur/fold0_real_seed2/[0m[95mmod[0m
+         [95mel.pt[0m already downloaded                                               
+Seed set to 2
+16:02:03 biolord seed 2 fold 0 done
+Seed set to 2
+[34mINFO    [0m File                                                                   
+         [35m/Users/laurabellon/bmde521_data/models/biolord_gur/fold1_real_seed2/[0m[95mmod[0m
+         [95mel.pt[0m already downloaded                                               
+Seed set to 2
+16:02:06 biolord seed 2 fold 1 done
+Seed set to 2
+[34mINFO    [0m File                                                                   
+         [35m/Users/laurabellon/bmde521_data/models/biolord_gur/fold2_real_seed2/[0m[95mmod[0m
+         [95mel.pt[0m already downloaded                                               
+Seed set to 2
+16:02:09 biolord seed 2 fold 2 done
+Seed set to 2
+[34mINFO    [0m File                                                                   
+         [35m/Users/laurabellon/bmde521_data/models/biolord_gur/fold3_real_seed2/[0m[95mmod[0m
+         [95mel.pt[0m already downloaded                                               
+Seed set to 2
+16:02:12 biolord seed 2 fold 3 done
+Seed set to 2
+[34mINFO    [0m File                                                                   
+         [35m/Users/laurabellon/bmde521_data/models/biolord_gur/fold4_real_seed2/[0m[95mmod[0m
+         [95mel.pt[0m already downloaded                                               
+Seed set to 2
+16:02:15 biolord seed 2 fold 4 done
+                         0      1      2   mean    old  young+middle
+prediction observed                                                 
+linear     adjusted  0.016  0.012  0.010  0.013  0.024         0.006
+           raw       0.015  0.008  0.007  0.010  0.018         0.005
+nonlinear  adjusted  0.017  0.023  0.022  0.021  0.051         0.001
+           raw       0.016  0.017  0.020  0.018  0.043        -0.000
+      corr_step_0to1_vs_1to2  size_ratio_1to2_over_0to1
+seed                                                   
+0                     -0.007                      1.173
+1                      0.090                      1.091
+2                      0.149                      1.178

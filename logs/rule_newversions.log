@@ -1,0 +1,148 @@
+scib done
+                                  iLISI  KMeans ARI  KMeans NMI  Bio conservation  Batch correction
+Embedding                                                                                         
+unintegrated_pca_d10             0.055       0.371       0.679             0.662             0.350
+scvi                             0.074       0.466       0.746             0.701             0.474
+sccobra                          0.062       0.395       0.714             0.671             0.470
+scvi_age2m_la10_ad0              0.068       0.423       0.735             0.699             0.476
+scvi_age2m_la10_ad0_s1           0.069       0.424       0.734             0.693             0.483
+scvi_age2m_la10_ad0_s2           0.071       0.419       0.732             0.690             0.480
+scvi_age2m_la10_ad0_shuffled     0.069       0.422       0.730             0.697             0.476
+scvi_age2m_la10_ad0_shuffled_s1  0.068       0.388       0.695             0.678             0.481
+scvi_age2m_la10_ad0_shuffled_s2  0.071       0.420       0.724             0.687             0.482
+scvi_age3_la10_ad0               0.067       0.436       0.723             0.696             0.469
+scvi_age3_la10_ad0_s1            0.065       0.442       0.733             0.697             0.472
+scvi_age3_la10_ad0_s2            0.066       0.401       0.714             0.687             0.488
+scvi_age3_la10_ad0_shuffled      0.072       0.488       0.743             0.708             0.468
+scvi_age3_la10_ad0_shuffled_s1   0.066       0.324       0.665             0.657             0.487
+scvi_age3_la10_ad0_shuffled_s2   0.067       0.401       0.703             0.682             0.490
+scvi_age3b_la10_ad0              0.073       0.305       0.633             0.649             0.490
+scvi_age3b_la10_ad0_s1           0.068       0.404       0.713             0.688             0.483
+scvi_age3b_la10_ad0_s2           0.067       0.502       0.741             0.716             0.480
+scvi_age3b_la10_ad0_shuffled     0.074       0.392       0.714             0.683             0.482
+scvi_age3b_la10_ad0_shuffled_s1  0.069       0.427       0.732             0.696             0.488
+scvi_age3b_la10_ad0_shuffled_s2  0.069       0.420       0.731             0.690             0.479
+scvi_age4_la100_ad0              0.043       0.479       0.721             0.702             0.508
+scvi_age4_la10_ad0               0.064       0.427       0.729             0.686             0.478
+scvi_age4_la10_ad0_s1            0.068       0.420       0.730             0.681             0.495
+scvi_age4_la10_ad0_s2            0.066       0.412       0.721             0.685             0.482
+scvi_age4g_la10_ad0              0.066       0.424       0.733             0.696             0.473
+scvi_age4g_la10_ad0_s1           0.064       0.387       0.706             0.680             0.468
+scvi_age4g_la10_ad0_s2           0.066       0.393       0.726             0.680             0.487
+scvi_age_la0_ad0                 0.071       0.457       0.742             0.699             0.485
+scvi_age_la0_ad0_s1              0.071       0.455       0.736             0.701             0.487
+scvi_age_la0_ad0_s2              0.072       0.455       0.751             0.700             0.486
+wide-age test donors
+                                  wide_test_auc  wide_test_auc_shuffled
+unintegrated_pca_d10                     0.460                   0.507
+scvi                                     0.544                   0.520
+sccobra                                  0.485                   0.524
+scvi_age2m_la10_ad0                      0.507                   0.523
+scvi_age2m_la10_ad0_s1                   0.573                   0.512
+scvi_age2m_la10_ad0_s2                   0.537                   0.517
+scvi_age2m_la10_ad0_shuffled             0.537                   0.516
+scvi_age2m_la10_ad0_shuffled_s1          0.571                   0.513
+scvi_age2m_la10_ad0_shuffled_s2          0.594                   0.526
+scvi_age3_la10_ad0                       0.597                   0.512
+scvi_age3_la10_ad0_s1                    0.618                   0.507
+scvi_age3_la10_ad0_s2                    0.567                   0.510
+scvi_age3_la10_ad0_shuffled              0.631                   0.499
+scvi_age3_la10_ad0_shuffled_s1           0.569                   0.516
+scvi_age3_la10_ad0_shuffled_s2           0.573                   0.507
+scvi_age3b_la10_ad0                      0.629                   0.498
+scvi_age3b_la10_ad0_s1                   0.532                   0.515
+scvi_age3b_la10_ad0_s2                   0.569                   0.508
+scvi_age3b_la10_ad0_shuffled             0.592                   0.504
+scvi_age3b_la10_ad0_shuffled_s1          0.601                   0.526
+scvi_age3b_la10_ad0_shuffled_s2          0.609                   0.517
+scvi_age4_la100_ad0                      0.545                   0.510
+scvi_age4_la10_ad0                       0.563                   0.521
+scvi_age4_la10_ad0_s1                    0.629                   0.514
+scvi_age4_la10_ad0_s2                    0.562                   0.511
+scvi_age4g_la10_ad0                      0.534                   0.518
+scvi_age4g_la10_ad0_s1                   0.534                   0.520
+scvi_age4g_la10_ad0_s2                   0.529                   0.512
+scvi_age_la0_ad0                         0.520                   0.514
+scvi_age_la0_ad0_s1                      0.532                   0.515
+scvi_age_la0_ad0_s2                      0.569                   0.519
+
+                                  iLISI  KMeans ARI  KMeans NMI  Bio conservation  Batch correction  wide_test_auc  wide_test_auc_shuffled  gur_cell_auc  gur_donor_auc  gur_spearman  gur_spearman_p  gur_gur_mixing  gur_gur_celltype_kept  lambda_age  lambda_adv  shuffled  passes_rule
+Embedding                                                                                                                                                                                                                                                                                 
+unintegrated_pca_d10             0.055       0.371       0.679             0.662             0.350          0.460                   0.507         0.536          0.653         0.312           0.035           0.006                  1.000         NaN         NaN     False        False
+scvi                             0.074       0.466       0.746             0.701             0.474          0.544                   0.520         0.530          0.700         0.266           0.085           0.076                  0.905         NaN         NaN     False         True
+sccobra                          0.062       0.395       0.714             0.671             0.470          0.485                   0.524         0.558          0.680         0.299           0.055           0.070                  0.037         NaN         NaN     False        False
+scvi_age2m_la10_ad0              0.068       0.423       0.735             0.699             0.476          0.507                   0.523         0.590          0.800         0.420           0.010           0.091                  0.917        10.0         0.0     False        False
+scvi_age2m_la10_ad0_s1           0.069       0.424       0.734             0.693             0.483          0.573                   0.512         0.584          0.787         0.313           0.025           0.089                  0.876        10.0         0.0     False        False
+scvi_age2m_la10_ad0_s2           0.071       0.419       0.732             0.690             0.480          0.537                   0.517         0.623          0.840         0.321           0.025           0.079                  0.935        10.0         0.0     False        False
+scvi_age2m_la10_ad0_shuffled     0.069       0.422       0.730             0.697             0.476          0.537                   0.516         0.588          0.747         0.259           0.060           0.062                  0.841        10.0         0.0      True        False
+scvi_age2m_la10_ad0_shuffled_s1  0.068       0.388       0.695             0.678             0.481          0.571                   0.513         0.584          0.733         0.204           0.104           0.109                  0.884        10.0         0.0      True        False
+scvi_age2m_la10_ad0_shuffled_s2  0.071       0.420       0.724             0.687             0.482          0.594                   0.526         0.608          0.800         0.364           0.020           0.064                  0.841        10.0         0.0      True        False
+scvi_age3_la10_ad0               0.067       0.436       0.723             0.696             0.469          0.597                   0.512         0.599          0.853         0.443           0.005           0.080                  0.853        10.0         0.0     False        False
+scvi_age3_la10_ad0_s1            0.065       0.442       0.733             0.697             0.472          0.618                   0.507         0.641          0.813         0.453           0.005           0.081                  0.902        10.0         0.0     False         True
+scvi_age3_la10_ad0_s2            0.066       0.401       0.714             0.687             0.488          0.567                   0.510         0.628          0.827         0.407           0.005           0.099                  0.894        10.0         0.0     False        False
+scvi_age3_la10_ad0_shuffled      0.072       0.488       0.743             0.708             0.468          0.631                   0.499         0.536          0.680         0.339           0.035           0.073                  0.976        10.0         0.0      True         True
+scvi_age3_la10_ad0_shuffled_s1   0.066       0.324       0.665             0.657             0.487          0.569                   0.516         0.623          0.740         0.347           0.020           0.077                  0.790        10.0         0.0      True        False
+scvi_age3_la10_ad0_shuffled_s2   0.067       0.401       0.703             0.682             0.490          0.573                   0.507         0.611          0.787         0.283           0.050           0.101                  0.805        10.0         0.0      True        False
+scvi_age3b_la10_ad0              0.073       0.305       0.633             0.649             0.490          0.629                   0.498         0.619          0.887         0.459           0.005           0.095                  0.811        10.0         0.0     False        False
+scvi_age3b_la10_ad0_s1           0.068       0.404       0.713             0.688             0.483          0.532                   0.515         0.667          0.840         0.377           0.010           0.095                  0.843        10.0         0.0     False        False
+scvi_age3b_la10_ad0_s2           0.067       0.502       0.741             0.716             0.480          0.569                   0.508         0.645          0.807         0.382           0.010           0.095                  0.891        10.0         0.0     False         True
+scvi_age3b_la10_ad0_shuffled     0.074       0.392       0.714             0.683             0.482          0.592                   0.504         0.546          0.713         0.503           0.005           0.083                  0.883        10.0         0.0      True        False
+scvi_age3b_la10_ad0_shuffled_s1  0.069       0.427       0.732             0.696             0.488          0.601                   0.526         0.632          0.873         0.437           0.005           0.091                  0.838        10.0         0.0      True        False
+scvi_age3b_la10_ad0_shuffled_s2  0.069       0.420       0.731             0.690             0.479          0.609                   0.517         0.559          0.733         0.372           0.010           0.090                  0.854        10.0         0.0      True        False
+scvi_age4_la100_ad0              0.043       0.479       0.721             0.702             0.508          0.545                   0.510         0.591          0.693         0.263           0.065           0.113                  0.619         0.0         0.0     False        False
+scvi_age4_la10_ad0               0.064       0.427       0.729             0.686             0.478          0.563                   0.521         0.600          0.753         0.309           0.035           0.067                  0.861         0.0         0.0     False        False
+scvi_age4_la10_ad0_s1            0.068       0.420       0.730             0.681             0.495          0.629                   0.514         0.611          0.787         0.392           0.005           0.082                  0.864         0.0         0.0     False        False
+scvi_age4_la10_ad0_s2            0.066       0.412       0.721             0.685             0.482          0.562                   0.511         0.582          0.760         0.333           0.020           0.089                  0.882         0.0         0.0     False        False
+scvi_age4g_la10_ad0              0.066       0.424       0.733             0.696             0.473          0.534                   0.518         0.600          0.680         0.304           0.035           0.084                  0.849         0.0         0.0     False        False
+scvi_age4g_la10_ad0_s1           0.064       0.387       0.706             0.680             0.468          0.534                   0.520         0.631          0.740         0.266           0.070           0.078                  0.795         0.0         0.0     False        False
+scvi_age4g_la10_ad0_s2           0.066       0.393       0.726             0.680             0.487          0.529                   0.512         0.623          0.720         0.310           0.040           0.076                  0.712         0.0         0.0     False        False
+scvi_age_la0_ad0                 0.071       0.457       0.742             0.699             0.485          0.520                   0.514         0.622          0.807         0.354           0.015           0.103                  0.794         0.0         0.0     False         True
+scvi_age_la0_ad0_s1              0.071       0.455       0.736             0.701             0.487          0.532                   0.515         0.610          0.787         0.378           0.015           0.087                  0.832         0.0         0.0     False         True
+scvi_age_la0_ad0_s2              0.072       0.455       0.751             0.700             0.486          0.569                   0.519         0.610          0.793         0.305           0.040           0.097                  0.863         0.0         0.0     False         True
+
+Selection rule (largest lambda_age within 0.02 of base iLISI and KMeans ARI): scvi_age3b_la10_ad0_s2
+scvi_age2m_la10_ad0 {'kmeans_ari_robust': np.float64(0.442), 'kmeans_ari_robust_sd': np.float64(0.05), 'kmeans_nmi_robust': np.float64(0.735), 'celltype_knn_purity': np.float64(0.915), 'celltype_knn_purity_min': np.float64(0.645), 'worst_celltype': 'Plasma Cells'}
+scvi_age2m_la10_ad0_s1 {'kmeans_ari_robust': np.float64(0.43), 'kmeans_ari_robust_sd': np.float64(0.034), 'kmeans_nmi_robust': np.float64(0.733), 'celltype_knn_purity': np.float64(0.915), 'celltype_knn_purity_min': np.float64(0.631), 'worst_celltype': 'Plasma Cells'}
+scvi_age2m_la10_ad0_s2 {'kmeans_ari_robust': np.float64(0.426), 'kmeans_ari_robust_sd': np.float64(0.016), 'kmeans_nmi_robust': np.float64(0.736), 'celltype_knn_purity': np.float64(0.911), 'celltype_knn_purity_min': np.float64(0.605), 'worst_celltype': 'Plasma Cells'}
+scvi_age2m_la10_ad0_shuffled {'kmeans_ari_robust': np.float64(0.427), 'kmeans_ari_robust_sd': np.float64(0.033), 'kmeans_nmi_robust': np.float64(0.73), 'celltype_knn_purity': np.float64(0.916), 'celltype_knn_purity_min': np.float64(0.66), 'worst_celltype': 'Plasma Cells'}
+scvi_age2m_la10_ad0_shuffled_s1 {'kmeans_ari_robust': np.float64(0.418), 'kmeans_ari_robust_sd': np.float64(0.02), 'kmeans_nmi_robust': np.float64(0.718), 'celltype_knn_purity': np.float64(0.912), 'celltype_knn_purity_min': np.float64(0.61), 'worst_celltype': 'Plasma Cells'}
+scvi_age2m_la10_ad0_shuffled_s2 {'kmeans_ari_robust': np.float64(0.429), 'kmeans_ari_robust_sd': np.float64(0.035), 'kmeans_nmi_robust': np.float64(0.727), 'celltype_knn_purity': np.float64(0.906), 'celltype_knn_purity_min': np.float64(0.555), 'worst_celltype': 'Plasma Cells'}
+scvi_age3_la10_ad0 {'kmeans_ari_robust': np.float64(0.43), 'kmeans_ari_robust_sd': np.float64(0.031), 'kmeans_nmi_robust': np.float64(0.723), 'celltype_knn_purity': np.float64(0.911), 'celltype_knn_purity_min': np.float64(0.596), 'worst_celltype': 'Plasma Cells'}
+scvi_age3_la10_ad0_s1 {'kmeans_ari_robust': np.float64(0.448), 'kmeans_ari_robust_sd': np.float64(0.034), 'kmeans_nmi_robust': np.float64(0.739), 'celltype_knn_purity': np.float64(0.916), 'celltype_knn_purity_min': np.float64(0.605), 'worst_celltype': 'Plasma Cells'}
+scvi_age3_la10_ad0_s2 {'kmeans_ari_robust': np.float64(0.414), 'kmeans_ari_robust_sd': np.float64(0.033), 'kmeans_nmi_robust': np.float64(0.713), 'celltype_knn_purity': np.float64(0.913), 'celltype_knn_purity_min': np.float64(0.62), 'worst_celltype': 'Plasma Cells'}
+scvi_age3_la10_ad0_shuffled {'kmeans_ari_robust': np.float64(0.463), 'kmeans_ari_robust_sd': np.float64(0.02), 'kmeans_nmi_robust': np.float64(0.74), 'celltype_knn_purity': np.float64(0.91), 'celltype_knn_purity_min': np.float64(0.617), 'worst_celltype': 'Plasma Cells'}
+scvi_age3_la10_ad0_shuffled_s1 {'kmeans_ari_robust': np.float64(0.434), 'kmeans_ari_robust_sd': np.float64(0.038), 'kmeans_nmi_robust': np.float64(0.736), 'celltype_knn_purity': np.float64(0.912), 'celltype_knn_purity_min': np.float64(0.588), 'worst_celltype': 'Plasma Cells'}
+scvi_age3_la10_ad0_shuffled_s2 {'kmeans_ari_robust': np.float64(0.42), 'kmeans_ari_robust_sd': np.float64(0.032), 'kmeans_nmi_robust': np.float64(0.714), 'celltype_knn_purity': np.float64(0.909), 'celltype_knn_purity_min': np.float64(0.644), 'worst_celltype': 'Plasma Cells'}
+scvi_age3b_la10_ad0 {'kmeans_ari_robust': np.float64(0.399), 'kmeans_ari_robust_sd': np.float64(0.015), 'kmeans_nmi_robust': np.float64(0.697), 'celltype_knn_purity': np.float64(0.91), 'celltype_knn_purity_min': np.float64(0.635), 'worst_celltype': 'Plasma Cells'}
+scvi_age3b_la10_ad0_s1 {'kmeans_ari_robust': np.float64(0.425), 'kmeans_ari_robust_sd': np.float64(0.021), 'kmeans_nmi_robust': np.float64(0.729), 'celltype_knn_purity': np.float64(0.916), 'celltype_knn_purity_min': np.float64(0.592), 'worst_celltype': 'Plasma Cells'}
+scvi_age3b_la10_ad0_s2 {'kmeans_ari_robust': np.float64(0.391), 'kmeans_ari_robust_sd': np.float64(0.035), 'kmeans_nmi_robust': np.float64(0.708), 'celltype_knn_purity': np.float64(0.913), 'celltype_knn_purity_min': np.float64(0.592), 'worst_celltype': 'Plasma Cells'}
+scvi_age3b_la10_ad0_shuffled {'kmeans_ari_robust': np.float64(0.42), 'kmeans_ari_robust_sd': np.float64(0.026), 'kmeans_nmi_robust': np.float64(0.728), 'celltype_knn_purity': np.float64(0.914), 'celltype_knn_purity_min': np.float64(0.636), 'worst_celltype': 'Plasma Cells'}
+scvi_age3b_la10_ad0_shuffled_s1 {'kmeans_ari_robust': np.float64(0.413), 'kmeans_ari_robust_sd': np.float64(0.032), 'kmeans_nmi_robust': np.float64(0.724), 'celltype_knn_purity': np.float64(0.914), 'celltype_knn_purity_min': np.float64(0.606), 'worst_celltype': 'Plasma Cells'}
+scvi_age3b_la10_ad0_shuffled_s2 {'kmeans_ari_robust': np.float64(0.417), 'kmeans_ari_robust_sd': np.float64(0.025), 'kmeans_nmi_robust': np.float64(0.73), 'celltype_knn_purity': np.float64(0.913), 'celltype_knn_purity_min': np.float64(0.614), 'worst_celltype': 'Plasma Cells'}
+scvi_age4_la100_ad0 {'kmeans_ari_robust': np.float64(0.394), 'kmeans_ari_robust_sd': np.float64(0.027), 'kmeans_nmi_robust': np.float64(0.697), 'celltype_knn_purity': np.float64(0.895), 'celltype_knn_purity_min': np.float64(0.503), 'worst_celltype': 'Plasma Cells'}
+scvi_age4_la10_ad0 {'kmeans_ari_robust': np.float64(0.43), 'kmeans_ari_robust_sd': np.float64(0.038), 'kmeans_nmi_robust': np.float64(0.73), 'celltype_knn_purity': np.float64(0.914), 'celltype_knn_purity_min': np.float64(0.618), 'worst_celltype': 'Plasma Cells'}
+scvi_age4_la10_ad0_s1 {'kmeans_ari_robust': np.float64(0.405), 'kmeans_ari_robust_sd': np.float64(0.017), 'kmeans_nmi_robust': np.float64(0.72), 'celltype_knn_purity': np.float64(0.913), 'celltype_knn_purity_min': np.float64(0.611), 'worst_celltype': 'Plasma Cells'}
+scvi_age4_la10_ad0_s2 {'kmeans_ari_robust': np.float64(0.422), 'kmeans_ari_robust_sd': np.float64(0.036), 'kmeans_nmi_robust': np.float64(0.728), 'celltype_knn_purity': np.float64(0.912), 'celltype_knn_purity_min': np.float64(0.614), 'worst_celltype': 'Plasma Cells'}
+scvi_age4g_la10_ad0 {'kmeans_ari_robust': np.float64(0.442), 'kmeans_ari_robust_sd': np.float64(0.042), 'kmeans_nmi_robust': np.float64(0.736), 'celltype_knn_purity': np.float64(0.915), 'celltype_knn_purity_min': np.float64(0.614), 'worst_celltype': 'Plasma Cells'}
+scvi_age4g_la10_ad0_s1 {'kmeans_ari_robust': np.float64(0.457), 'kmeans_ari_robust_sd': np.float64(0.051), 'kmeans_nmi_robust': np.float64(0.74), 'celltype_knn_purity': np.float64(0.912), 'celltype_knn_purity_min': np.float64(0.573), 'worst_celltype': 'Plasma Cells'}
+scvi_age4g_la10_ad0_s2 {'kmeans_ari_robust': np.float64(0.432), 'kmeans_ari_robust_sd': np.float64(0.033), 'kmeans_nmi_robust': np.float64(0.739), 'celltype_knn_purity': np.float64(0.915), 'celltype_knn_purity_min': np.float64(0.601), 'worst_celltype': 'Plasma Cells'}
+scvi_age_la0_ad0 {'kmeans_ari_robust': np.float64(0.45), 'kmeans_ari_robust_sd': np.float64(0.015), 'kmeans_nmi_robust': np.float64(0.741), 'celltype_knn_purity': np.float64(0.917), 'celltype_knn_purity_min': np.float64(0.631), 'worst_celltype': 'Plasma Cells'}
+scvi_age_la0_ad0_s1 {'kmeans_ari_robust': np.float64(0.437), 'kmeans_ari_robust_sd': np.float64(0.033), 'kmeans_nmi_robust': np.float64(0.738), 'celltype_knn_purity': np.float64(0.92), 'celltype_knn_purity_min': np.float64(0.647), 'worst_celltype': 'Plasma Cells'}
+scvi_age_la0_ad0_s2 {'kmeans_ari_robust': np.float64(0.436), 'kmeans_ari_robust_sd': np.float64(0.025), 'kmeans_nmi_robust': np.float64(0.735), 'celltype_knn_purity': np.float64(0.922), 'celltype_knn_purity_min': np.float64(0.662), 'worst_celltype': 'Plasma Cells'}
+
+                              KMeans ARI        celltype_knn_purity        celltype_knn_purity_min         iLISI        kmeans_ari_robust        kmeans_nmi_robust       
+                                   mean     sd                mean     sd                    mean     sd   mean     sd              mean     sd              mean     sd
+setting                                                                                                                                                                 
+scvi_age2m_la10_ad0               0.422  0.003               0.914  0.003                   0.627  0.021  0.069  0.001             0.433  0.008             0.734  0.002
+scvi_age2m_la10_ad0_shuffled      0.410  0.019               0.912  0.005                   0.608  0.052  0.069  0.001             0.425  0.006             0.725  0.006
+scvi_age3_la10_ad0                0.426  0.022               0.913  0.003                   0.607  0.012  0.066  0.001             0.431  0.017             0.725  0.013
+scvi_age3_la10_ad0_shuffled       0.404  0.083               0.910  0.001                   0.616  0.028  0.068  0.003             0.439  0.022             0.730  0.014
+scvi_age3b_la10_ad0               0.404  0.098               0.913  0.003                   0.606  0.025  0.070  0.003             0.405  0.018             0.712  0.016
+scvi_age3b_la10_ad0_shuffled      0.413  0.018               0.914  0.001                   0.619  0.016  0.070  0.003             0.417  0.003             0.727  0.003
+scvi_age4_la100_ad0               0.479    NaN               0.895    NaN                   0.503    NaN  0.043    NaN             0.394    NaN             0.697    NaN
+scvi_age4_la10_ad0                0.420  0.007               0.913  0.001                   0.614  0.004  0.066  0.002             0.419  0.013             0.726  0.005
+scvi_age4g_la10_ad0               0.401  0.020               0.914  0.002                   0.596  0.021  0.065  0.001             0.444  0.013             0.738  0.002
+scvi_age_la0_ad0                  0.456  0.001               0.920  0.003                   0.647  0.015  0.071  0.001             0.441  0.007             0.738  0.003
+
+Rule with robust KMeans ARI: passes = {'scvi_age2m_la10_ad0': True, 'scvi_age2m_la10_ad0_shuffled': True, 'scvi_age3_la10_ad0': True, 'scvi_age3_la10_ad0_shuffled': True, 'scvi_age3b_la10_ad0': False, 'scvi_age3b_la10_ad0_shuffled': False, 'scvi_age4_la100_ad0': False, 'scvi_age4_la10_ad0': False, 'scvi_age4g_la10_ad0': True, 'scvi_age_la0_ad0': True}
+Selected: scvi_age2m_la10_ad0

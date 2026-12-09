@@ -1,0 +1,135 @@
+    method  cell_auc  donor_auc  cell_auc_shuffled  spearman  spearman_null_mean  spearman_p  gur_mixing  gur_celltype_kept
+scvi_seed0     0.562       0.78              0.496     0.379              -0.022       0.015       0.086              0.813
+scvi_seed1 0.617 0.753 0.496 0.379 -0.027 0.01 0.106 0.896
+scvi_seed2 0.611 0.807 0.506 0.388 -0.029 0.01 0.09 0.821
+scvi_seed3 0.584 0.753 0.495 0.335 -0.028 0.02 0.1 0.878
+scvi_seed4 0.577 0.76 0.512 0.296 -0.023 0.04 0.083 0.887
+scvi_seed5 0.609 0.82 0.509 0.347 -0.016 0.015 0.088 0.856
+scvi_seed6 0.603 0.833 0.51 0.319 -0.025 0.03 0.083 0.791
+scvi_seed7 0.639 0.833 0.518 0.386 -0.023 0.01 0.096 0.795
+scvi_seed8 0.624 0.833 0.515 0.38 -0.032 0.01 0.095 0.855
+scvi_seed9 0.639 0.84 0.506 0.458 -0.016 0.005 0.095 0.919
+scvi_age2_la10_ad0 0.62 0.833 0.527 0.45 -0.027 0.005 0.092 0.861
+scvi_age2_la10_ad0_s1 0.619 0.753 0.502 0.293 -0.026 0.045 0.092 0.775
+scvi_age2_la10_ad0_s2 0.62 0.86 0.509 0.372 -0.015 0.015 0.089 0.904
+scvi_age2_la10_ad0_s3 0.635 0.8 0.493 0.375 -0.027 0.015 0.079 0.849
+scvi_age2_la10_ad0_s4 0.639 0.873 0.52 0.438 -0.032 0.01 0.088 0.844
+scvi_age2_la10_ad0_s5 0.632 0.853 0.513 0.428 -0.018 0.01 0.085 0.848
+scvi_age2_la10_ad0_s6 0.656 0.807 0.509 0.365 -0.027 0.01 0.1 0.858
+scvi_age2_la10_ad0_s7 0.613 0.853 0.523 0.337 -0.023 0.02 0.093 0.834
+scvi_age2_la10_ad0_s8 0.643 0.807 0.509 0.284 -0.031 0.04 0.099 0.901
+scvi_age2_la10_ad0_s9 0.609 0.84 0.502 0.354 -0.029 0.015 0.096 0.846
+scvi_age2_la10_ad0_shuffled 0.569 0.687 0.504 0.299 -0.022 0.04 0.087 0.829
+scvi_age2_la10_ad0_shuffled_s1 0.61 0.727 0.485 0.155 -0.031 0.159 0.096 0.883
+scvi_age2_la10_ad0_shuffled_s2 0.536 0.633 0.514 0.291 -0.01 0.055 0.094 0.856
+scvi_age_la0_ad0 0.622 0.807 0.493 0.354 -0.028 0.015 0.103 0.794
+scvi_age_la0_ad0_s1 0.61 0.787 0.493 0.378 -0.021 0.015 0.087 0.832
+scvi_age_la0_ad0_s2 0.61 0.793 0.513 0.305 -0.027 0.04 0.097 0.863
+harmony_d10 0.537 0.66 0.518 0.335 -0.02 0.025 0.175 0.909
+harmony_d10_s0 0.537 0.66 0.518 0.335 -0.02 0.025 0.175 0.909
+harmony_d10_s1 0.537 0.673 0.516 0.342 -0.022 0.015 0.179 0.89
+harmony_d10_s2 0.537 0.667 0.521 0.341 -0.021 0.015 0.18 0.903
+sccobra 0.558 0.68 0.526 0.299 -0.011 0.055 0.07 0.037
+sccobra_s0 0.558 0.68 0.526 0.299 -0.011 0.055 0.07 0.037
+sccobra_s1 0.525 0.573 0.529 0.233 -0.023 0.075 0.069 0.055
+
+                         method  cell_auc  donor_auc  cell_auc_shuffled  spearman  spearman_null_mean  spearman_p  gur_mixing  gur_celltype_kept
+                    scvi_seed0     0.562      0.780              0.496     0.379              -0.022       0.015       0.086              0.813
+                    scvi_seed1     0.617      0.753              0.496     0.379              -0.027       0.010       0.106              0.896
+                    scvi_seed2     0.611      0.807              0.506     0.388              -0.029       0.010       0.090              0.821
+                    scvi_seed3     0.584      0.753              0.495     0.335              -0.028       0.020       0.100              0.878
+                    scvi_seed4     0.577      0.760              0.512     0.296              -0.023       0.040       0.083              0.887
+                    scvi_seed5     0.609      0.820              0.509     0.347              -0.016       0.015       0.088              0.856
+                    scvi_seed6     0.603      0.833              0.510     0.319              -0.025       0.030       0.083              0.791
+                    scvi_seed7     0.639      0.833              0.518     0.386              -0.023       0.010       0.096              0.795
+                    scvi_seed8     0.624      0.833              0.515     0.380              -0.032       0.010       0.095              0.855
+                    scvi_seed9     0.639      0.840              0.506     0.458              -0.016       0.005       0.095              0.919
+            scvi_age2_la10_ad0     0.620      0.833              0.527     0.450              -0.027       0.005       0.092              0.861
+         scvi_age2_la10_ad0_s1     0.619      0.753              0.502     0.293              -0.026       0.045       0.092              0.775
+         scvi_age2_la10_ad0_s2     0.620      0.860              0.509     0.372              -0.015       0.015       0.089              0.904
+         scvi_age2_la10_ad0_s3     0.635      0.800              0.493     0.375              -0.027       0.015       0.079              0.849
+         scvi_age2_la10_ad0_s4     0.639      0.873              0.520     0.438              -0.032       0.010       0.088              0.844
+         scvi_age2_la10_ad0_s5     0.632      0.853              0.513     0.428              -0.018       0.010       0.085              0.848
+         scvi_age2_la10_ad0_s6     0.656      0.807              0.509     0.365              -0.027       0.010       0.100              0.858
+         scvi_age2_la10_ad0_s7     0.613      0.853              0.523     0.337              -0.023       0.020       0.093              0.834
+         scvi_age2_la10_ad0_s8     0.643      0.807              0.509     0.284              -0.031       0.040       0.099              0.901
+         scvi_age2_la10_ad0_s9     0.609      0.840              0.502     0.354              -0.029       0.015       0.096              0.846
+   scvi_age2_la10_ad0_shuffled     0.569      0.687              0.504     0.299              -0.022       0.040       0.087              0.829
+scvi_age2_la10_ad0_shuffled_s1     0.610      0.727              0.485     0.155              -0.031       0.159       0.096              0.883
+scvi_age2_la10_ad0_shuffled_s2     0.536      0.633              0.514     0.291              -0.010       0.055       0.094              0.856
+              scvi_age_la0_ad0     0.622      0.807              0.493     0.354              -0.028       0.015       0.103              0.794
+           scvi_age_la0_ad0_s1     0.610      0.787              0.493     0.378              -0.021       0.015       0.087              0.832
+           scvi_age_la0_ad0_s2     0.610      0.793              0.513     0.305              -0.027       0.040       0.097              0.863
+                   harmony_d10     0.537      0.660              0.518     0.335              -0.020       0.025       0.175              0.909
+                harmony_d10_s0     0.537      0.660              0.518     0.335              -0.020       0.025       0.175              0.909
+                harmony_d10_s1     0.537      0.673              0.516     0.342              -0.022       0.015       0.179              0.890
+                harmony_d10_s2     0.537      0.667              0.521     0.341              -0.021       0.015       0.180              0.903
+                       sccobra     0.558      0.680              0.526     0.299              -0.011       0.055       0.070              0.037
+                    sccobra_s0     0.558      0.680              0.526     0.299              -0.011       0.055       0.070              0.037
+                    sccobra_s1     0.525      0.573              0.529     0.233              -0.023       0.075       0.069              0.055
+08:58:52 {"method": "scvi_seed0", "probe": "linear", "wide_test_auc": 0.576, "wide_test_auc_shuffled": 0.616, "gur_cell_auc": 0.562, "gur_donor_auc": 0.78, "gur_cell_auc_shuffled": 0.492, "gur_spearman_cv": 0.413, "gur_spearman_null_mean": -0.0, "gur_spearman_p": 0.032, "seconds": 3}
+08:59:15 {"method": "scvi_seed0", "probe": "knn", "wide_test_auc": 0.571, "wide_test_auc_shuffled": 0.605, "gur_cell_auc": 0.585, "gur_donor_auc": 0.853, "gur_cell_auc_shuffled": 0.474, "gur_spearman_cv": 0.521, "gur_spearman_null_mean": -0.018, "gur_spearman_p": 0.032, "seconds": 23}
+08:59:18 {"method": "scvi_seed1", "probe": "linear", "wide_test_auc": 0.596, "wide_test_auc_shuffled": 0.623, "gur_cell_auc": 0.617, "gur_donor_auc": 0.753, "gur_cell_auc_shuffled": 0.494, "gur_spearman_cv": 0.394, "gur_spearman_null_mean": -0.002, "gur_spearman_p": 0.032, "seconds": 3}
+08:59:41 {"method": "scvi_seed1", "probe": "knn", "wide_test_auc": 0.586, "wide_test_auc_shuffled": 0.616, "gur_cell_auc": 0.653, "gur_donor_auc": 0.913, "gur_cell_auc_shuffled": 0.49, "gur_spearman_cv": 0.521, "gur_spearman_null_mean": -0.021, "gur_spearman_p": 0.032, "seconds": 23}
+08:59:43 {"method": "scvi_seed2", "probe": "linear", "wide_test_auc": 0.607, "wide_test_auc_shuffled": 0.617, "gur_cell_auc": 0.611, "gur_donor_auc": 0.807, "gur_cell_auc_shuffled": 0.496, "gur_spearman_cv": 0.408, "gur_spearman_null_mean": -0.019, "gur_spearman_p": 0.032, "seconds": 3}
+09:00:06 {"method": "scvi_seed2", "probe": "knn", "wide_test_auc": 0.58, "wide_test_auc_shuffled": 0.613, "gur_cell_auc": 0.622, "gur_donor_auc": 0.9, "gur_cell_auc_shuffled": 0.485, "gur_spearman_cv": 0.485, "gur_spearman_null_mean": -0.038, "gur_spearman_p": 0.032, "seconds": 23}
+09:00:09 {"method": "scvi_seed3", "probe": "linear", "wide_test_auc": 0.585, "wide_test_auc_shuffled": 0.62, "gur_cell_auc": 0.584, "gur_donor_auc": 0.753, "gur_cell_auc_shuffled": 0.491, "gur_spearman_cv": 0.4, "gur_spearman_null_mean": 0.012, "gur_spearman_p": 0.032, "seconds": 3}
+09:00:31 {"method": "scvi_seed3", "probe": "knn", "wide_test_auc": 0.576, "wide_test_auc_shuffled": 0.604, "gur_cell_auc": 0.619, "gur_donor_auc": 0.9, "gur_cell_auc_shuffled": 0.471, "gur_spearman_cv": 0.563, "gur_spearman_null_mean": -0.013, "gur_spearman_p": 0.032, "seconds": 22}
+09:00:34 {"method": "scvi_seed4", "probe": "linear", "wide_test_auc": 0.582, "wide_test_auc_shuffled": 0.62, "gur_cell_auc": 0.577, "gur_donor_auc": 0.76, "gur_cell_auc_shuffled": 0.529, "gur_spearman_cv": 0.374, "gur_spearman_null_mean": 0.003, "gur_spearman_p": 0.032, "seconds": 3}
+09:00:58 {"method": "scvi_seed4", "probe": "knn", "wide_test_auc": 0.589, "wide_test_auc_shuffled": 0.591, "gur_cell_auc": 0.613, "gur_donor_auc": 0.92, "gur_cell_auc_shuffled": 0.496, "gur_spearman_cv": 0.554, "gur_spearman_null_mean": -0.004, "gur_spearman_p": 0.032, "seconds": 24}
+09:01:01 {"method": "scvi_seed5", "probe": "linear", "wide_test_auc": 0.55, "wide_test_auc_shuffled": 0.629, "gur_cell_auc": 0.609, "gur_donor_auc": 0.82, "gur_cell_auc_shuffled": 0.498, "gur_spearman_cv": 0.411, "gur_spearman_null_mean": 0.007, "gur_spearman_p": 0.032, "seconds": 3}
+09:01:24 {"method": "scvi_seed5", "probe": "knn", "wide_test_auc": 0.587, "wide_test_auc_shuffled": 0.622, "gur_cell_auc": 0.639, "gur_donor_auc": 0.973, "gur_cell_auc_shuffled": 0.49, "gur_spearman_cv": 0.594, "gur_spearman_null_mean": 0.005, "gur_spearman_p": 0.032, "seconds": 23}
+09:01:27 {"method": "scvi_seed6", "probe": "linear", "wide_test_auc": 0.524, "wide_test_auc_shuffled": 0.608, "gur_cell_auc": 0.603, "gur_donor_auc": 0.833, "gur_cell_auc_shuffled": 0.512, "gur_spearman_cv": 0.367, "gur_spearman_null_mean": -0.018, "gur_spearman_p": 0.032, "seconds": 3}
+09:01:49 {"method": "scvi_seed6", "probe": "knn", "wide_test_auc": 0.568, "wide_test_auc_shuffled": 0.6, "gur_cell_auc": 0.617, "gur_donor_auc": 0.907, "gur_cell_auc_shuffled": 0.492, "gur_spearman_cv": 0.405, "gur_spearman_null_mean": -0.017, "gur_spearman_p": 0.032, "seconds": 22}
+09:01:52 {"method": "scvi_seed7", "probe": "linear", "wide_test_auc": 0.497, "wide_test_auc_shuffled": 0.616, "gur_cell_auc": 0.639, "gur_donor_auc": 0.833, "gur_cell_auc_shuffled": 0.51, "gur_spearman_cv": 0.419, "gur_spearman_null_mean": 0.008, "gur_spearman_p": 0.032, "seconds": 3}
+09:02:14 {"method": "scvi_seed7", "probe": "knn", "wide_test_auc": 0.56, "wide_test_auc_shuffled": 0.61, "gur_cell_auc": 0.646, "gur_donor_auc": 0.947, "gur_cell_auc_shuffled": 0.478, "gur_spearman_cv": 0.522, "gur_spearman_null_mean": -0.02, "gur_spearman_p": 0.032, "seconds": 22}
+09:02:17 {"method": "scvi_seed8", "probe": "linear", "wide_test_auc": 0.584, "wide_test_auc_shuffled": 0.619, "gur_cell_auc": 0.624, "gur_donor_auc": 0.833, "gur_cell_auc_shuffled": 0.502, "gur_spearman_cv": 0.396, "gur_spearman_null_mean": -0.012, "gur_spearman_p": 0.032, "seconds": 3}
+09:02:40 {"method": "scvi_seed8", "probe": "knn", "wide_test_auc": 0.591, "wide_test_auc_shuffled": 0.613, "gur_cell_auc": 0.639, "gur_donor_auc": 0.947, "gur_cell_auc_shuffled": 0.499, "gur_spearman_cv": 0.573, "gur_spearman_null_mean": -0.037, "gur_spearman_p": 0.032, "seconds": 23}
+09:02:43 {"method": "scvi_seed9", "probe": "linear", "wide_test_auc": 0.584, "wide_test_auc_shuffled": 0.622, "gur_cell_auc": 0.639, "gur_donor_auc": 0.84, "gur_cell_auc_shuffled": 0.498, "gur_spearman_cv": 0.486, "gur_spearman_null_mean": 0.004, "gur_spearman_p": 0.032, "seconds": 3}
+09:03:05 {"method": "scvi_seed9", "probe": "knn", "wide_test_auc": 0.582, "wide_test_auc_shuffled": 0.616, "gur_cell_auc": 0.653, "gur_donor_auc": 0.967, "gur_cell_auc_shuffled": 0.483, "gur_spearman_cv": 0.582, "gur_spearman_null_mean": -0.004, "gur_spearman_p": 0.032, "seconds": 22}
+09:03:08 {"method": "scvi_age2_la10_ad0", "probe": "linear", "wide_test_auc": 0.562, "wide_test_auc_shuffled": 0.625, "gur_cell_auc": 0.62, "gur_donor_auc": 0.833, "gur_cell_auc_shuffled": 0.51, "gur_spearman_cv": 0.44, "gur_spearman_null_mean": -0.02, "gur_spearman_p": 0.032, "seconds": 3}
+09:03:31 {"method": "scvi_age2_la10_ad0", "probe": "knn", "wide_test_auc": 0.578, "wide_test_auc_shuffled": 0.614, "gur_cell_auc": 0.628, "gur_donor_auc": 0.953, "gur_cell_auc_shuffled": 0.479, "gur_spearman_cv": 0.56, "gur_spearman_null_mean": -0.037, "gur_spearman_p": 0.032, "seconds": 23}
+09:03:34 {"method": "scvi_age2_la10_ad0_s1", "probe": "linear", "wide_test_auc": 0.59, "wide_test_auc_shuffled": 0.612, "gur_cell_auc": 0.619, "gur_donor_auc": 0.753, "gur_cell_auc_shuffled": 0.483, "gur_spearman_cv": 0.311, "gur_spearman_null_mean": -0.015, "gur_spearman_p": 0.032, "seconds": 3}
+09:03:58 {"method": "scvi_age2_la10_ad0_s1", "probe": "knn", "wide_test_auc": 0.625, "wide_test_auc_shuffled": 0.602, "gur_cell_auc": 0.642, "gur_donor_auc": 0.933, "gur_cell_auc_shuffled": 0.489, "gur_spearman_cv": 0.508, "gur_spearman_null_mean": -0.028, "gur_spearman_p": 0.032, "seconds": 24}
+09:04:00 {"method": "scvi_age2_la10_ad0_s2", "probe": "linear", "wide_test_auc": 0.596, "wide_test_auc_shuffled": 0.616, "gur_cell_auc": 0.62, "gur_donor_auc": 0.86, "gur_cell_auc_shuffled": 0.47, "gur_spearman_cv": 0.414, "gur_spearman_null_mean": -0.011, "gur_spearman_p": 0.032, "seconds": 3}
+09:04:23 {"method": "scvi_age2_la10_ad0_s2", "probe": "knn", "wide_test_auc": 0.606, "wide_test_auc_shuffled": 0.612, "gur_cell_auc": 0.646, "gur_donor_auc": 0.967, "gur_cell_auc_shuffled": 0.474, "gur_spearman_cv": 0.54, "gur_spearman_null_mean": 0.0, "gur_spearman_p": 0.032, "seconds": 23}
+09:04:26 {"method": "scvi_age2_la10_ad0_s3", "probe": "linear", "wide_test_auc": 0.548, "wide_test_auc_shuffled": 0.619, "gur_cell_auc": 0.635, "gur_donor_auc": 0.8, "gur_cell_auc_shuffled": 0.489, "gur_spearman_cv": 0.406, "gur_spearman_null_mean": 0.027, "gur_spearman_p": 0.032, "seconds": 3}
+09:04:52 {"method": "scvi_age2_la10_ad0_s3", "probe": "knn", "wide_test_auc": 0.589, "wide_test_auc_shuffled": 0.609, "gur_cell_auc": 0.641, "gur_donor_auc": 0.913, "gur_cell_auc_shuffled": 0.479, "gur_spearman_cv": 0.546, "gur_spearman_null_mean": 0.003, "gur_spearman_p": 0.032, "seconds": 26}
+09:04:56 {"method": "scvi_age2_la10_ad0_s4", "probe": "linear", "wide_test_auc": 0.57, "wide_test_auc_shuffled": 0.622, "gur_cell_auc": 0.639, "gur_donor_auc": 0.873, "gur_cell_auc_shuffled": 0.512, "gur_spearman_cv": 0.465, "gur_spearman_null_mean": -0.001, "gur_spearman_p": 0.032, "seconds": 4}
+09:05:20 {"method": "scvi_age2_la10_ad0_s4", "probe": "knn", "wide_test_auc": 0.591, "wide_test_auc_shuffled": 0.604, "gur_cell_auc": 0.643, "gur_donor_auc": 0.98, "gur_cell_auc_shuffled": 0.504, "gur_spearman_cv": 0.587, "gur_spearman_null_mean": -0.028, "gur_spearman_p": 0.032, "seconds": 25}
+09:05:23 {"method": "scvi_age2_la10_ad0_s5", "probe": "linear", "wide_test_auc": 0.588, "wide_test_auc_shuffled": 0.613, "gur_cell_auc": 0.632, "gur_donor_auc": 0.853, "gur_cell_auc_shuffled": 0.535, "gur_spearman_cv": 0.45, "gur_spearman_null_mean": 0.017, "gur_spearman_p": 0.032, "seconds": 3}
+09:05:48 {"method": "scvi_age2_la10_ad0_s5", "probe": "knn", "wide_test_auc": 0.622, "wide_test_auc_shuffled": 0.599, "gur_cell_auc": 0.651, "gur_donor_auc": 0.987, "gur_cell_auc_shuffled": 0.509, "gur_spearman_cv": 0.644, "gur_spearman_null_mean": 0.004, "gur_spearman_p": 0.032, "seconds": 25}
+09:05:52 {"method": "scvi_age2_la10_ad0_s6", "probe": "linear", "wide_test_auc": 0.634, "wide_test_auc_shuffled": 0.598, "gur_cell_auc": 0.656, "gur_donor_auc": 0.807, "gur_cell_auc_shuffled": 0.499, "gur_spearman_cv": 0.391, "gur_spearman_null_mean": -0.021, "gur_spearman_p": 0.032, "seconds": 3}
+09:06:14 {"method": "scvi_age2_la10_ad0_s6", "probe": "knn", "wide_test_auc": 0.631, "wide_test_auc_shuffled": 0.59, "gur_cell_auc": 0.659, "gur_donor_auc": 0.907, "gur_cell_auc_shuffled": 0.479, "gur_spearman_cv": 0.513, "gur_spearman_null_mean": -0.037, "gur_spearman_p": 0.032, "seconds": 23}
+09:06:17 {"method": "scvi_age2_la10_ad0_s7", "probe": "linear", "wide_test_auc": 0.573, "wide_test_auc_shuffled": 0.609, "gur_cell_auc": 0.613, "gur_donor_auc": 0.853, "gur_cell_auc_shuffled": 0.52, "gur_spearman_cv": 0.391, "gur_spearman_null_mean": -0.018, "gur_spearman_p": 0.032, "seconds": 3}
+09:06:40 {"method": "scvi_age2_la10_ad0_s7", "probe": "knn", "wide_test_auc": 0.615, "wide_test_auc_shuffled": 0.599, "gur_cell_auc": 0.64, "gur_donor_auc": 0.953, "gur_cell_auc_shuffled": 0.498, "gur_spearman_cv": 0.568, "gur_spearman_null_mean": -0.02, "gur_spearman_p": 0.032, "seconds": 23}
+09:06:43 {"method": "scvi_age2_la10_ad0_s8", "probe": "linear", "wide_test_auc": 0.592, "wide_test_auc_shuffled": 0.617, "gur_cell_auc": 0.643, "gur_donor_auc": 0.807, "gur_cell_auc_shuffled": 0.518, "gur_spearman_cv": 0.317, "gur_spearman_null_mean": -0.026, "gur_spearman_p": 0.032, "seconds": 3}
+09:07:05 {"method": "scvi_age2_la10_ad0_s8", "probe": "knn", "wide_test_auc": 0.608, "wide_test_auc_shuffled": 0.598, "gur_cell_auc": 0.64, "gur_donor_auc": 0.887, "gur_cell_auc_shuffled": 0.484, "gur_spearman_cv": 0.46, "gur_spearman_null_mean": -0.04, "gur_spearman_p": 0.032, "seconds": 22}
+09:07:08 {"method": "scvi_age2_la10_ad0_s9", "probe": "linear", "wide_test_auc": 0.557, "wide_test_auc_shuffled": 0.609, "gur_cell_auc": 0.609, "gur_donor_auc": 0.84, "gur_cell_auc_shuffled": 0.508, "gur_spearman_cv": 0.392, "gur_spearman_null_mean": -0.012, "gur_spearman_p": 0.032, "seconds": 3}
+09:07:32 {"method": "scvi_age2_la10_ad0_s9", "probe": "knn", "wide_test_auc": 0.611, "wide_test_auc_shuffled": 0.585, "gur_cell_auc": 0.626, "gur_donor_auc": 0.92, "gur_cell_auc_shuffled": 0.485, "gur_spearman_cv": 0.529, "gur_spearman_null_mean": -0.031, "gur_spearman_p": 0.032, "seconds": 24}
+09:07:35 {"method": "scvi_age2_la10_ad0_shuffled", "probe": "linear", "wide_test_auc": 0.593, "wide_test_auc_shuffled": 0.612, "gur_cell_auc": 0.569, "gur_donor_auc": 0.687, "gur_cell_auc_shuffled": 0.529, "gur_spearman_cv": 0.335, "gur_spearman_null_mean": 0.003, "gur_spearman_p": 0.032, "seconds": 3}
+09:07:58 {"method": "scvi_age2_la10_ad0_shuffled", "probe": "knn", "wide_test_auc": 0.613, "wide_test_auc_shuffled": 0.606, "gur_cell_auc": 0.6, "gur_donor_auc": 0.867, "gur_cell_auc_shuffled": 0.493, "gur_spearman_cv": 0.45, "gur_spearman_null_mean": -0.011, "gur_spearman_p": 0.032, "seconds": 23}
+09:08:01 {"method": "scvi_age2_la10_ad0_shuffled_s1", "probe": "linear", "wide_test_auc": 0.598, "wide_test_auc_shuffled": 0.635, "gur_cell_auc": 0.61, "gur_donor_auc": 0.727, "gur_cell_auc_shuffled": 0.496, "gur_spearman_cv": 0.223, "gur_spearman_null_mean": -0.002, "gur_spearman_p": 0.032, "seconds": 3}
+09:08:23 {"method": "scvi_age2_la10_ad0_shuffled_s1", "probe": "knn", "wide_test_auc": 0.609, "wide_test_auc_shuffled": 0.623, "gur_cell_auc": 0.604, "gur_donor_auc": 0.78, "gur_cell_auc_shuffled": 0.49, "gur_spearman_cv": 0.34, "gur_spearman_null_mean": -0.018, "gur_spearman_p": 0.032, "seconds": 22}
+09:08:26 {"method": "scvi_age2_la10_ad0_shuffled_s2", "probe": "linear", "wide_test_auc": 0.631, "wide_test_auc_shuffled": 0.636, "gur_cell_auc": 0.536, "gur_donor_auc": 0.633, "gur_cell_auc_shuffled": 0.504, "gur_spearman_cv": 0.387, "gur_spearman_null_mean": 0.021, "gur_spearman_p": 0.032, "seconds": 3}
+09:08:49 {"method": "scvi_age2_la10_ad0_shuffled_s2", "probe": "knn", "wide_test_auc": 0.608, "wide_test_auc_shuffled": 0.614, "gur_cell_auc": 0.59, "gur_donor_auc": 0.9, "gur_cell_auc_shuffled": 0.49, "gur_spearman_cv": 0.59, "gur_spearman_null_mean": 0.016, "gur_spearman_p": 0.032, "seconds": 22}
+09:08:51 {"method": "scvi_age_la0_ad0", "probe": "linear", "wide_test_auc": 0.52, "wide_test_auc_shuffled": 0.622, "gur_cell_auc": 0.622, "gur_donor_auc": 0.807, "gur_cell_auc_shuffled": 0.482, "gur_spearman_cv": 0.366, "gur_spearman_null_mean": -0.022, "gur_spearman_p": 0.032, "seconds": 3}
+09:09:15 {"method": "scvi_age_la0_ad0", "probe": "knn", "wide_test_auc": 0.551, "wide_test_auc_shuffled": 0.626, "gur_cell_auc": 0.629, "gur_donor_auc": 0.907, "gur_cell_auc_shuffled": 0.504, "gur_spearman_cv": 0.527, "gur_spearman_null_mean": -0.032, "gur_spearman_p": 0.032, "seconds": 24}
+09:09:18 {"method": "scvi_age_la0_ad0_s1", "probe": "linear", "wide_test_auc": 0.532, "wide_test_auc_shuffled": 0.619, "gur_cell_auc": 0.61, "gur_donor_auc": 0.787, "gur_cell_auc_shuffled": 0.477, "gur_spearman_cv": 0.412, "gur_spearman_null_mean": -0.001, "gur_spearman_p": 0.032, "seconds": 3}
+09:09:40 {"method": "scvi_age_la0_ad0_s1", "probe": "knn", "wide_test_auc": 0.559, "wide_test_auc_shuffled": 0.607, "gur_cell_auc": 0.618, "gur_donor_auc": 0.9, "gur_cell_auc_shuffled": 0.467, "gur_spearman_cv": 0.503, "gur_spearman_null_mean": -0.024, "gur_spearman_p": 0.032, "seconds": 23}
+09:09:43 {"method": "scvi_age_la0_ad0_s2", "probe": "linear", "wide_test_auc": 0.569, "wide_test_auc_shuffled": 0.612, "gur_cell_auc": 0.61, "gur_donor_auc": 0.793, "gur_cell_auc_shuffled": 0.51, "gur_spearman_cv": 0.346, "gur_spearman_null_mean": -0.016, "gur_spearman_p": 0.032, "seconds": 3}
+09:10:05 {"method": "scvi_age_la0_ad0_s2", "probe": "knn", "wide_test_auc": 0.598, "wide_test_auc_shuffled": 0.607, "gur_cell_auc": 0.649, "gur_donor_auc": 0.96, "gur_cell_auc_shuffled": 0.498, "gur_spearman_cv": 0.545, "gur_spearman_null_mean": -0.031, "gur_spearman_p": 0.032, "seconds": 21}
+09:10:07 {"method": "harmony_d10", "probe": "linear", "wide_test_auc": 0.466, "wide_test_auc_shuffled": 0.603, "gur_cell_auc": 0.537, "gur_donor_auc": 0.66, "gur_cell_auc_shuffled": 0.456, "gur_spearman_cv": 0.414, "gur_spearman_null_mean": 0.023, "gur_spearman_p": 0.032, "seconds": 3}
+09:10:26 {"method": "harmony_d10", "probe": "knn", "wide_test_auc": 0.498, "wide_test_auc_shuffled": 0.6, "gur_cell_auc": 0.513, "gur_donor_auc": 0.573, "gur_cell_auc_shuffled": 0.495, "gur_spearman_cv": 0.476, "gur_spearman_null_mean": 0.018, "gur_spearman_p": 0.032, "seconds": 18}
+09:10:29 {"method": "harmony_d10_s0", "probe": "linear", "wide_test_auc": 0.466, "wide_test_auc_shuffled": 0.603, "gur_cell_auc": 0.537, "gur_donor_auc": 0.66, "gur_cell_auc_shuffled": 0.456, "gur_spearman_cv": 0.414, "gur_spearman_null_mean": 0.023, "gur_spearman_p": 0.032, "seconds": 3}
+09:10:47 {"method": "harmony_d10_s0", "probe": "knn", "wide_test_auc": 0.498, "wide_test_auc_shuffled": 0.6, "gur_cell_auc": 0.513, "gur_donor_auc": 0.573, "gur_cell_auc_shuffled": 0.496, "gur_spearman_cv": 0.476, "gur_spearman_null_mean": 0.017, "gur_spearman_p": 0.032, "seconds": 19}
+09:10:50 {"method": "harmony_d10_s1", "probe": "linear", "wide_test_auc": 0.467, "wide_test_auc_shuffled": 0.604, "gur_cell_auc": 0.537, "gur_donor_auc": 0.673, "gur_cell_auc_shuffled": 0.457, "gur_spearman_cv": 0.429, "gur_spearman_null_mean": 0.023, "gur_spearman_p": 0.032, "seconds": 3}
+09:11:08 {"method": "harmony_d10_s1", "probe": "knn", "wide_test_auc": 0.498, "wide_test_auc_shuffled": 0.598, "gur_cell_auc": 0.524, "gur_donor_auc": 0.673, "gur_cell_auc_shuffled": 0.501, "gur_spearman_cv": 0.51, "gur_spearman_null_mean": 0.012, "gur_spearman_p": 0.032, "seconds": 18}
+09:11:11 {"method": "harmony_d10_s2", "probe": "linear", "wide_test_auc": 0.466, "wide_test_auc_shuffled": 0.603, "gur_cell_auc": 0.537, "gur_donor_auc": 0.667, "gur_cell_auc_shuffled": 0.463, "gur_spearman_cv": 0.426, "gur_spearman_null_mean": 0.025, "gur_spearman_p": 0.032, "seconds": 3}
+09:11:30 {"method": "harmony_d10_s2", "probe": "knn", "wide_test_auc": 0.499, "wide_test_auc_shuffled": 0.602, "gur_cell_auc": 0.523, "gur_donor_auc": 0.627, "gur_cell_auc_shuffled": 0.498, "gur_spearman_cv": 0.498, "gur_spearman_null_mean": 0.01, "gur_spearman_p": 0.032, "seconds": 19}
+09:11:33 {"method": "sccobra", "probe": "linear", "wide_test_auc": 0.485, "wide_test_auc_shuffled": 0.63, "gur_cell_auc": 0.558, "gur_donor_auc": 0.68, "gur_cell_auc_shuffled": 0.505, "gur_spearman_cv": 0.381, "gur_spearman_null_mean": 0.025, "gur_spearman_p": 0.032, "seconds": 3}
+09:11:57 {"method": "sccobra", "probe": "knn", "wide_test_auc": 0.53, "wide_test_auc_shuffled": 0.615, "gur_cell_auc": 0.576, "gur_donor_auc": 0.787, "gur_cell_auc_shuffled": 0.497, "gur_spearman_cv": 0.591, "gur_spearman_null_mean": 0.015, "gur_spearman_p": 0.032, "seconds": 25}
+09:12:01 {"method": "sccobra_s0", "probe": "linear", "wide_test_auc": 0.485, "wide_test_auc_shuffled": 0.63, "gur_cell_auc": 0.558, "gur_donor_auc": 0.68, "gur_cell_auc_shuffled": 0.505, "gur_spearman_cv": 0.381, "gur_spearman_null_mean": 0.025, "gur_spearman_p": 0.032, "seconds": 3}
+09:12:26 {"method": "sccobra_s0", "probe": "knn", "wide_test_auc": 0.53, "wide_test_auc_shuffled": 0.615, "gur_cell_auc": 0.576, "gur_donor_auc": 0.787, "gur_cell_auc_shuffled": 0.497, "gur_spearman_cv": 0.591, "gur_spearman_null_mean": 0.015, "gur_spearman_p": 0.032, "seconds": 25}
+09:12:29 {"method": "sccobra_s1", "probe": "linear", "wide_test_auc": 0.405, "wide_test_auc_shuffled": 0.639, "gur_cell_auc": 0.525, "gur_donor_auc": 0.573, "gur_cell_auc_shuffled": 0.488, "gur_spearman_cv": 0.382, "gur_spearman_null_mean": 0.019, "gur_spearman_p": 0.032, "seconds": 3}
+09:12:54 {"method": "sccobra_s1", "probe": "knn", "wide_test_auc": 0.488, "wide_test_auc_shuffled": 0.634, "gur_cell_auc": 0.582, "gur_donor_auc": 0.853, "gur_cell_auc_shuffled": 0.482, "gur_spearman_cv": 0.537, "gur_spearman_null_mean": 0.009, "gur_spearman_p": 0.032, "seconds": 25}
