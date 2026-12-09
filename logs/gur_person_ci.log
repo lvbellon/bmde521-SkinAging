@@ -1,0 +1,100 @@
+  pairs geneformer_d768 linear: AUC 0.681
+  pairs geneformer_d768 knn: AUC 0.840
+                                     family  probe  n_seeds  auc_women  seed_sd  ci_low  ci_high  people_only_ci_low  people_only_ci_high
+                      Gur alone (reference) linear        1      0.782      NaN   0.538    0.966               0.538                0.966
+Gur alone, 10 PCs (same size as integrated) linear        1      0.597      NaN   0.345    0.840               0.345                0.840
+                       No integration (PCA) linear        1      0.563      NaN   0.328    0.782               0.328                0.782
+                                    Harmony linear        3      0.605    0.008   0.353    0.857               0.353                0.854
+                                  CellANOVA linear        1      0.454      NaN   0.227    0.706               0.227                0.706
+                                    scCobra linear        3      0.585    0.065   0.325    0.821               0.339                0.810
+                                       scVI linear       10      0.755    0.049   0.541    0.925               0.544                0.918
+        scVI, Gur projected (true external) linear        3      0.686    0.043   0.459    0.896               0.468                0.885
+                          scVI-Age lambda 0 linear        3      0.745    0.017   0.521    0.930               0.527                0.924
+                                scVI-Age v2 linear       10      0.797    0.038   0.582    0.956               0.580                0.952
+                 scVI-Age v2, shuffled ages linear        3      0.616    0.046   0.384    0.826               0.406                0.812
+                                scVI-Age v3 linear        3      0.804    0.017   0.585    0.964               0.591                0.958
+                 scVI-Age v3, shuffled ages linear        3      0.669    0.060   0.437    0.874               0.454                0.863
+                               scVI-Age v3b linear        3      0.815    0.042   0.605    0.964               0.622                0.958
+                scVI-Age v3b, shuffled ages linear        3      0.723    0.116   0.479    0.924               0.524                0.885
+                               scVI-Age v2m linear        3      0.759    0.041   0.524    0.944               0.529                0.933
+                scVI-Age v2m, shuffled ages linear        3      0.700    0.056   0.471    0.902               0.476                0.891
+                                scVI-Age v4 linear        3      0.714    0.017   0.493    0.902               0.496                0.894
+                               scVI-Age v4g linear        3      0.650    0.034   0.417    0.871               0.423                0.866
+             Geneformer (zero-shot, 10 PCs) linear        1      0.420      NaN   0.202    0.655               0.202                0.655
+         Geneformer (zero-shot, full 768-d) linear        1      0.681      NaN   0.395    0.925               0.395                0.925
+                      Gur alone (reference)    knn        1      0.689      NaN   0.437    0.916               0.437                0.916
+Gur alone, 10 PCs (same size as integrated)    knn        1      0.849      NaN   0.647    0.992               0.647                0.992
+                       No integration (PCA)    knn        1      0.504      NaN   0.269    0.756               0.269                0.756
+                                    Harmony    knn        3      0.577    0.055   0.319    0.835               0.325                0.826
+                                  CellANOVA    knn        1      0.630      NaN   0.395    0.849               0.395                0.849
+                                    scCobra    knn        3      0.787    0.054   0.532    0.961               0.557                0.955
+                                       scVI    knn       10      0.918    0.038   0.800    0.989               0.807                0.986
+        scVI, Gur projected (true external)    knn        3      0.815    0.059   0.608    0.966               0.625                0.958
+                          scVI-Age lambda 0    knn        3      0.919    0.041   0.779    1.000               0.784                0.992
+                                scVI-Age v2    knn       10      0.933    0.035   0.826    0.997               0.826                0.995
+                 scVI-Age v2, shuffled ages    knn        3      0.838    0.073   0.636    0.972               0.678                0.964
+                                scVI-Age v3    knn        3      0.950    0.017   0.849    1.000               0.857                1.000
+                 scVI-Age v3, shuffled ages    knn        3      0.860    0.021   0.683    0.983               0.689                0.980
+                               scVI-Age v3b    knn        3      0.902    0.027   0.759    1.000               0.768                1.000
+                scVI-Age v3b, shuffled ages    knn        3      0.913    0.005   0.801    0.992               0.812                0.983
+                               scVI-Age v2m    knn        3      0.905    0.053   0.731    0.997               0.768                0.992
+                scVI-Age v2m, shuffled ages    knn        3      0.902    0.030   0.754    0.994               0.762                0.989
+                                scVI-Age v4    knn        3      0.894    0.027   0.773    0.983               0.782                0.972
+                               scVI-Age v4g    knn        3      0.829    0.027   0.619    0.975               0.633                0.972
+             Geneformer (zero-shot, 10 PCs)    knn        1      0.765      NaN   0.513    0.950               0.513                0.950
+         Geneformer (zero-shot, full 768-d)    knn        1      0.840      NaN   0.613    1.000               0.613                1.000
+                                                                       comparison  probe   diff  ci_low  ci_high  p_le_0
+                                                               scVI-Age v2 - scVI linear  0.043  -0.055    0.153   0.191
+                                                     scVI - Gur alone (reference) linear -0.027  -0.160    0.091   0.663
+                               scVI - Gur alone, 10 PCs (same size as integrated) linear  0.158  -0.012    0.320   0.033
+                                       scVI, Gur projected (true external) - scVI linear -0.068  -0.207    0.066   0.845
+                      scVI, Gur projected (true external) - Gur alone (reference) linear -0.095  -0.286    0.078   0.853
+scVI, Gur projected (true external) - Gur alone, 10 PCs (same size as integrated) linear  0.090  -0.098    0.277   0.175
+                        scVI-Age v2 - Gur alone, 10 PCs (same size as integrated) linear  0.201   0.053    0.358   0.004
+                                              scVI-Age v2 - Gur alone (reference) linear  0.016  -0.048    0.090   0.326
+                                         scVI-Age v2 - scVI-Age v2, shuffled ages linear  0.181   0.044    0.361   0.004
+                                                  scVI-Age v2 - scVI-Age lambda 0 linear  0.052  -0.048    0.167   0.168
+                                                         scVI-Age lambda 0 - scVI linear -0.010  -0.101    0.080   0.581
+                                                               scVI-Age v3 - scVI linear  0.049  -0.067    0.179   0.216
+                                                        scVI-Age v3 - scVI-Age v2 linear  0.006  -0.088    0.096   0.449
+                                         scVI-Age v3 - scVI-Age v3, shuffled ages linear  0.134   0.000    0.305   0.025
+                                                              scVI-Age v3b - scVI linear  0.061  -0.060    0.170   0.114
+                                                              scVI-Age v2m - scVI linear  0.004  -0.092    0.092   0.450
+                                       scVI-Age v2m - scVI-Age v2m, shuffled ages linear  0.059  -0.050    0.176   0.134
+                                                               scVI-Age v4 - scVI linear -0.040  -0.165    0.079   0.752
+                                                              scVI-Age v4g - scVI linear -0.105  -0.249    0.030   0.940
+                                            Geneformer (zero-shot, 10 PCs) - scVI linear -0.334  -0.534   -0.126   0.998
+     Geneformer (zero-shot, 10 PCs) - Gur alone, 10 PCs (same size as integrated) linear -0.176  -0.395    0.025   0.962
+                                        Geneformer (zero-shot, full 768-d) - scVI linear -0.074  -0.275    0.124   0.765
+                       Geneformer (zero-shot, full 768-d) - Gur alone (reference) linear -0.101  -0.319    0.118   0.832
+                                                                   scVI - Harmony linear  0.150  -0.163    0.440   0.165
+                                                                   scVI - scCobra linear  0.169   0.006    0.340   0.022
+                                                      scVI - No integration (PCA) linear  0.192  -0.139    0.487   0.114
+                                                                 scVI - CellANOVA linear  0.301   0.067    0.530   0.006
+                                                               scVI-Age v2 - scVI    knn  0.014  -0.039    0.078   0.294
+                                                     scVI - Gur alone (reference)    knn  0.229   0.039    0.454   0.002
+                               scVI - Gur alone, 10 PCs (same size as integrated)    knn  0.070  -0.037    0.200   0.118
+                                       scVI, Gur projected (true external) - scVI    knn -0.103  -0.248    0.009   0.960
+                      scVI, Gur projected (true external) - Gur alone (reference)    knn  0.126  -0.095    0.403   0.163
+scVI, Gur projected (true external) - Gur alone, 10 PCs (same size as integrated)    knn -0.034  -0.162    0.084   0.720
+                        scVI-Age v2 - Gur alone, 10 PCs (same size as integrated)    knn  0.084  -0.007    0.214   0.049
+                                              scVI-Age v2 - Gur alone (reference)    knn  0.244   0.039    0.486   0.004
+                                         scVI-Age v2 - scVI-Age v2, shuffled ages    knn  0.095   0.002    0.232   0.024
+                                                  scVI-Age v2 - scVI-Age lambda 0    knn  0.014  -0.054    0.104   0.366
+                                                         scVI-Age lambda 0 - scVI    knn  0.000  -0.074    0.069   0.475
+                                                               scVI-Age v3 - scVI    knn  0.031  -0.022    0.097   0.110
+                                                        scVI-Age v3 - scVI-Age v2    knn  0.017  -0.033    0.070   0.236
+                                         scVI-Age v3 - scVI-Age v3, shuffled ages    knn  0.090   0.000    0.196   0.025
+                                                              scVI-Age v3b - scVI    knn -0.017  -0.091    0.050   0.665
+                                                              scVI-Age v2m - scVI    knn -0.014  -0.119    0.073   0.618
+                                       scVI-Age v2m - scVI-Age v2m, shuffled ages    knn  0.003  -0.095    0.106   0.498
+                                                               scVI-Age v4 - scVI    knn -0.025  -0.122    0.064   0.717
+                                                              scVI-Age v4g - scVI    knn -0.089  -0.215    0.007   0.958
+                                            Geneformer (zero-shot, 10 PCs) - scVI    knn -0.154  -0.360    0.009   0.965
+     Geneformer (zero-shot, 10 PCs) - Gur alone, 10 PCs (same size as integrated)    knn -0.084  -0.261    0.059   0.880
+                                        Geneformer (zero-shot, full 768-d) - scVI    knn -0.078  -0.245    0.036   0.863
+                       Geneformer (zero-shot, full 768-d) - Gur alone (reference)    knn  0.151  -0.050    0.387   0.082
+                                                                   scVI - Harmony    knn  0.341   0.123    0.572   0.000
+                                                                   scVI - scCobra    knn  0.131   0.001    0.307   0.024
+                                                      scVI - No integration (PCA)    knn  0.414   0.202    0.614   0.000
+                                                                 scVI - CellANOVA    knn  0.288   0.099    0.497   0.000

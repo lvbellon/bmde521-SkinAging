@@ -1,0 +1,5 @@
+women: 17 young, 7 old -> 119 pairs; 200 within-sex permutations
+19:02:51 {'method': 'geneformer_d10', 'probe': 'linear', 'auc_women': 0.42, 'null_mean': 0.5, 'null_sd': 0.202, 'p': 0.642, 'spearman': 0.192, 'spearman_null_mean': -0.05, 'spearman_p': 0.104, 'seconds': 774}
+19:04:25 {'method': 'geneformer_d10', 'probe': 'knn', 'auc_women': 0.765, 'null_mean': 0.493, 'null_sd': 0.204, 'p': 0.104, 'seconds': 94}
+19:13:34 {'method': 'geneformer_d768', 'probe': 'linear', 'auc_women': 0.681, 'null_mean': 0.484, 'null_sd': 0.204, 'p': 0.184, 'spearman': 0.48, 'spearman_null_mean': -0.018, 'spearman_p': 0.005, 'seconds': 549}
+19:17:23 {'method': 'geneformer_d768', 'probe': 'knn', 'auc_women': 0.84, 'null_mean': 0.492, 'null_sd': 0.195, 'p': 0.025, 'seconds': 228}

@@ -1,0 +1,9 @@
+        method  cell_auc  donor_auc  cell_auc_shuffled  spearman  spearman_null_mean  spearman_p  gur_mixing  gur_celltype_kept
+geneformer_d10     0.442      0.433              0.537     0.192              -0.036       0.104       0.003                1.0
+reference_d50 0.623 0.813 0.509 0.309 -0.019 0.04 NaN NaN
+reference_d10 0.565 0.633 0.512 0.094 -0.026 0.269 NaN NaN
+
+         method  cell_auc  donor_auc  cell_auc_shuffled  spearman  spearman_null_mean  spearman_p  gur_mixing  gur_celltype_kept  calibrated_score
+geneformer_d10     0.442      0.433              0.537     0.192              -0.036       0.104       0.003                1.0             -0.83
+ reference_d50     0.623      0.813              0.509     0.309              -0.019       0.040         NaN                NaN              1.00
+ reference_d10     0.565      0.633              0.512     0.094              -0.026       0.269         NaN                NaN              0.47

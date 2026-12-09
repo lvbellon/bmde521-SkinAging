@@ -1,0 +1,51 @@
+11:06:05 sun-exposed (lower leg): 701 samples, 17002 genes
+11:06:44 sun-exposed (lower leg) Gur design: 17 young women vs 7 old women {'auc_mean': np.float64(0.754), 'auc_p2_5': np.float64(0.445), 'auc_p97_5': np.float64(0.967), 'null_mean': np.float64(0.502), 'null_p95': np.float64(0.799), 'power': 0.42}
+11:07:21 sun-exposed (lower leg) Gur mix: + 6 young men (as Gur, all old are women) {'auc_mean': np.float64(0.736), 'auc_p2_5': np.float64(0.458), 'auc_p97_5': np.float64(0.967), 'null_mean': np.float64(0.509), 'null_p95': np.float64(0.783), 'power': 0.385}
+11:07:37 sun-exposed (lower leg) 17 young vs 3 old {'auc_mean': np.float64(0.684), 'auc_p2_5': np.float64(0.196), 'auc_p97_5': np.float64(1.0), 'null_mean': np.float64(0.506), 'null_p95': np.float64(0.902), 'power': 0.175}
+11:08:03 sun-exposed (lower leg) 17 young vs 5 old {'auc_mean': np.float64(0.716), 'auc_p2_5': np.float64(0.365), 'auc_p97_5': np.float64(0.965), 'null_mean': np.float64(0.497), 'null_p95': np.float64(0.847), 'power': 0.26}
+11:08:40 sun-exposed (lower leg) 17 young vs 10 old {'auc_mean': np.float64(0.747), 'auc_p2_5': np.float64(0.483), 'auc_p97_5': np.float64(0.95), 'null_mean': np.float64(0.484), 'null_p95': np.float64(0.733), 'power': 0.55}
+11:09:17 sun-exposed (lower leg) 17 young vs 15 old {'auc_mean': np.float64(0.77), 'auc_p2_5': np.float64(0.516), 'auc_p97_5': np.float64(0.942), 'null_mean': np.float64(0.482), 'null_p95': np.float64(0.692), 'power': 0.795}
+11:09:51 sun-exposed (lower leg) 17 young vs 20 old {'auc_mean': np.float64(0.78), 'auc_p2_5': np.float64(0.566), 'auc_p97_5': np.float64(0.925), 'null_mean': np.float64(0.512), 'null_p95': np.float64(0.717), 'power': 0.735}
+11:10:25 sun-exposed (lower leg) 17 young vs 30 old {'auc_mean': np.float64(0.792), 'auc_p2_5': np.float64(0.6), 'auc_p97_5': np.float64(0.942), 'null_mean': np.float64(0.488), 'null_p95': np.float64(0.684), 'power': 0.895}
+11:10:32 sun-exposed (lower leg) 5 vs 5 {'auc_mean': np.float64(0.695), 'auc_p2_5': np.float64(0.2), 'auc_p97_5': np.float64(1.0), 'null_mean': np.float64(0.496), 'null_p95': np.float64(0.88), 'power': 0.21}
+11:11:01 sun-exposed (lower leg) 10 vs 10 {'auc_mean': np.float64(0.738), 'auc_p2_5': np.float64(0.4), 'auc_p97_5': np.float64(0.98), 'null_mean': np.float64(0.504), 'null_p95': np.float64(0.83), 'power': 0.28}
+11:11:35 sun-exposed (lower leg) 15 vs 15 {'auc_mean': np.float64(0.758), 'auc_p2_5': np.float64(0.5), 'auc_p97_5': np.float64(0.95), 'null_mean': np.float64(0.503), 'null_p95': np.float64(0.734), 'power': 0.595}
+11:12:11 sun-exposed (lower leg) 25 vs 25 {'auc_mean': np.float64(0.802), 'auc_p2_5': np.float64(0.666), 'auc_p97_5': np.float64(0.917), 'null_mean': np.float64(0.508), 'null_p95': np.float64(0.7), 'power': 0.93}
+11:12:11 not sun-exposed (suprapubic): 604 samples, 17058 genes
+11:12:48 not sun-exposed (suprapubic) Gur design: 17 young women vs 7 old women {'auc_mean': np.float64(0.568), 'auc_p2_5': np.float64(0.201), 'auc_p97_5': np.float64(0.899), 'null_mean': np.float64(0.498), 'null_p95': np.float64(0.774), 'power': 0.155}
+11:13:25 not sun-exposed (suprapubic) Gur mix: + 6 young men (as Gur, all old are women) {'auc_mean': np.float64(0.621), 'auc_p2_5': np.float64(0.249), 'auc_p97_5': np.float64(0.942), 'null_mean': np.float64(0.532), 'null_p95': np.float64(0.809), 'power': 0.165}
+11:13:40 not sun-exposed (suprapubic) 17 young vs 3 old {'auc_mean': np.float64(0.576), 'auc_p2_5': np.float64(0.078), 'auc_p97_5': np.float64(0.98), 'null_mean': np.float64(0.511), 'null_p95': np.float64(0.902), 'power': 0.08}
+11:14:05 not sun-exposed (suprapubic) 17 young vs 5 old {'auc_mean': np.float64(0.58), 'auc_p2_5': np.float64(0.188), 'auc_p97_5': np.float64(0.929), 'null_mean': np.float64(0.481), 'null_p95': np.float64(0.813), 'power': 0.135}
+11:14:39 not sun-exposed (suprapubic) 17 young vs 10 old {'auc_mean': np.float64(0.58), 'auc_p2_5': np.float64(0.275), 'auc_p97_5': np.float64(0.842), 'null_mean': np.float64(0.519), 'null_p95': np.float64(0.783), 'power': 0.08}
+11:15:15 not sun-exposed (suprapubic) 17 young vs 15 old {'auc_mean': np.float64(0.595), 'auc_p2_5': np.float64(0.316), 'auc_p97_5': np.float64(0.842), 'null_mean': np.float64(0.495), 'null_p95': np.float64(0.725), 'power': 0.16}
+11:15:50 not sun-exposed (suprapubic) 17 young vs 20 old {'auc_mean': np.float64(0.603), 'auc_p2_5': np.float64(0.383), 'auc_p97_5': np.float64(0.809), 'null_mean': np.float64(0.502), 'null_p95': np.float64(0.725), 'power': 0.135}
+11:16:29 not sun-exposed (suprapubic) 17 young vs 30 old {'auc_mean': np.float64(0.6), 'auc_p2_5': np.float64(0.392), 'auc_p97_5': np.float64(0.817), 'null_mean': np.float64(0.491), 'null_p95': np.float64(0.692), 'power': 0.175}
+11:16:36 not sun-exposed (suprapubic) 5 vs 5 {'auc_mean': np.float64(0.551), 'auc_p2_5': np.float64(0.12), 'auc_p97_5': np.float64(0.921), 'null_mean': np.float64(0.52), 'null_p95': np.float64(0.92), 'power': 0.025}
+11:17:04 not sun-exposed (suprapubic) 10 vs 10 {'auc_mean': np.float64(0.582), 'auc_p2_5': np.float64(0.24), 'auc_p97_5': np.float64(0.91), 'null_mean': np.float64(0.516), 'null_p95': np.float64(0.84), 'power': 0.065}
+11:17:39 not sun-exposed (suprapubic) 15 vs 15 {'auc_mean': np.float64(0.609), 'auc_p2_5': np.float64(0.375), 'auc_p97_5': np.float64(0.834), 'null_mean': np.float64(0.495), 'null_p95': np.float64(0.733), 'power': 0.18}
+11:18:15 not sun-exposed (suprapubic) 25 vs 25 {'auc_mean': np.float64(0.604), 'auc_p2_5': np.float64(0.433), 'auc_p97_5': np.float64(0.783), 'null_mean': np.float64(0.502), 'null_p95': np.float64(0.7), 'power': 0.155}
+                      tissue                                             design  young_women  old_women  young_men  auc_mean  auc_p2_5  auc_p97_5  null_mean  null_p95  power
+     sun-exposed (lower leg)          Gur design: 17 young women vs 7 old women           17          7          0     0.754     0.445      0.967      0.502     0.799  0.420
+     sun-exposed (lower leg) Gur mix: + 6 young men (as Gur, all old are women)           17          7          6     0.736     0.458      0.967      0.509     0.783  0.385
+     sun-exposed (lower leg)                                  17 young vs 3 old           17          3          0     0.684     0.196      1.000      0.506     0.902  0.175
+     sun-exposed (lower leg)                                  17 young vs 5 old           17          5          0     0.716     0.365      0.965      0.497     0.847  0.260
+     sun-exposed (lower leg)                                 17 young vs 10 old           17         10          0     0.747     0.483      0.950      0.484     0.733  0.550
+     sun-exposed (lower leg)                                 17 young vs 15 old           17         15          0     0.770     0.516      0.942      0.482     0.692  0.795
+     sun-exposed (lower leg)                                 17 young vs 20 old           17         20          0     0.780     0.566      0.925      0.512     0.717  0.735
+     sun-exposed (lower leg)                                 17 young vs 30 old           17         30          0     0.792     0.600      0.942      0.488     0.684  0.895
+     sun-exposed (lower leg)                                             5 vs 5            5          5          0     0.695     0.200      1.000      0.496     0.880  0.210
+     sun-exposed (lower leg)                                           10 vs 10           10         10          0     0.738     0.400      0.980      0.504     0.830  0.280
+     sun-exposed (lower leg)                                           15 vs 15           15         15          0     0.758     0.500      0.950      0.503     0.734  0.595
+     sun-exposed (lower leg)                                           25 vs 25           25         25          0     0.802     0.666      0.917      0.508     0.700  0.930
+not sun-exposed (suprapubic)          Gur design: 17 young women vs 7 old women           17          7          0     0.568     0.201      0.899      0.498     0.774  0.155
+not sun-exposed (suprapubic) Gur mix: + 6 young men (as Gur, all old are women)           17          7          6     0.621     0.249      0.942      0.532     0.809  0.165
+not sun-exposed (suprapubic)                                  17 young vs 3 old           17          3          0     0.576     0.078      0.980      0.511     0.902  0.080
+not sun-exposed (suprapubic)                                  17 young vs 5 old           17          5          0     0.580     0.188      0.929      0.481     0.813  0.135
+not sun-exposed (suprapubic)                                 17 young vs 10 old           17         10          0     0.580     0.275      0.842      0.519     0.783  0.080
+not sun-exposed (suprapubic)                                 17 young vs 15 old           17         15          0     0.595     0.316      0.842      0.495     0.725  0.160
+not sun-exposed (suprapubic)                                 17 young vs 20 old           17         20          0     0.603     0.383      0.809      0.502     0.725  0.135
+not sun-exposed (suprapubic)                                 17 young vs 30 old           17         30          0     0.600     0.392      0.817      0.491     0.692  0.175
+not sun-exposed (suprapubic)                                             5 vs 5            5          5          0     0.551     0.120      0.921      0.520     0.920  0.025
+not sun-exposed (suprapubic)                                           10 vs 10           10         10          0     0.582     0.240      0.910      0.516     0.840  0.065
+not sun-exposed (suprapubic)                                           15 vs 15           15         15          0     0.609     0.375      0.834      0.495     0.733  0.180
+not sun-exposed (suprapubic)                                           25 vs 25           25         25          0     0.604     0.433      0.783      0.502     0.700  0.155

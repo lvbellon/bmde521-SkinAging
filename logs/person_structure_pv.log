@@ -1,0 +1,24 @@
+81 groups; Gur in: True
+  harmony_d10: SE 0.780  Gur 0.772
+  scvi_age2_la10_ad0: SE 0.697  Gur 0.679
+  scvi_age2_la10_ad0_s1: SE 0.719  Gur 0.666
+  scvi_age2_la10_ad0_s2: SE 0.728  Gur 0.695
+  scvi_age2_la10_ad0_shuffled: SE 0.676  Gur 0.704
+  scvi_age2_la10_ad0_shuffled_s1: SE 0.701  Gur 0.703
+  scvi_age2_la10_ad0_shuffled_s2: SE 0.666  Gur 0.676
+  scvi_age3_la10_ad0: SE 0.698  Gur 0.657
+  scvi_age3_la10_ad0_s1: SE 0.661  Gur 0.644
+  scvi_age3_la10_ad0_s2: SE 0.687  Gur 0.643
+  scvi_age3_la10_ad0_shuffled: SE 0.647  Gur 0.693
+  scvi_age3_la10_ad0_shuffled_s1: SE 0.624  Gur 0.646
+  scvi_age3_la10_ad0_shuffled_s2: SE 0.638  Gur 0.674
+  scvi_age3b_la10_ad0: SE 0.659  Gur 0.640
+  scvi_age3b_la10_ad0_s1: SE 0.661  Gur 0.643
+  scvi_age3b_la10_ad0_s2: SE 0.680  Gur 0.665
+  scvi_age3b_la10_ad0_shuffled: SE 0.614  Gur 0.697
+  scvi_age3b_la10_ad0_shuffled_s1: SE 0.632  Gur 0.591
+  scvi_age3b_la10_ad0_shuffled_s2: SE 0.630  Gur 0.650
+  scvi_seed0: SE 0.733  Gur 0.683
+  scvi_seed1: SE 0.720  Gur 0.699
+  scvi_seed2: SE 0.733  Gur 0.703
+  unintegrated_pca_d10: SE 0.776  Gur 0.825

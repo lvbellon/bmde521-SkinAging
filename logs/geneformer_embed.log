@@ -1,0 +1,44 @@
+16:38:57 86,522 cells; tokenizing
+16:39:05 tokens per cell: median 1414, max 4096
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 24089.73it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /Users/laurabellon/bmde521_data/models/Geneformer/Geneformer-V2-104M
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+16:39:10 16/86,522 cells, 3.5 cells/s
+16:53:56 3,216/86,522 cells, 3.6 cells/s
+17:06:26 6,416/86,522 cells, 3.9 cells/s
+17:17:07 9,616/86,522 cells, 4.2 cells/s
+17:26:37 12,816/86,522 cells, 4.5 cells/s
+17:35:17 16,016/86,522 cells, 4.7 cells/s
+17:43:13 19,216/86,522 cells, 5.0 cells/s
+17:50:27 22,416/86,522 cells, 5.2 cells/s
+17:57:03 25,616/86,522 cells, 5.5 cells/s
+18:03:00 28,816/86,522 cells, 5.7 cells/s
+18:08:02 32,016/86,522 cells, 6.0 cells/s
+18:12:37 35,216/86,522 cells, 6.3 cells/s
+18:16:45 38,416/86,522 cells, 6.6 cells/s
+18:20:28 41,616/86,522 cells, 6.8 cells/s
+18:23:47 44,816/86,522 cells, 7.1 cells/s
+18:26:43 48,016/86,522 cells, 7.4 cells/s
+18:29:18 51,216/86,522 cells, 7.7 cells/s
+18:31:35 54,416/86,522 cells, 8.1 cells/s
+18:33:34 57,616/86,522 cells, 8.4 cells/s
+18:35:16 60,816/86,522 cells, 8.7 cells/s
+18:36:45 64,016/86,522 cells, 9.1 cells/s
+18:38:01 67,216/86,522 cells, 9.4 cells/s
+18:39:08 70,416/86,522 cells, 9.8 cells/s
+18:40:05 73,616/86,522 cells, 10.1 cells/s
+18:40:54 76,816/86,522 cells, 10.5 cells/s
+18:41:35 80,016/86,522 cells, 10.9 cells/s
+18:42:09 83,216/86,522 cells, 11.3 cells/s
+18:42:32 86,416/86,522 cells, 11.7 cells/s
+18:42:33 done in 7407s
+18:42:36 saved geneformer_d10 / geneformer_d768

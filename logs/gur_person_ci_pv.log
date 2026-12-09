@@ -1,0 +1,92 @@
+  pairs scvi_age2_la10_ad0 linear: AUC 0.714
+  pairs scvi_age2_la10_ad0 knn: AUC 0.933
+  pairs scvi_age2_la10_ad0_s1 linear: AUC 0.798
+  pairs scvi_age2_la10_ad0_s1 knn: AUC 0.924
+  pairs scvi_age2_la10_ad0_s2 linear: AUC 0.731
+  pairs scvi_age2_la10_ad0_s2 knn: AUC 0.874
+  pairs scvi_age2_la10_ad0_shuffled linear: AUC 0.731
+  pairs scvi_age2_la10_ad0_shuffled knn: AUC 0.807
+  pairs scvi_age2_la10_ad0_shuffled_s1 linear: AUC 0.672
+  pairs scvi_age2_la10_ad0_shuffled_s1 knn: AUC 0.866
+  pairs scvi_age2_la10_ad0_shuffled_s2 linear: AUC 0.739
+  pairs scvi_age2_la10_ad0_shuffled_s2 knn: AUC 0.891
+  pairs scvi_age3_la10_ad0 linear: AUC 0.773
+  pairs scvi_age3_la10_ad0 knn: AUC 0.941
+  pairs scvi_age3_la10_ad0_s1 linear: AUC 0.756
+  pairs scvi_age3_la10_ad0_s1 knn: AUC 0.874
+  pairs scvi_age3_la10_ad0_s2 linear: AUC 0.773
+  pairs scvi_age3_la10_ad0_s2 knn: AUC 0.966
+  pairs scvi_age3_la10_ad0_shuffled linear: AUC 0.723
+  pairs scvi_age3_la10_ad0_shuffled knn: AUC 0.891
+  pairs scvi_age3_la10_ad0_shuffled_s1 linear: AUC 0.824
+  pairs scvi_age3_la10_ad0_shuffled_s1 knn: AUC 0.874
+  pairs scvi_age3_la10_ad0_shuffled_s2 linear: AUC 0.630
+  pairs scvi_age3_la10_ad0_shuffled_s2 knn: AUC 0.866
+  pairs scvi_age3b_la10_ad0 linear: AUC 0.790
+  pairs scvi_age3b_la10_ad0 knn: AUC 0.866
+  pairs scvi_age3b_la10_ad0_s1 linear: AUC 0.807
+  pairs scvi_age3b_la10_ad0_s1 knn: AUC 0.908
+  pairs scvi_age3b_la10_ad0_s2 linear: AUC 0.782
+  pairs scvi_age3b_la10_ad0_s2 knn: AUC 0.966
+  pairs scvi_age3b_la10_ad0_shuffled linear: AUC 0.571
+  pairs scvi_age3b_la10_ad0_shuffled knn: AUC 0.807
+  pairs scvi_age3b_la10_ad0_shuffled_s1 linear: AUC 0.723
+  pairs scvi_age3b_la10_ad0_shuffled_s1 knn: AUC 0.866
+  pairs scvi_age3b_la10_ad0_shuffled_s2 linear: AUC 0.782
+  pairs scvi_age3b_la10_ad0_shuffled_s2 knn: AUC 0.941
+  pairs scvi_seed0 linear: AUC 0.613
+  pairs scvi_seed0 knn: AUC 0.857
+  pairs scvi_seed1 linear: AUC 0.756
+  pairs scvi_seed1 knn: AUC 0.891
+  pairs scvi_seed2 linear: AUC 0.647
+  pairs scvi_seed2 knn: AUC 0.899
+  pairs unintegrated_pca_d10 linear: AUC 0.353
+  pairs unintegrated_pca_d10 knn: AUC 0.420
+  pairs reference_gur_pca50 linear: AUC 0.857
+  pairs reference_gur_pca50 knn: AUC 0.866
+  pairs reference_gur_pca10 linear: AUC 0.672
+  pairs reference_gur_pca10 knn: AUC 0.815
+                                     family  probe  n_seeds  auc_women  seed_sd  ci_low  ci_high  people_only_ci_low  people_only_ci_high
+                      Gur alone (reference) linear        1      0.857      NaN   0.647    1.000               0.647                1.000
+Gur alone, 10 PCs (same size as integrated) linear        1      0.672      NaN   0.387    0.924               0.387                0.924
+                       No integration (PCA) linear        1      0.353      NaN   0.151    0.588               0.151                0.588
+                                       scVI linear        3      0.672    0.075   0.437    0.880               0.457                0.866
+                                scVI-Age v2 linear        3      0.748    0.044   0.527    0.933               0.535                0.916
+                 scVI-Age v2, shuffled ages linear        3      0.714    0.037   0.471    0.913               0.482                0.908
+                                scVI-Age v3 linear        3      0.768    0.010   0.532    0.950               0.538                0.944
+                 scVI-Age v3, shuffled ages linear        3      0.725    0.097   0.487    0.924               0.518                0.896
+                               scVI-Age v3b linear        3      0.793    0.013   0.566    0.961               0.569                0.955
+                scVI-Age v3b, shuffled ages linear        3      0.692    0.108   0.454    0.902               0.476                0.871
+                      Gur alone (reference)    knn        1      0.866      NaN   0.689    0.992               0.689                0.992
+Gur alone, 10 PCs (same size as integrated)    knn        1      0.815      NaN   0.597    0.975               0.597                0.975
+                       No integration (PCA)    knn        1      0.420      NaN   0.185    0.681               0.185                0.681
+                                       scVI    knn        3      0.882    0.022   0.742    0.978               0.759                0.972
+                                scVI-Age v2    knn        3      0.910    0.032   0.773    1.000               0.787                0.994
+                 scVI-Age v2, shuffled ages    knn        3      0.854    0.043   0.678    0.978               0.689                0.972
+                                scVI-Age v3    knn        3      0.927    0.048   0.815    0.994               0.840                0.986
+                 scVI-Age v3, shuffled ages    knn        3      0.877    0.013   0.714    0.983               0.714                0.983
+                               scVI-Age v3b    knn        3      0.913    0.051   0.765    1.000               0.787                1.000
+                scVI-Age v3b, shuffled ages    knn        3      0.871    0.067   0.686    0.983               0.720                0.975
+                                               comparison  probe   diff  ci_low  ci_high  p_le_0
+                                       scVI-Age v2 - scVI linear  0.076  -0.062    0.230   0.133
+                             scVI - Gur alone (reference) linear -0.185  -0.370   -0.045   0.997
+       scVI - Gur alone, 10 PCs (same size as integrated) linear -0.000  -0.174    0.185   0.519
+scVI-Age v2 - Gur alone, 10 PCs (same size as integrated) linear  0.076  -0.073    0.235   0.162
+                      scVI-Age v2 - Gur alone (reference) linear -0.109  -0.246    0.000   0.977
+                 scVI-Age v2 - scVI-Age v2, shuffled ages linear  0.034  -0.109    0.165   0.282
+                                       scVI-Age v3 - scVI linear  0.095  -0.039    0.249   0.082
+                                scVI-Age v3 - scVI-Age v2 linear  0.020  -0.087    0.137   0.377
+                 scVI-Age v3 - scVI-Age v3, shuffled ages linear  0.042  -0.090    0.207   0.300
+                                      scVI-Age v3b - scVI linear  0.120  -0.014    0.289   0.043
+                              scVI - No integration (PCA) linear  0.319   0.087    0.546   0.008
+                                       scVI-Age v2 - scVI    knn  0.028  -0.073    0.143   0.276
+                             scVI - Gur alone (reference)    knn  0.017  -0.090    0.140   0.402
+       scVI - Gur alone, 10 PCs (same size as integrated)    knn  0.067  -0.050    0.218   0.166
+scVI-Age v2 - Gur alone, 10 PCs (same size as integrated)    knn  0.095  -0.039    0.300   0.136
+                      scVI-Age v2 - Gur alone (reference)    knn  0.045  -0.034    0.165   0.204
+                 scVI-Age v2 - scVI-Age v2, shuffled ages    knn  0.056  -0.076    0.218   0.214
+                                       scVI-Age v3 - scVI    knn  0.045  -0.039    0.168   0.158
+                                scVI-Age v3 - scVI-Age v2    knn  0.017  -0.070    0.118   0.360
+                 scVI-Age v3 - scVI-Age v3, shuffled ages    knn  0.050  -0.036    0.188   0.168
+                                      scVI-Age v3b - scVI    knn  0.031  -0.067    0.140   0.261
+                              scVI - No integration (PCA)    knn  0.462   0.227    0.681   0.000
