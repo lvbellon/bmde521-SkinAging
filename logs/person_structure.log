@@ -118,6 +118,12 @@
   scvi_refmap_s0: SE 0.723  Gur 0.717
   scvi_refmap_s1: SE 0.760  Gur 0.742
   scvi_refmap_s2: SE 0.747  Gur 0.691
+  scvi_resample_s0: SE 0.720  Gur 0.759
+  scvi_resample_s1: SE 0.727  Gur 0.777
+  scvi_resample_s2: SE 0.729  Gur 0.754
+  scvi_reweight_s0: SE 0.719  Gur 0.747
+  scvi_reweight_s1: SE 0.747  Gur 0.750
+  scvi_reweight_s2: SE 0.732  Gur 0.743
   scvi_seed0: SE 0.712  Gur 0.732
   scvi_seed1: SE 0.740  Gur 0.761
   scvi_seed2: SE 0.733  Gur 0.777

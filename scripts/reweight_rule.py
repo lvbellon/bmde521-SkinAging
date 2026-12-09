@@ -38,7 +38,7 @@ def main():
     ari = {m: np.mean([adjusted_rand_score(labels, KMeans(n_clusters=k, n_init=1, random_state=s)
                                            .fit_predict(embs[m][lab_keep])) for s in range(10)]) for m in RUNS}
     tab = scib.loc[RUNS].assign(kmeans_ari_robust=pd.Series(ari))
-    tab["setting"] = [re.sub(r"(_s|seed)\d+$", "", m) for m in tab.index]
+    tab["setting"] = [re.sub(r"_(s|seed)\d+$", "", m) for m in tab.index]
     mean = tab.groupby("setting")[["iLISI", "kmeans_ari_robust"]].mean()
     base = mean.loc["scvi"]
     mean["passes_rule"] = (mean.iLISI >= base.iLISI - MARGIN) & (mean.kmeans_ari_robust >= base.kmeans_ari_robust - MARGIN)
