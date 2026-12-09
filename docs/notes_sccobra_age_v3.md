@@ -5,21 +5,22 @@ Written 2026-12-03 (branch `sccobra-age/v3-nogan`). Tables: `results/tables/scco
 
 v3 = scCobra-Age without the adversarial part (`no_gan`: no discriminator, no GAN or discriminator batch loss), with
 the v2 latent age settings (donor-level loss, z noise 0.5, head L2 0.1, 20% of age donors held out as a memorisation
-monitor). 4 settings x 3 seeds. Means over seeds (SD over seeds in brackets):
+monitor). 4 settings x 3 seeds. Means over seeds (SD over seeds in brackets). **Gur columns updated 2026-12-05 to
+person level (53 people; `src/gur.py`); held-out age, ARI and cell-type columns unchanged.**
 
 | Setting | Held-out age AUC | Gur donor AUC | Gur Spearman | Robust KMeans ARI | Gur cell type kept |
 |---|---|---|---|---|---|
-| v3 lambda 0 (no GAN, no age) | 0.509 (0.03) | 0.738 (0.04) | 0.34 | 0.406 | 0.047 |
-| v3 lambda 10 | 0.483 (0.03) | 0.747 (0.02) | 0.34 | 0.420 | 0.053 |
-| v3 lambda 30 | 0.480 (0.03) | 0.684 (0.01) | 0.32 | 0.388 | 0.032 |
-| v3 lambda 10, shuffled ages | 0.480 (0.05) | 0.771 (0.04) | 0.34 | 0.429 | 0.038 |
-| v2 lambda 10, d0 (with GAN) | 0.479 | 0.756 | 0.33 | 0.425 | 0.050 |
-| scVI (reference) | 0.544 | 0.747 | 0.42 | – | 0.905 |
-| scVI-Age v2 lambda 10 (reference) | 0.582 | 0.849 | 0.44 | – | 0.847 |
+| v3 lambda 0 (no GAN, no age) | 0.509 (0.03) | 0.627 (0.02) | 0.30 | 0.406 | 0.047 |
+| v3 lambda 10 | 0.483 (0.03) | 0.658 (0.03) | 0.29 | 0.420 | 0.053 |
+| v3 lambda 30 | 0.480 (0.03) | 0.536 (0.03) | 0.27 | 0.388 | 0.032 |
+| v3 lambda 10, shuffled ages | 0.480 (0.05) | 0.660 (0.07) | 0.25 | 0.429 | 0.038 |
+| v2 lambda 10, d0 (with GAN) | 0.479 | 0.651 | 0.25 | 0.425 | 0.050 |
+| scVI (reference) | 0.544 | 0.700 | 0.27 | – | 0.905 |
+| scVI-Age v2 lambda 10 (reference) | 0.582 | 0.816 | 0.37 | – | 0.847 |
 
 Findings:
 1. **No age gain**: lambda 10 / 30 do not beat lambda 0 on any age metric beyond seed noise; the shuffled-age control
-   scores as high as real ages (Gur donor AUC 0.77).
+   scores as high as real ages (Gur donor AUC 0.66 vs 0.66, person level).
 2. **Memorisation, as in v1**: training age loss falls to ~0.05-0.07 for real AND shuffled ages, while the 11 held-out
    age donors stay at ~1.07-1.10 (= predicting the mean; ages standardised). With ~35 training donors, the age head
    learns donor identity, not age (log: `~/bmde521_data/logs/sccobra_age3_runs.log`).

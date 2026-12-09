@@ -8,6 +8,8 @@ code = lambda s: C.append(nbf.v4.new_code_cell(s))  # noqa: E731
 
 md("""# 05 – scVI-Age: scVI + the age module
 
+*Updated 2026-12-05: all Gur numbers are at PERSON level (91 samples = 53 people; `src/gur.py`, `docs/notes_weak_age_signal.md`).*
+
 **Question:** does adding the age module to scVI keep more age signal, without losing batch mixing or cell types?
 
 ```
@@ -22,7 +24,7 @@ cells ──► scVI encoder ──► z ─┬──► scVI decoder (dataset a
 | Age labels | **TRAIN donors only**; never test donors, never the external Gur data, never Ji / Boothby | `src/scvi_age.py: age_labels` |
 | Training | same as the scVI baseline: 10 latent dims, 2 layers, negative binomial, batch size 512, early stopping, Apple GPU | `src/scvi_age.py: run_scvi_age` |
 | Data | evaluation subset (≤ 500 cells per donor) + Gur 2022 fibroblasts: 86,522 cells | `scripts/run_scvi_age.py` |
-| Evaluation | integration (scib-metrics), external Gur (91 donors), wide-age test donors, simulation (test donors), markers and pathways (inside Gur) | `scripts/evaluate_scvi_age.py`, notebooks 03–04 |
+| Evaluation | integration (scib-metrics), external Gur (53 people; person level since 2026-12-05), wide-age test donors, simulation (test donors), markers and pathways (inside Gur) | `scripts/evaluate_scvi_age.py`, notebooks 03–04 |
 
 | Version | Age target | Labelled donors | Head | Loss weighting |
 |---|---|---|---|---|
@@ -63,7 +65,7 @@ cols = ['iLISI', 'KMeans ARI', 'wide_test_auc', 'gur_cell_auc', 'gur_donor_auc',
 v1.loc[[i for i in v1.index if not re.search(r'_s\\d+$', i)], cols].round(3)""")
 md("""| Finding | Evidence |
 |---|---|
-| The base (λ = 0) reproduces the scVI baseline | iLISI 0.071 vs 0.074, Gur Spearman 0.419 vs 0.415 |
+| The base (λ = 0) matches the scVI baseline on integration | iLISI 0.071 vs 0.074; on Gur it is higher (person level: Spearman 0.35 vs 0.27, donor AUC 0.81 vs 0.70; one scVI run) |
 | **The dataset adversary over-corrects** | mixing of Gur 10 % → 55–60 %, but only 16–22 % of Gur cells stay next to fibroblasts; KMeans ARI falls |
 | Large λ_age trades cell types for age | λ_age 1000: KMeans ARI 0.46 → 0.26 |
 | The v1 age head memorises the 35 training donors | training age loss ≈ 0.00 (log `scvi_age_v1_grid.log`) |""")
@@ -100,7 +102,7 @@ rt.round(3)""")
 
 md("""### Figure 1 – age signal on external donors vs cell-type quality
 
-x = robust KMeans ARI (mean of 10 k-means runs), y = Gur donor-level AUC (91 external donors). Error bars = SD over 3 seeds. Grey band = the 0.02 margin below base.""")
+x = robust KMeans ARI (mean of 10 k-means runs), y = Gur donor-level AUC (53 external people, person level). Error bars = SD over 3 seeds. Grey band = the 0.02 margin below base.""")
 code("""names = {'scvi_age_la0_ad0': ('Base scVI (λ=0)', COL['scVI']), 'scvi_age2_la3_ad0': ('scVI-Age λ=3', COL['scVI-Age']),
          'scvi_age2_la10_ad0': ('scVI-Age λ=10 (selected)', COL['scVI-Age']), 'scvi_age2_la30_ad0': ('scVI-Age λ=30', COL['scVI-Age']),
          'scvi_age2_la10_ad0_shuffled': ('Shuffled ages λ=10', COL['shuffled'])}
@@ -111,17 +113,17 @@ for k, (lab, c) in names.items():
     y, ys = s2.loc[k, ('gur_donor_auc', 'mean')], s2.loc[k, ('gur_donor_auc', 'sd')]
     ax.errorbar(x, y, xerr=xs, yerr=ys, fmt='o', ms=8, color=c, mec='white', mew=1.5, elinewidth=1, capsize=0, zorder=3)
     ax.annotate(lab, (x, y), xytext=(7, 4), textcoords='offset points', fontsize=7)
-ax.set_xlabel('Cell-type quality (robust KMeans ARI)'); ax.set_ylabel('Gur donor-level AUC (external, 91 donors)')
+ax.set_xlabel('Cell-type quality (robust KMeans ARI)'); ax.set_ylabel('Gur donor-level AUC (external, 53 people)')
 ax.set_xlim(base - 0.045, base + 0.03)
 ax.legend(fontsize=7, frameon=False, loc='lower left')
 ax.set_title('scVI-Age v2: age on new donors vs cell types', loc='left')
 fig.tight_layout(); fig.savefig(config.FIG_DIR / 'fig_scvi_age_tradeoff.png', dpi=200)""")
 md("""| Finding (v2) | Evidence |
 |---|---|
-| **The gain is age-specific** | Gur donor AUC: base 0.82 → scVI-Age λ = 10 **0.85**, shuffled ages **0.75** (gap ≈ 14 SD) |
+| **The gain is age-specific** | Gur donor AUC (person level): base 0.80 → scVI-Age λ = 10 **0.82**, shuffled ages **0.68** (seed SD 0.05) |
 | No memorisation | training age loss 0.07–0.44 (log `scvi_age_v2_runs.log`) |
 | Cell types and mixing kept at λ = 10 | robust ARI −0.004, kNN purity −0.004, iLISI −0.006; Gur cells next to fibroblasts 85 % (base 83 %) |
-| Continuous age ordering | unchanged at λ = 10 (Gur Spearman 0.44); λ = 30 reaches 0.48 (= Gur alone) but fails the rule |""")
+| Continuous age ordering | λ = 10: Gur Spearman 0.37 (p 0.02) vs base 0.35, shuffled 0.25; λ = 30: 0.39 (Gur alone 0.31) but fails the rule |""")
 
 md("""## 5. Simulation (notebook 04), **test donors only**
 
@@ -174,8 +176,8 @@ tab = gs[gs.Term.isin(panel)].groupby(['Term', 'group']).NES.agg(lambda s: f"{s.
 tab.unstack('group')[['Gur alone (reference)', 'scVI', 'scVI-Age', 'CellANOVA']].reindex(panel)""")
 md("""| Finding | Evidence |
 |---|---|
-| The reference is credible | Gur alone agrees with bulk skin ageing: GTEx Skin 70–79 Up NES +1.68 (FDR 0.07); top-200 overlap with GTEx Skin 60–69 Up p = 0.014 |
-| **Gene-level age effects: CellANOVA is the most faithful** | agreement with Gur alone: CellANOVA 0.39, scVI 0.14–0.22, scVI-Age 0.12–0.22 |
+| The reference is credible | Gur alone (person level) agrees with bulk skin ageing: GTEx Skin 70–79 Up NES +1.66 (FDR 0.03); top-200 overlap with GTEx Skin 70–79 Up 18 vs 7.9 expected, p = 0.0005 |
+| **Gene-level age effects: CellANOVA is the most faithful** | agreement with Gur alone: CellANOVA 0.38, scVI 0.15–0.23, scVI-Age 0.17–0.24 |
 | scVI and scVI-Age **flip or inflate** some sets | GTEx Skin 70–79 Up flipped; GenAge negative; SenMayo and EMT inflated (NES ≈ +2.5 to +4 vs reference ≈ +1) |
 | Marker-overlap counts are noisy | they vary more between seeds than between methods |
 
@@ -183,7 +185,7 @@ md("""| Finding | Evidence |
 
 | Test | scVI-Age v2 (λ = 10) vs scVI |
 |---|---|
-| External real ages (Gur, 91 donors), embedding | **better** young/old separation (donor AUC 0.85 vs 0.82); shuffled ages 0.75 |
+| External real ages (Gur, 53 people), embedding | **slightly better** young/old separation (donor AUC 0.82 vs 0.80); shuffled ages 0.68 |
 | Simulation, embedding | **better** under strong, full confounding (0.13 vs 0.00) |
 | Simulation and Gur, corrected expression (genes, pathways) | **same**: neither keeps gene-level age effects when age and dataset overlap |
 | Cell types, batch mixing | kept (within the 0.02 margin, robust metric) |
