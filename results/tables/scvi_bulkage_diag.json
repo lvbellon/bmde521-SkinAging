@@ -1,0 +1,20 @@
+{
+ "real": {
+  "gtex_alpha": 316.22776601683796,
+  "genes": 2597,
+  "gtex_n": 701,
+  "spearman_skin_explorer": 0.31489618020533633,
+  "n_skin_explorer": 82,
+  "auc_gur_women": 0.5210084033613445,
+  "n_gur_women": "17 young / 7 old"
+ },
+ "shuffled_gtex": {
+  "gtex_alpha": 100000.0,
+  "genes": 2597,
+  "gtex_n": 701,
+  "spearman_skin_explorer": -0.16841131972052095,
+  "n_skin_explorer": 82,
+  "auc_gur_women": 0.29411764705882354,
+  "n_gur_women": "17 young / 7 old"
+ }
+}
