@@ -89,3 +89,20 @@ Multiple methods: comparison 1 is reported for every method; a "better" claim ne
 - No hyperparameter tuning on blood test people; frozen settings only.
 - Results reported in the report whatever they show (main Results if pre-registered as here; supplement for any extra exploratory run, labelled exploratory).
 - Analyses close on **Sun Dec 13**. Anything unfinished is reported as not done.
+
+## 9. Step 0 decisions (2026-12-10, approved by the user before any subsample or embedding)
+
+People table: `results/tables/blood_conf_people.csv`. Pair: **dataset 1 = OneK1K** (holds the old majority at partial/strong), **dataset 2 = AIDA**. Lupus_controls not used (13 old women, 0 old men).
+
+| Level | OneK1K old / young | AIDA old / young | per sex: women (OneK1K old/young, AIDA old/young); men (same) |
+|---|---|---|---|
+| balanced | 50 / 108 | 50 / 108 | W 30/60, 30/60; M 20/48, 20/48 |
+| partial | 75 / 83 | 25 / 133 | W 45/45, 15/75; M 30/38, 10/58 |
+| strong | 90 / 68 | 10 / 148 | W 54/36, 6/84; M 36/32, 4/64 |
+
+Every level: 316 people (158 per dataset; 180 women, 136 men), 100 old and 216 young. The cap is AIDA's 32 old women and 27 old men (half of all old people sit in AIDA at "balanced").
+
+Deviations from sections 3 and 5, approved:
+1. **Size target**: ">= 10 in the smallest age group per dataset at strong" is met only with sexes pooled (AIDA old = 10); per sex it is 6 women and 4 men. Kept as is.
+2. **scVI-Age v2 and its shuffled control**: retrained per CV fold (ages from training folds only) on **1 CV repeat x 10 folds, seed 0** (not 5 repeats x 3 seeds), for cost. The other methods keep 5 repeats; repeat 0 uses the same folds.
+3. **CellANOVA**: control pool = **young people of the training folds only**, retrained per fold (1 repeat x 10 folds), so no test person's age is used. Implementation: CellANOVA's `integrate_key` = person (its intended sample-level use), control pool = training-fold young people of both datasets. Same drop rule (one attempt; dropped if it fails or takes > 6 h for one level).
