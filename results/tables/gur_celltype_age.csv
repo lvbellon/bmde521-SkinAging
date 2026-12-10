@@ -1,0 +1,7 @@
+group,n_young_women,n_old_women,n_people,cells,status,age_auc,age_lo,age_hi,age_null,age_p,sex_auc,sex_lo,sex_hi,sex_p,n_men,n_women_u60
+Fibroblasts,17,7,53,18494,tested,0.7394957983193278,0.48739495798319327,0.9495798319327731,0.5066666666666666,0.13930348258706468,0.8935064935064935,0.7688311688311689,0.9818181818181818,0.004975124378109453,11.0,35.0
+Pericytes,10,4,33,2475,tested,0.65,0.275,1.0,0.48633333333333334,0.2835820895522388,0.7012987012987013,0.487012987012987,0.8896103896103896,0.15920398009950248,7.0,22.0
+Vascular endothelial,1,3,12,970,not testable,,,,,,,,,,,
+T and NK cells,8,1,27,2366,not testable,,,,,,,,,,,
+Myeloid,9,2,29,2347,not testable,,,,,,,,,,,
+Keratinocytes,1,2,9,894,not testable,,,,,,,,,,,
