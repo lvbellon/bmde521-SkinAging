@@ -233,7 +233,7 @@ def embed(group, only=None, smoke=False):
         for _ in range(30):            # two queues may reach the same subsample: write once, atomically
             try:
                 if names.exists():
-                    assert (np.load(names) == a.obs_names.values.astype(str)).all(), "cell order changed"
+                    assert (np.load(names, allow_pickle=True).astype(str) == a.obs_names.values.astype(str)).all(), "cell order changed"
                 else:
                     tmp = d / f"obs_names.{group}.tmp.npy"
                     np.save(tmp, a.obs_names.values.astype(str))
