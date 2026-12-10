@@ -1,0 +1,2 @@
+n_gtex_donors,n_gtex_old,auc,ci_lo,ci_hi,null_mean,p_perm,diag_cv_auc_generated,diag_cv_auc_gtex_bulk,reference,n_young,n_old
+50,25,0.5210084033613446,0.2689075630252101,0.773109243697479,0.4851260504201681,0.43781094527363185,0.6000000000000001,0.7792,Gur-22-Ctrl003,17,7
