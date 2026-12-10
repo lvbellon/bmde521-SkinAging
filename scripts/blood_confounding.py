@@ -218,7 +218,7 @@ def embed_sccobra(a, d, smoke):
     if done(d, "sccobra"):
         return
     t0 = time.time()
-    keep = ~a.var_names.str.upper().str.startswith("MT-")   # scCobra drops MT genes itself, then fails on our list
+    keep = ~a.var_names.str.startswith(("ERCC", "MT-", "mt-"))   # scCobra drops these itself, then fails on our list
     z = gb.run_sccobra(a[:, keep].copy(), smoke=smoke, outdir=str(d / "sccobra_run"))
     save(d, "sccobra", z, {"seconds": time.time() - t0})
     log("sccobra", round(time.time() - t0), "s")
@@ -230,11 +230,19 @@ def embed(group, only=None, smoke=False):
         a, p = load_subsample(t, smoke)
         d = out_dir(t, smoke)
         names = d / "obs_names.npy"
-        if names.exists():
-            assert (np.load(names, allow_pickle=True) == a.obs_names.values).all(), "cell order changed"
-        else:
-            np.save(names, a.obs_names.values.astype(str))
-            a.obs[["person", "dataset", "sex", "age_group", "cell_type"]].to_csv(d / "obs.csv")
+        for _ in range(30):            # two queues may reach the same subsample: write once, atomically
+            try:
+                if names.exists():
+                    assert (np.load(names) == a.obs_names.values.astype(str)).all(), "cell order changed"
+                else:
+                    tmp = d / f"obs_names.{group}.tmp.npy"
+                    np.save(tmp, a.obs_names.values.astype(str))
+                    a.obs[["person", "dataset", "sex", "age_group", "cell_type"]].to_csv(d / f"obs.{group}.tmp.csv")
+                    (d / f"obs.{group}.tmp.csv").replace(d / "obs.csv")
+                    tmp.replace(names)
+                break
+            except (EOFError, ValueError, OSError):
+                time.sleep(2)
         log(t, group, "cells", a.n_obs, "genes", a.n_vars, "people", a.obs.person.nunique())
         t0 = time.time()
         {"base": lambda: embed_base(a, d, smoke), "age": lambda: embed_age(a, p, d, smoke),
