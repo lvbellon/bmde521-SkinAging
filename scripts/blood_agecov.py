@@ -254,7 +254,7 @@ def draw_inputs(t, F, P, cache):
 def score():
     F = full_counts()
     P = all_people(F)
-    cache, per, B = {}, [], {}
+    cache, per, B, unscorable = {}, [], {}, []
     for level in bc.LEVELS:
         for dr in bc.DRAWS:
             t = bc.tag(level, dr)
@@ -262,6 +262,10 @@ def score():
                 log(t, "scVI arms missing: not scored")
                 continue
             eff, ref_pt, boots, meta = draw_inputs(t, F, P, cache)
+            if meta["ref_young"] == 0 or meta["ref_old"] == 0:
+                log(t, "no reference young or old people left outside the subsample: not estimable", meta)
+                unscorable.append(meta)
+                continue
             for arm, e in eff.items():
                 if np.isnan(e).all():
                     continue
@@ -308,8 +312,11 @@ def score():
             s.loc["scVI-AgeCov", "n_draws"] == 5:
         a, sh = s.loc["scVI-AgeCov"], s.loc["scVI-AgeCov, shuffled ages"]
         shuf_zero = sh.ci_lo <= 0 <= sh.ci_hi
+        vs = ("better than" if a.diff_ci_lo > 0 else "worse than" if a.diff_ci_hi < 0 else "equal to")
         if not shuf_zero:
-            row = "4: the shuffled control is not near 0: the method is not age-specific; no claim"
+            row = ("4: the shuffled control is not near 0: the method is not age-specific; no claim. "
+                   f"(Against the classical model, scVI-AgeCov is also {vs} it: CI "
+                   f"[{a.diff_ci_lo:+.3f}, {a.diff_ci_hi:+.3f}].)")
         elif a.diff_ci_lo > 0:
             row = ("1: Protecting age inside scVI estimates the age effect better than pseudobulk regression "
                    "under confounding.")
@@ -321,6 +328,9 @@ def score():
         md.append(f"**Decision row {row}**")
     else:
         md.append("**Decision: not reached (strong level incomplete).**")
+    for lv in sorted({m["subsample"].split("_s")[0] for m in unscorable}):
+        md.append(f"\n**{lv}: not estimable.** Every young OneK1K person is in the subsample, so the reference "
+                  "(section 16.4) has no young people.")
     md += ["", "| Level | Arm | Spearman [95 % CI] | Minus classical [95 % CI] | Sign agreement, top 200 [95 % CI] |",
            "|---|---|---|---|---|"]
     for r in tab.itertuples():
