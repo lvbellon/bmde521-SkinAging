@@ -106,3 +106,7 @@ Deviations from sections 3 and 5, approved:
 1. **Size target**: ">= 10 in the smallest age group per dataset at strong" is met only with sexes pooled (AIDA old = 10); per sex it is 6 women and 4 men. Kept as is.
 2. **scVI-Age v2 and its shuffled control**: retrained per CV fold (ages from training folds only) on **1 CV repeat x 10 folds, seed 0** (not 5 repeats x 3 seeds), for cost. The other methods keep 5 repeats; repeat 0 uses the same folds.
 3. **CellANOVA**: control pool = **young people of the training folds only**, retrained per fold (1 repeat x 10 folds), so no test person's age is used. Implementation: CellANOVA's `integrate_key` = person (its intended sample-level use), control pool = training-fold young people of both datasets. Same drop rule (one attempt; dropped if it fails or takes > 6 h for one level).
+
+### 9.1 Drop decision (Dec 10, before any scoring)
+
+**CellANOVA dropped**, under the drop rule above (one attempt). On subsample `partial_s3`, fold 3, CellANOVA's own `calc_TE` step stopped with a numerical error from scipy `svds`: "ARPACK error 3: No shifts could be applied". Before the failure, 63 of 150 fold runs had finished: all of balanced, 3 of 5 partial subsamples, and 1 fold of strong. It was not rerun or patched. Its partial embeddings stay on disk but are not scored. No result of any method had been looked at when this was decided. Approved by the author.
