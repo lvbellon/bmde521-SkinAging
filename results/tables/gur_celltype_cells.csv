@@ -1,0 +1,262 @@
+group,person,cells,sex,grp
+Fibroblasts,Ctrl001,196,female,young
+Fibroblasts,Ctrl002,108,female,middle
+Fibroblasts,Ctrl003,2107,female,middle
+Fibroblasts,Ctrl004,205,male,middle
+Fibroblasts,Ctrl005,346,female,young
+Fibroblasts,Ctrl006,228,female,young
+Fibroblasts,Ctrl007,152,female,young
+Fibroblasts,Ctrl008,182,male,young
+Fibroblasts,Ctrl009,443,male,young
+Fibroblasts,Ctrl010,453,female,middle
+Fibroblasts,Ctrl011,292,female,young
+Fibroblasts,Ctrl012,217,female,middle
+Fibroblasts,Ctrl013,161,female,middle
+Fibroblasts,Ctrl014,606,male,middle
+Fibroblasts,Ctrl017,486,female,middle
+Fibroblasts,Ctrl018,152,female,young
+Fibroblasts,Ctrl019,493,female,middle
+Fibroblasts,Ctrl020,586,female,young
+Fibroblasts,Ctrl021,606,female,old
+Fibroblasts,Ctrl022,301,female,middle
+Fibroblasts,Ctrl023,414,female,middle
+Fibroblasts,Ctrl024,938,female,middle
+Fibroblasts,Ctrl025,841,male,middle
+Fibroblasts,Ctrl026,563,female,young
+Fibroblasts,Ctrl027,593,female,young
+Fibroblasts,Ctrl028,363,female,young
+Fibroblasts,Ctrl029,531,female,middle
+Fibroblasts,Ctrl030,385,female,middle
+Fibroblasts,Ctrl031,397,female,young
+Fibroblasts,Ctrl032,174,female,middle
+Fibroblasts,Ctrl033,241,female,young
+Fibroblasts,Ctrl034,208,female,middle
+Fibroblasts,Ctrl035,203,male,young
+Fibroblasts,Ctrl036,242,female,middle
+Fibroblasts,Ctrl037,500,female,old
+Fibroblasts,Ctrl038,206,male,middle
+Fibroblasts,Ctrl039,196,female,middle
+Fibroblasts,Ctrl040,62,male,young
+Fibroblasts,Ctrl041,75,female,young
+Fibroblasts,Ctrl042,102,female,young
+Fibroblasts,Ctrl043,68,female,young
+Fibroblasts,Ctrl044,129,female,young
+Fibroblasts,Ctrl046,108,female,middle
+Fibroblasts,Ctrl047,126,female,middle
+Fibroblasts,Ctrl048,74,female,young
+Fibroblasts,Ctrl049,77,male,young
+Fibroblasts,Ctrl050,82,male,young
+Fibroblasts,Ctrl051,500,female,old
+Fibroblasts,Ctrl052,548,female,old
+Fibroblasts,Ctrl053,548,female,old
+Fibroblasts,Ctrl055,143,female,old
+Fibroblasts,Ctrl056,61,female,old
+Fibroblasts,Ctrl060,476,male,middle
+Keratinocytes,Ctrl001,5,female,young
+Keratinocytes,Ctrl002,8,female,middle
+Keratinocytes,Ctrl003,114,female,middle
+Keratinocytes,Ctrl004,5,male,middle
+Keratinocytes,Ctrl005,2,female,young
+Keratinocytes,Ctrl007,33,female,young
+Keratinocytes,Ctrl008,6,male,young
+Keratinocytes,Ctrl009,4,male,young
+Keratinocytes,Ctrl010,9,female,middle
+Keratinocytes,Ctrl012,1,female,middle
+Keratinocytes,Ctrl013,2,female,middle
+Keratinocytes,Ctrl014,8,male,middle
+Keratinocytes,Ctrl017,3,female,middle
+Keratinocytes,Ctrl018,3,female,young
+Keratinocytes,Ctrl019,3,female,middle
+Keratinocytes,Ctrl020,3,female,young
+Keratinocytes,Ctrl021,8,female,old
+Keratinocytes,Ctrl022,6,female,middle
+Keratinocytes,Ctrl023,1,female,middle
+Keratinocytes,Ctrl024,78,female,middle
+Keratinocytes,Ctrl025,254,male,middle
+Keratinocytes,Ctrl026,2,female,young
+Keratinocytes,Ctrl027,5,female,young
+Keratinocytes,Ctrl028,7,female,young
+Keratinocytes,Ctrl029,23,female,middle
+Keratinocytes,Ctrl030,1,female,middle
+Keratinocytes,Ctrl031,13,female,young
+Keratinocytes,Ctrl032,2,female,middle
+Keratinocytes,Ctrl033,1,female,young
+Keratinocytes,Ctrl034,99,female,middle
+Keratinocytes,Ctrl035,4,male,young
+Keratinocytes,Ctrl036,1,female,middle
+Keratinocytes,Ctrl037,6,female,old
+Keratinocytes,Ctrl039,2,female,middle
+Keratinocytes,Ctrl044,4,female,young
+Keratinocytes,Ctrl048,7,female,young
+Keratinocytes,Ctrl051,1,female,old
+Keratinocytes,Ctrl052,3,female,old
+Keratinocytes,Ctrl053,6,female,old
+Keratinocytes,Ctrl055,72,female,old
+Keratinocytes,Ctrl056,104,female,old
+Keratinocytes,Ctrl060,117,male,middle
+Myeloid,Ctrl001,130,female,young
+Myeloid,Ctrl002,69,female,middle
+Myeloid,Ctrl003,157,female,middle
+Myeloid,Ctrl004,48,male,middle
+Myeloid,Ctrl005,73,female,young
+Myeloid,Ctrl006,67,female,young
+Myeloid,Ctrl007,27,female,young
+Myeloid,Ctrl008,66,male,young
+Myeloid,Ctrl009,57,male,young
+Myeloid,Ctrl010,60,female,middle
+Myeloid,Ctrl011,37,female,young
+Myeloid,Ctrl012,89,female,middle
+Myeloid,Ctrl013,78,female,middle
+Myeloid,Ctrl014,69,male,middle
+Myeloid,Ctrl017,127,female,middle
+Myeloid,Ctrl018,73,female,young
+Myeloid,Ctrl019,122,female,middle
+Myeloid,Ctrl020,100,female,young
+Myeloid,Ctrl021,86,female,old
+Myeloid,Ctrl022,104,female,middle
+Myeloid,Ctrl023,69,female,middle
+Myeloid,Ctrl024,112,female,middle
+Myeloid,Ctrl025,74,male,middle
+Myeloid,Ctrl026,1,female,young
+Myeloid,Ctrl027,3,female,young
+Myeloid,Ctrl028,77,female,young
+Myeloid,Ctrl029,113,female,middle
+Myeloid,Ctrl030,120,female,middle
+Myeloid,Ctrl031,61,female,young
+Myeloid,Ctrl033,1,female,young
+Myeloid,Ctrl034,3,female,middle
+Myeloid,Ctrl035,54,male,young
+Myeloid,Ctrl036,1,female,middle
+Myeloid,Ctrl037,28,female,old
+Myeloid,Ctrl049,1,male,young
+Pericytes,Ctrl001,80,female,young
+Pericytes,Ctrl002,31,female,middle
+Pericytes,Ctrl003,374,female,middle
+Pericytes,Ctrl004,67,male,middle
+Pericytes,Ctrl005,36,female,young
+Pericytes,Ctrl006,79,female,young
+Pericytes,Ctrl007,27,female,young
+Pericytes,Ctrl008,81,male,young
+Pericytes,Ctrl009,173,male,young
+Pericytes,Ctrl010,50,female,middle
+Pericytes,Ctrl011,21,female,young
+Pericytes,Ctrl012,12,female,middle
+Pericytes,Ctrl013,20,female,middle
+Pericytes,Ctrl014,82,male,middle
+Pericytes,Ctrl017,91,female,middle
+Pericytes,Ctrl018,5,female,young
+Pericytes,Ctrl019,99,female,middle
+Pericytes,Ctrl020,36,female,young
+Pericytes,Ctrl021,89,female,old
+Pericytes,Ctrl022,23,female,middle
+Pericytes,Ctrl023,55,female,middle
+Pericytes,Ctrl024,130,female,middle
+Pericytes,Ctrl025,168,male,middle
+Pericytes,Ctrl026,46,female,young
+Pericytes,Ctrl027,47,female,young
+Pericytes,Ctrl028,25,female,young
+Pericytes,Ctrl029,45,female,middle
+Pericytes,Ctrl030,30,female,middle
+Pericytes,Ctrl031,109,female,young
+Pericytes,Ctrl032,14,female,middle
+Pericytes,Ctrl033,12,female,young
+Pericytes,Ctrl034,58,female,middle
+Pericytes,Ctrl035,18,male,young
+Pericytes,Ctrl036,16,female,middle
+Pericytes,Ctrl037,26,female,old
+Pericytes,Ctrl038,24,male,middle
+Pericytes,Ctrl039,5,female,middle
+Pericytes,Ctrl040,4,male,young
+Pericytes,Ctrl041,14,female,young
+Pericytes,Ctrl042,5,female,young
+Pericytes,Ctrl043,1,female,young
+Pericytes,Ctrl044,6,female,young
+Pericytes,Ctrl046,13,female,middle
+Pericytes,Ctrl047,17,female,middle
+Pericytes,Ctrl048,8,female,young
+Pericytes,Ctrl049,17,male,young
+Pericytes,Ctrl050,9,male,young
+Pericytes,Ctrl051,83,female,old
+Pericytes,Ctrl052,13,female,old
+Pericytes,Ctrl053,38,female,old
+Pericytes,Ctrl055,6,female,old
+Pericytes,Ctrl056,7,female,old
+Pericytes,Ctrl060,132,male,middle
+T and NK cells,Ctrl001,99,female,young
+T and NK cells,Ctrl002,45,female,middle
+T and NK cells,Ctrl003,131,female,middle
+T and NK cells,Ctrl004,138,male,middle
+T and NK cells,Ctrl005,75,female,young
+T and NK cells,Ctrl006,81,female,young
+T and NK cells,Ctrl007,29,female,young
+T and NK cells,Ctrl008,74,male,young
+T and NK cells,Ctrl009,64,male,young
+T and NK cells,Ctrl010,158,female,middle
+T and NK cells,Ctrl011,35,female,young
+T and NK cells,Ctrl012,64,female,middle
+T and NK cells,Ctrl013,134,female,middle
+T and NK cells,Ctrl014,117,male,middle
+T and NK cells,Ctrl017,113,female,middle
+T and NK cells,Ctrl018,42,female,young
+T and NK cells,Ctrl019,146,female,middle
+T and NK cells,Ctrl020,147,female,young
+T and NK cells,Ctrl021,102,female,old
+T and NK cells,Ctrl022,132,female,middle
+T and NK cells,Ctrl023,122,female,middle
+T and NK cells,Ctrl024,67,female,middle
+T and NK cells,Ctrl025,93,male,middle
+T and NK cells,Ctrl027,2,female,young
+T and NK cells,Ctrl029,30,female,middle
+T and NK cells,Ctrl030,48,female,middle
+T and NK cells,Ctrl031,27,female,young
+T and NK cells,Ctrl035,53,male,young
+T and NK cells,Ctrl037,12,female,old
+Vascular endothelial,Ctrl001,18,female,young
+Vascular endothelial,Ctrl002,9,female,middle
+Vascular endothelial,Ctrl003,258,female,middle
+Vascular endothelial,Ctrl004,8,male,middle
+Vascular endothelial,Ctrl005,3,female,young
+Vascular endothelial,Ctrl006,12,female,young
+Vascular endothelial,Ctrl007,19,female,young
+Vascular endothelial,Ctrl008,10,male,young
+Vascular endothelial,Ctrl009,23,male,young
+Vascular endothelial,Ctrl010,27,female,middle
+Vascular endothelial,Ctrl012,2,female,middle
+Vascular endothelial,Ctrl013,6,female,middle
+Vascular endothelial,Ctrl014,15,male,middle
+Vascular endothelial,Ctrl017,19,female,middle
+Vascular endothelial,Ctrl018,3,female,young
+Vascular endothelial,Ctrl019,6,female,middle
+Vascular endothelial,Ctrl020,10,female,young
+Vascular endothelial,Ctrl021,20,female,old
+Vascular endothelial,Ctrl022,6,female,middle
+Vascular endothelial,Ctrl023,10,female,middle
+Vascular endothelial,Ctrl024,88,female,middle
+Vascular endothelial,Ctrl025,57,male,middle
+Vascular endothelial,Ctrl026,12,female,young
+Vascular endothelial,Ctrl027,6,female,young
+Vascular endothelial,Ctrl028,9,female,young
+Vascular endothelial,Ctrl029,29,female,middle
+Vascular endothelial,Ctrl030,15,female,middle
+Vascular endothelial,Ctrl031,35,female,young
+Vascular endothelial,Ctrl032,2,female,middle
+Vascular endothelial,Ctrl033,4,female,young
+Vascular endothelial,Ctrl034,121,female,middle
+Vascular endothelial,Ctrl035,7,male,young
+Vascular endothelial,Ctrl036,6,female,middle
+Vascular endothelial,Ctrl037,16,female,old
+Vascular endothelial,Ctrl038,3,male,middle
+Vascular endothelial,Ctrl039,4,female,middle
+Vascular endothelial,Ctrl043,3,female,young
+Vascular endothelial,Ctrl044,2,female,young
+Vascular endothelial,Ctrl046,11,female,middle
+Vascular endothelial,Ctrl047,4,female,middle
+Vascular endothelial,Ctrl048,5,female,young
+Vascular endothelial,Ctrl049,8,male,young
+Vascular endothelial,Ctrl050,4,male,young
+Vascular endothelial,Ctrl051,24,female,old
+Vascular endothelial,Ctrl052,12,female,old
+Vascular endothelial,Ctrl053,5,female,old
+Vascular endothelial,Ctrl055,5,female,old
+Vascular endothelial,Ctrl056,48,female,old
+Vascular endothelial,Ctrl060,240,male,middle
