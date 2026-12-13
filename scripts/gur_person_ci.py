@@ -57,6 +57,9 @@ FAMILIES = {
     "Geneformer (zero-shot, full 768-d)": r"geneformer_d768",
     "scVI, age-mix reweighted": r"scvi_reweight_s[0-2]",
     "scVI, resampled (equal weights)": r"scvi_resample_s[0-2]",
+    "scVI-BulkAge (exploratory)": r"scvi_bulkage_all(_s[12])?",
+    "scVI-BulkAge, no Gur targets": r"scvi_bulkage_nogur(_s[12])?",
+    "scVI-BulkAge, shuffled GTEx ages": r"scvi_bulkage_shuf(_s[12])?",
 }
 COMPARISONS = [("scVI-Age v2", "scVI"), ("scVI", "Gur alone (reference)"),
                ("scVI", "Gur alone, 10 PCs (same size as integrated)"),
@@ -76,6 +79,8 @@ COMPARISONS = [("scVI-Age v2", "scVI"), ("scVI", "Gur alone (reference)"),
                ("scVI, age-mix reweighted", "scVI, resampled (equal weights)"),
                ("scVI, resampled (equal weights)", "scVI"),
                ("Geneformer (zero-shot, full 768-d)", "Gur alone (reference)"),
+               ("scVI-BulkAge (exploratory)", "scVI"), ("scVI-BulkAge (exploratory)", "scVI-BulkAge, shuffled GTEx ages"),
+               ("scVI-BulkAge, no Gur targets", "scVI"), ("scVI-BulkAge (exploratory)", "scVI-Age v2"),
                ("scVI", "Harmony"), ("scVI", "scCobra"), ("scVI", "No integration (PCA)"), ("scVI", "CellANOVA")]
 
 
