@@ -22,9 +22,19 @@ import blood_confounding as bc  # noqa: E402
 from src import config  # noqa: E402
 
 FAMS = {f: ms for f, (ms, k) in bc.FAMILIES.items() if f not in ("CellANOVA",)}
-LEVELS = ("balanced", "strong")
+LEVELS = ("balanced", "partial", "strong")
 PROBE = "linear"
 OUT = config.TABLE_DIR / "blood_conf_explore_by_dataset"
+
+
+SEXES_X = ("female", "male", "both")   # both = women and men pooled (added 2026-12-13, same session)
+
+
+def _strata(p, sex):
+    if sex != "both":
+        return bc.strata_index(p, sex)
+    f, m = bc.strata_index(p, "female"), bc.strata_index(p, "male")
+    return {ds: (np.concatenate([f[ds][0], m[ds][0]]), np.concatenate([f[ds][1], m[ds][1]])) for ds in f}
 
 
 def load_scores():
@@ -45,8 +55,8 @@ def main():
     for level in LEVELS:
         lt = [bc.tag(level, dr) for dr in bc.DRAWS]
         P = {t: bc.people(t) for t in lt}
-        for sex in bc.SEXES:
-            st = {t: bc.strata_index(P[t], sex) for t in lt}
+        for sex in SEXES_X:
+            st = {t: _strata(P[t], sex) for t in lt}
             for ds in (bc.DS1, bc.DS2):
                 n_old, n_young = len(st[lt[0]][ds][0]), len(st[lt[0]][ds][1])
                 B = {f: np.empty(bc.N_BOOT) for f in FAMS}
@@ -68,7 +78,7 @@ def main():
     tab = pd.DataFrame(rows)
     # strong - balanced per dataset (independent resamples of the two levels, as in Amendment 15 comparison 2)
     d = []
-    for sex in bc.SEXES:
+    for sex in SEXES_X:
         for ds in (bc.DS1, bc.DS2):
             for f in FAMS:
                 a = tab.set_index(["level", "sex", "dataset", "family"]).auc
@@ -90,6 +100,40 @@ def main():
                   f"{b.auc:.3f} [{b.ci_lo:.3f}, {b.ci_hi:.3f}] | {s.auc:.3f} [{s.ci_lo:.3f}, {s.ci_hi:.3f}] | "
                   f"{r.diff:+.3f} [{r.ci_lo:+.3f}, {r.ci_hi:+.3f}] |")
     OUT.with_suffix(".md").write_text("\n".join(md) + "\n")
+    print("\n".join(md))
+    integration_check(tab, boot)
+
+
+REF = "Each dataset alone (PCA 50)"
+CHECK = config.TABLE_DIR / "blood_conf_explore_integration_check"
+
+
+def integration_check(tab, boot):
+    """Idea 2 (practical check): within each dataset, age AUC after integration minus the AUC of that dataset
+    analysed alone (no integration needed), on the same bootstrap resamples (paired)."""
+    ti = tab.set_index(["level", "sex", "dataset", "family"])
+    rows = []
+    for (level, sex, ds, f), r in ti.iterrows():
+        if f == REF:
+            continue
+        x = boot[(level, sex, ds, f)] - boot[(level, sex, ds, REF)]
+        rows.append(dict(level=level, sex=sex, dataset=ds, family=f, n_old=r.n_old, n_young=r.n_young, auc=r.auc,
+                         auc_alone=ti.loc[(level, sex, ds, REF), "auc"], loss=r.auc - ti.loc[(level, sex, ds, REF), "auc"],
+                         ci_lo=np.percentile(x, 2.5), ci_hi=np.percentile(x, 97.5), flagged=bool(np.percentile(x, 97.5) < 0)))
+    c = pd.DataFrame(rows)
+    c.to_csv(CHECK.with_suffix(".csv"), index=False)
+    md = ["# EXPLORATORY: integration check by dataset (not pre-registered)", "",
+          "Within each dataset: age AUC (old vs young, linear probe, out-of-fold) after integration minus the AUC of "
+          "the same dataset analysed alone (PCA 50, no integration). Negative with a CI below 0 = integration removed "
+          "age in that dataset (**flagged**). Paired bootstrap (4,000; draws and people). Asked on 2026-12-13 after "
+          "the primary results were seen. Supplement only.", "",
+          "| Level | Sex | Dataset | Old / young | Method | AUC integrated | AUC alone | Integrated - alone [95 % CI] |",
+          "|---|---|---|---|---|---|---|---|"]
+    for r in c[c.family != "scVI-Age v2, shuffled ages"].itertuples():
+        mark = " **flagged**" if r.flagged else ""
+        md.append(f"| {r.level} | {r.sex} | {r.dataset} | {int(r.n_old)}/{int(r.n_young)} | {r.family} | {r.auc:.3f} | "
+                  f"{r.auc_alone:.3f} | {r.loss:+.3f} [{r.ci_lo:+.3f}, {r.ci_hi:+.3f}]{mark} |")
+    CHECK.with_suffix(".md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
 
