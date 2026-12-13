@@ -150,7 +150,7 @@ def run_ca(a, conditional, age_group=None, adv_mask=None, smoke=False):
         b, None, join="inner", profile="RNA", target_sum=None, n_top_features=list(b.var_names), batch_size=64,
         chunk_size=20000, min_features=0, min_cells=0, fraction=None, n_obs=None, processed=False, use_layer="X",
         backed=False, batch_name="batch", batch_key="batch", keep_mt=False, log=create_logger("scCobra-CA"),
-        num_workers=0 if smoke else 2)
+        num_workers=0)   # 2026-12-13: workers deadlocked in libomp after fork; data loading only, results unchanged
     g = proc.obs["age_cell"].astype(str).values
     onehot = np.stack([g == "young", g == "old"], 1).astype(np.float32)
     amask = proc.obs["adv_cell"].astype(bool).values
