@@ -62,6 +62,8 @@ FAMILIES = {
     "scVI-BulkAge, shuffled GTEx ages": r"scvi_bulkage_shuf(_s[12])?",
     "MrVI z, sample-aware (exploratory)": r"mrvi_z(_s[12])?",
     "MrVI u, sample-blind": r"mrvi_u(_s[12])?",
+    "scCross (integration, 10 PCs)": r"sccross_int_d10(_s[12])?",
+    "scCross (integration, 50-d)": r"sccross_int_d50(_s[12])?",
 }
 COMPARISONS = [("scVI-Age v2", "scVI"), ("scVI", "Gur alone (reference)"),
                ("scVI", "Gur alone, 10 PCs (same size as integrated)"),
@@ -85,6 +87,7 @@ COMPARISONS = [("scVI-Age v2", "scVI"), ("scVI", "Gur alone (reference)"),
                ("scVI-BulkAge, no Gur targets", "scVI"), ("scVI-BulkAge (exploratory)", "scVI-Age v2"),
                ("MrVI z, sample-aware (exploratory)", "scVI"), ("MrVI u, sample-blind", "scVI"),
                ("MrVI z, sample-aware (exploratory)", "MrVI u, sample-blind"),
+               ("scCross (integration, 10 PCs)", "scVI"), ("scCross (integration, 50-d)", "scVI"),
                ("scVI", "Harmony"), ("scVI", "scCobra"), ("scVI", "No integration (PCA)"), ("scVI", "CellANOVA")]
 
 
