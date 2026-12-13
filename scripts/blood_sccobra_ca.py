@@ -217,6 +217,127 @@ def embed(draws, arms, smoke=False):
                 raise SystemExit(f"scCobra-CA dropped (17.5): {t}/{name} took {info['seconds']:.0f} s")
 
 
+# ------------------------------------------------------------------ score (17.4)
+SCORES17 = bc.CONF / "scores_a17"
+FAM17 = {   # family: (members, kind, where)  where: a15 = cached Amendment 15 scores, a17 = new embeddings
+    "scVI": (["scvi_s0", "scvi_s1", "scvi_s2"], "plain", "a15"),
+    "scCobra (base)": (["sccobra"], "plain", "a15"),
+    "scCobra-adv": (["sccobra_adv"], "plain", "a17"),
+    "scCobra-CA": (["sccobra_ca"], "fold", "a17"),
+    "scCobra-CA, shuffled ages": (["sccobra_ca_shuffled"], "fold", "a17"),
+}
+COMPARE17 = [("scCobra-CA", "scCobra-adv", True), ("scCobra-CA", "scCobra (base)", True), ("scCobra-CA", "scVI", True),
+             ("scCobra-CA", "scCobra-CA, shuffled ages", False)]   # True = in the Bonferroni family of 3
+
+
+def _a17_oof(*job):
+    bc.EMB, bc.SCORES = EMB17, SCORES17   # worker processes import blood_confounding afresh
+    return bc.cached_oof(*job)
+
+
+def complete_draws():
+    out = []
+    for dr in bc.DRAWS:
+        t = bc.tag("strong", dr)
+        if all(_available17(t, m, k) for f, (ms, k, w) in FAM17.items() if w == "a17" for m in ms):
+            out.append(t)
+    return out
+
+
+def _available17(t, m, k):
+    d = EMB17 / t
+    return all((d / f"{m}_f{f}.npy").exists() for f in range(bc.FOLDS)) if k == "fold" else (d / f"{m}.npy").exists()
+
+
+def score(n_jobs=4):
+    from joblib import Parallel, delayed
+    tags = complete_draws()
+    assert tags, "no complete draw"
+    bc.log("A17 scoring draws", tags)
+    jobs = [(t, m, k, pr) for t in tags for f, (ms, k, w) in FAM17.items() if w == "a17" for m in ms
+            for pr in ("linear", "knn")]
+    Parallel(n_jobs=n_jobs, verbose=5)(delayed(_a17_oof)(*j) for j in jobs)
+    S = {}
+    for t in tags:
+        for f, (ms, k, w) in FAM17.items():
+            for m in ms:
+                for pr in ("linear", "knn"):
+                    src = (bc.CONF / "scores") if w == "a15" else SCORES17
+                    S[(t, m, pr)] = pd.read_csv(src / f"{t}__{m}__{pr}.csv", index_col=0).iloc[:, 0]
+    # trade-off metrics (fold 0 for fold methods), scVI and base scCobra from Amendment 15
+    bc.EMB = EMB17
+    tm = []
+    for t in tags:
+        obs = bc.subsample_obs(t)
+        for f in ("scCobra-adv", "scCobra-CA", "scCobra-CA, shuffled ages"):
+            ms, k, _ = FAM17[f]
+            il, ari = bc.ilisi_ari(np.load(EMB17 / t / (f"{ms[0]}_f0.npy" if k == "fold" else f"{ms[0]}.npy")), obs)
+            tm.append(dict(subsample=t, family=f, iLISI=il, kmeans_ari_robust=ari))
+    a15 = pd.read_csv(config.TABLE_DIR / "blood_conf_tradeoff_runs.csv")
+    a15 = a15[a15.subsample.isin(tags) & a15.family.isin(["scVI", "scCobra"])].replace({"scCobra": "scCobra (base)"})
+    tm = pd.concat([pd.DataFrame(tm), a15[["subsample", "family", "iLISI", "kmeans_ari_robust"]]])
+    tm.to_csv(config.TABLE_DIR / "blood_sccobra_ca_tradeoff_runs.csv", index=False)
+    agg = tm.groupby("family")[["iLISI", "kmeans_ari_robust"]].mean()
+    ref = agg.loc["scVI"]
+    rng = np.random.default_rng(17)
+    P = {t: bc.people(t) for t in tags}
+    rows, diffs = [], []
+    bonf = 0.05 / sum(c[2] for c in COMPARE17)
+    for sex in bc.SEXES:
+        st = {t: bc.strata_index(P[t], sex) for t in tags}
+        B = {(f, pr): np.empty(bc.N_BOOT) for f in FAM17 for pr in ("linear", "knn")}
+        for i in range(bc.N_BOOT):
+            idx = [(tags[j], {ds: (rng.integers(0, len(o), len(o)), rng.integers(0, len(y), len(y)))
+                              for ds, (o, y) in st[tags[j]].items()}) for j in rng.choice(len(tags), len(tags))]
+            for f, (ms, k, w) in FAM17.items():
+                mem = rng.integers(0, len(ms), len(idx))
+                for pr in ("linear", "knn"):
+                    B[(f, pr)][i] = np.mean([bc.within_auc(S[(t, ms[mm], pr)], st[t], ix)
+                                             for (t, ix), mm in zip(idx, mem)])
+        for pr in ("linear", "knn"):
+            auc = {f: np.mean([bc.within_auc(S[(t, m, pr)], st[t]) for t in tags for m in ms])
+                   for f, (ms, k, w) in FAM17.items()}
+            for f in FAM17:
+                rows.append(dict(sex=sex, probe=pr, family=f, n_draws=len(tags), auc=auc[f],
+                                 ci_lo=np.percentile(B[(f, pr)], 2.5), ci_hi=np.percentile(B[(f, pr)], 97.5),
+                                 iLISI=agg.loc[f, "iLISI"], kmeans_ari_robust=agg.loc[f, "kmeans_ari_robust"],
+                                 passes_selection_rule=bool(agg.loc[f, "iLISI"] >= ref.iLISI - 0.02 and
+                                                            agg.loc[f, "kmeans_ari_robust"] >= ref.kmeans_ari_robust - 0.02)))
+            for a, b, inb in COMPARE17:
+                d = B[(a, pr)] - B[(b, pr)]
+                lv = bonf if inb else 0.05
+                diffs.append(dict(sex=sex, probe=pr, comparison=f"{a} - {b}", bonferroni=inb, diff=auc[a] - auc[b],
+                                  ci_lo=np.percentile(d, 2.5), ci_hi=np.percentile(d, 97.5),
+                                  adj_lo=np.percentile(d, 100 * lv / 2), adj_hi=np.percentile(d, 100 * (1 - lv / 2))))
+        bc.log("bootstrap", sex)
+    tab, dif = pd.DataFrame(rows), pd.DataFrame(diffs)
+    tab.to_csv(config.TABLE_DIR / "blood_sccobra_ca.csv", index=False)
+    dif.to_csv(config.TABLE_DIR / "blood_sccobra_ca_diff.csv", index=False)
+    lin = dif[dif.probe == "linear"].set_index(["comparison", "sex"])
+
+    def both_pos(c, col="adj_lo"):
+        return all(lin.loc[(c, sx), col] > 0 for sx in bc.SEXES)
+    passes = bool(tab[(tab.family == "scCobra-CA")].passes_selection_rule.iloc[0])
+    claim = both_pos("scCobra-CA - scCobra-adv") and both_pos("scCobra-CA - scCobra-CA, shuffled ages", "ci_lo") and passes
+    md = ["# Amendment 17 decision (generated by scripts/blood_sccobra_ca.py score)", "",
+          f"Draws scored: {len(tags)} of 5 ({', '.join(tags)}); the rest were not done by the deadline."
+          if len(tags) < 5 else "Draws scored: 5 of 5.", "",
+          ("**Claim (17.4): conditioning the adversary on age keeps more age.**" if claim else
+           "**No claim (17.4):** scCobra-CA does not beat scCobra-adv with a Bonferroni CI above 0 in both sexes, "
+           "and beat its shuffled control, and pass the selection rule, all at once.")
+          + f" scCobra-CA passes the selection rule: {passes}.", "",
+          "| Comparison (linear probe) | Sex | Diff | 95 % CI | Bonferroni CI (3 comparisons) |", "|---|---|---|---|---|"]
+    for r in dif[dif.probe == "linear"].itertuples():
+        md.append(f"| {r.comparison} | {r.sex} | {r.diff:+.3f} | [{r.ci_lo:+.3f}, {r.ci_hi:+.3f}] | "
+                  + (f"[{r.adj_lo:+.3f}, {r.adj_hi:+.3f}]" if r.bonferroni else "not in the family") + " |")
+    md += ["", "| Arm | Sex | AUC linear [95 % CI] | iLISI | robust ARI | Passes selection rule |", "|---|---|---|---|---|---|"]
+    for r in tab[tab.probe == "linear"].itertuples():
+        md.append(f"| {r.family} | {r.sex} | {r.auc:.3f} [{r.ci_lo:.3f}, {r.ci_hi:.3f}] | {r.iLISI:.3f} | "
+                  f"{r.kmeans_ari_robust:.3f} | {r.passes_selection_rule} |")
+    (config.TABLE_DIR / "blood_sccobra_ca_decision.md").write_text("\n".join(md) + "\n")
+    print("\n".join(md))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=["embed", "score"])
@@ -227,4 +348,4 @@ if __name__ == "__main__":
     if args.step == "embed":
         embed(args.draws, args.arms, args.smoke)
     else:
-        raise SystemExit("score step: written once the embeddings exist")
+        score()
