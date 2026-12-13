@@ -4,10 +4,11 @@
 |---|---|---|
 | fig_report2_gur.png | women-only Gur donor AUC with 95 % person-level CI, linear and kNN probe, per method family | gur_person_ci.csv |
 | fig_report3_age_module.png | (a) difference to scVI with 95 % CI per age-module version; (b) person structure vs age-loss strength (v1) | gur_person_ci_diff.csv, person_structure.csv |
+| fig_report5_unagi.png | (a) UNAGI pathway scores, real vs shuffled ages; (b) agreement real-vs-shuffled vs shuffled-vs-shuffled | unagi_gur_pathways_all.csv, unagi_gur_shuffled_pathways_all.csv, unagi_null_pairs.csv |
 | fig_report4_people.png | (a) GTEx power vs number of old people (17 young); (b) person structure vs Gur cells kept next to their cell type | gtex_power.csv, person_structure.csv, scvi_age_newversions_gur.csv, gur_external.csv |
 Colours: reference categorical palette slots 1-3 (blue, orange, aqua; validated set) + grey for references; every
 colour is paired with a marker shape, so identity never relies on colour alone.
-Usage: python scripts/make_report_figures.py
+Usage: python scripts/make_report_figures.py [fig2 fig3 fig4 fig5]   (default: all)
 """
 import re
 import sys
@@ -155,9 +156,54 @@ def fig4():
     plt.close(fig)
 
 
+def fig5():
+    real = pd.read_csv(T / "unagi_gur_pathways_all.csv").set_index("item")
+    shuf = pd.read_csv(T / "unagi_gur_shuffled_pathways_all.csv").set_index("item")
+    j = real[["perturbation score", "pval_adjusted"]].join(shuf[["perturbation score"]], rsuffix="_shuf", how="inner")
+    sig = j.pval_adjusted < 0.05
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.6, 3.3), gridspec_kw={"width_ratios": [1, 1.25]})
+    a.plot(j["perturbation score"][~sig], j["perturbation score_shuf"][~sig], "o", color=GREY, ms=2.5, alpha=0.5,
+           mew=0, label="other pathways")
+    a.plot(j["perturbation score"][sig], j["perturbation score_shuf"][sig], "o", color=BLUE, ms=3.5, mec="white",
+           mew=0.4, label="significant with real ages")
+    lo, hi = j[["perturbation score", "perturbation score_shuf"]].min().min(), j[["perturbation score",
+                                                                                 "perturbation score_shuf"]].max().max()
+    a.plot([lo, hi], [lo, hi], color=INK2, lw=1, ls="--")
+    rho = j["perturbation score"].corr(j["perturbation score_shuf"], method="spearman")
+    a.text(0.04, 0.93, f"Spearman {rho:.2f}, {len(j):,} pathways", transform=a.transAxes, fontsize=7.5, color=INK)
+    a.set_xlabel("Perturbation score, real ages")
+    a.set_ylabel("Perturbation score, shuffled ages")
+    a.set_title("a  UNAGI pathways: real vs shuffled ages", fontsize=9, loc="left", color=INK)
+    a.legend(loc="lower right", fontsize=7, markerscale=1.5)
+
+    pr = pd.read_csv(T / "unagi_null_pairs.csv")
+    rows = [("Compounds, Spearman", "compounds", "spearman_scores"), ("Pathways, Spearman", "pathways", "spearman_scores"),
+            ("Pathways, size removed", "pathways", "partial_spearman_size"),
+            ("Significant pathways, Jaccard", "pathways", "sig_jaccard"), ("Top-20 pathways, Jaccard", "pathways",
+                                                                           "top20_jaccard")]
+    for i, (lab, kind, col) in enumerate(rows):
+        for typ, c, mk, off in (("real_vs_shuffled", BLUE, "o", -0.13), ("shuffled_vs_shuffled", ORANGE, "D", 0.13)):
+            v = pr[(pr.kind == kind) & (pr.type == typ)][col]
+            b.plot(v, np.full(len(v), i + off), mk, color=c, ms=5, mec="white", mew=0.8, alpha=0.9)
+            b.plot([v.mean()], [i + off], "|", color=c, ms=12, mew=2.2)
+    b.set_yticks(range(len(rows)))
+    b.set_yticklabels([r[0] for r in rows], fontsize=7.5)
+    b.invert_yaxis()
+    b.set_xlim(0.5, 1.0)
+    b.set_xlabel("Agreement between two runs")
+    b.plot([], [], "o", color=BLUE, ms=5, label="real vs shuffled (4 pairs)")
+    b.plot([], [], "D", color=ORANGE, ms=5, label="shuffled vs shuffled (6 pairs)")
+    b.legend(loc="lower left", fontsize=7, bbox_to_anchor=(0.0, 1.0), ncol=2, handletextpad=0.3)
+    b.set_title("b  Agreement between two UNAGI runs", fontsize=9, loc="left",
+                color=INK, pad=22)
+    fig.tight_layout()
+    fig.savefig(F / "fig_report5_unagi.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     F.mkdir(parents=True, exist_ok=True)
-    fig2()
-    fig3()
-    fig4()
+    todo = sys.argv[1:] or ["fig2", "fig3", "fig4", "fig5"]
+    for name in todo:
+        globals()[name]()
     print("written:", *sorted(f.name for f in F.glob("fig_report*.png")))
