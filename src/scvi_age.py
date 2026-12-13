@@ -26,6 +26,8 @@ from . import distill
 from .age_module import AgeModule
 
 AGE_TARGET, AGE_MASK, AGE_WEIGHT, AGE_PERSON = "age_target", "age_mask", "age_weight", "age_person"
+SEX_TARGET, SEX_MASK, SEX_WEIGHT = "sex_target", "sex_mask", "sex_weight"   # Amendment 18: second protected head
+GUR_DATASET = "Gur_2022_external"
 DIST_TARGET, DIST_MASK, DIST_WEIGHT, DIST_GROUP = "dist_target", "dist_mask", "dist_weight", "dist_group"
 DIST_COLS = [f"dist_t{i}" for i in range(distill.K)]
 
@@ -36,7 +38,8 @@ def person_codes(obs: pd.DataFrame) -> np.ndarray:
 
 
 def age_labels(obs: pd.DataFrame, shuffle: bool = False, seed: int = config.SEED, mode: str = "classification",
-               balanced: bool = False, center_dataset: bool = False) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+               balanced: bool = False, center_dataset: bool = False,
+               target: str = "age") -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """(age_target, age_mask, age_weight) per cell; mask 1 only for cells the age loss may use (TRAIN donors).
 
     classification (v1): target 1 = old, 0 = young; donors with a usable young/old label (`age_label_ok`).
@@ -46,10 +49,21 @@ def age_labels(obs: pd.DataFrame, shuffle: bool = False, seed: int = config.SEED
     shuffle: donor targets permuted inside each dataset (same donors, same values per dataset).
     center_dataset (v3): subtract the mean target of each dataset's labelled donors (after any shuffle), so only
         within-dataset age differences remain.
-    Never used: test donors, the external Gur data, pediatric donors, masked datasets (Ji, Boothby)."""
+    Never used: test donors, the external Gur data, pediatric donors, masked datasets (Ji, Boothby).
+    target "sex" (Amendment 18): same rules, target = 1 for men, 0 for women (people with recorded sex only), mode
+        regression (standardised over the labelled people). Gur rows are excluded explicitly, whatever their split."""
     base = ((obs["split"].astype(str) == "train")
-            & ~obs["dataset"].astype(str).isin(config.AGE_LABEL_EXCLUDED_DATASETS)).values
-    if mode == "classification":
+            & ~obs["dataset"].astype(str).isin(config.AGE_LABEL_EXCLUDED_DATASETS)
+            & (obs["dataset"].astype(str) != GUR_DATASET)).values
+    if target == "sex":
+        if mode != "regression":
+            raise ValueError("the sex target uses the v2 regression setting")
+        sx = obs["sex"].astype(str)
+        ok = base & sx.isin(["female", "male"]).values
+        value = (sx == "male").astype(float)
+    elif target != "age":
+        raise ValueError(target)
+    elif mode == "classification":
         grp = obs["age_group"].astype(str)
         ok = base & (obs["age_label_ok"].astype(bool) & grp.isin(["young", "old"])).values
         value = (grp == "old").astype(float)
@@ -97,7 +111,7 @@ def _classes():
         def __init__(self, n_input: int, n_batch: int = 0, *, lambda_age: float = 0.0, lambda_adv: float = 0.0,
                      age_mode: str = "classification", age_head: str = "mlp", head_l2: float = 0.0,
                      ridge_alpha: float = 0.1, pool_person: bool = False, mixup_sigma: float = 0.0,
-                     lambda_distill: float = 0.0, n_distill_groups: int = 0, **kwargs):
+                     lambda_distill: float = 0.0, n_distill_groups: int = 0, lambda_sex: float = 0.0, **kwargs):
             super().__init__(n_input, n_batch=n_batch, **kwargs)
             self.lambda_age, self.lambda_adv = float(lambda_age), float(lambda_adv)
             self.mixup_sigma, self.lambda_distill = float(mixup_sigma), float(lambda_distill)
@@ -107,6 +121,11 @@ def _classes():
                                         n_datasets=n_batch if lambda_adv > 0 else None,
                                         n_offset_datasets=n_batch, head=age_head, head_l2=head_l2,
                                         ridge_alpha=ridge_alpha, pool_person=pool_person)
+            # Amendment 18 (scVI-Multi): a second head, identical in form, for sex. Created only when used, so every
+            # earlier model (and its random initialisation) is unchanged.
+            self.lambda_sex = float(lambda_sex)
+            self.sex_module = (AgeModule(self.n_latent, mode="regression", n_datasets=None, n_offset_datasets=n_batch,
+                                         head=age_head, head_l2=head_l2) if self.lambda_sex > 0 else None)
 
         def loss(self, tensors, inference_outputs, generative_outputs, kl_weight=1.0):
             lo = super().loss(tensors, inference_outputs, generative_outputs, kl_weight=kl_weight)
@@ -126,6 +145,11 @@ def _classes():
                                            tensors[DIST_GROUP])
                 extra = extra + self.lambda_distill * d_loss
                 lo.extra_metrics["distill_loss"] = d_loss.detach()
+            if self.sex_module is not None:
+                sex_loss = self.sex_module.age_loss(z, tensors[SEX_TARGET], tensors[SEX_MASK], batch,
+                                                    tensors[SEX_WEIGHT])
+                extra = extra + self.lambda_sex * sex_loss
+                lo.extra_metrics["sex_loss"] = sex_loss.detach()
             lo.loss = lo.loss + extra
             lo.extra_metrics.update({"age_loss": age_loss.detach(), "adv_loss": out["adv_loss"].detach()})
             return lo
@@ -186,6 +210,9 @@ def _classes():
                 NumericalObsField(DIST_MASK, DIST_MASK),
                 NumericalObsField(DIST_WEIGHT, DIST_WEIGHT),
                 NumericalObsField(DIST_GROUP, DIST_GROUP),
+                NumericalObsField(SEX_TARGET, SEX_TARGET),
+                NumericalObsField(SEX_MASK, SEX_MASK),
+                NumericalObsField(SEX_WEIGHT, SEX_WEIGHT),
             ]
             manager = AnnDataManager(fields=fields, setup_method_args=setup_method_args)
             manager.register_fields(adata, **kwargs)
@@ -196,7 +223,7 @@ def _classes():
 
 def run_scvi_age(adata, lambda_age: float, lambda_adv: float = 0.0, shuffle: bool = False, smoke: bool = False,
                  max_epochs: int | None = None, accelerator: str = "auto", seed: int = config.SEED,
-                 version: str = "v1"):
+                 version: str = "v1", protect: tuple = ("age",)):
     """Train scVI-Age on `adata` (raw counts in X, batch = dataset). Returns (latent z, model, info).
     version v1: young/old classification, MLP head, per-cell loss.
     version v2: continuous age (all adult TRAIN donors), linear head with L2 penalty, donor-balanced loss.
@@ -205,7 +232,10 @@ def run_scvi_age(adata, lambda_age: float, lambda_adv: float = 0.0, shuffle: boo
     version v3b: v3 fitted and scored on person means of z (one row per person per batch).
     version v2m: v2 with input mixup between people of similar age (C-Mixup; AgeVAE._mixup_age_loss).
     version v4: NO age loss; person-structure distillation (src/distill.py), weight = lambda_age; Gur not in teacher.
-    version v4g: v4 with Gur in the teacher (transductive, still no ages)."""
+    version v4g: v4 with Gur in the teacher (transductive, still no ages).
+    protect (Amendment 18, v2 only): ("age",) = scVI-Age; ("sex",) = scVI-Sex (sex labels in the same head, same
+        settings; shuffle permutes sex within dataset); ("sex", "age") = scVI-Multi (v2 age head + a second head for
+        sex, both with weight lambda_age). Gur sex labels never enter training (age_labels)."""
     opts = {"v1": dict(age_mode="classification", age_head="mlp", head_l2=0.0, balanced=False, center=False),
             "v2": dict(age_mode="regression", age_head="linear", head_l2=0.01, balanced=True, center=False),
             "v3": dict(age_mode="regression", age_head="crossfit", head_l2=0.0, balanced=True, center=True),
@@ -223,9 +253,21 @@ def run_scvi_age(adata, lambda_age: float, lambda_adv: float = 0.0, shuffle: boo
     _, SCVIAge = _classes()
     scvi.settings.seed = seed
     a = adata.copy()
+    protect = tuple(protect)
+    if protect != ("age",) and version != "v2":
+        raise ValueError("sex heads are defined for v2 only")
     a.obs[AGE_TARGET], a.obs[AGE_MASK], a.obs[AGE_WEIGHT] = age_labels(
         a.obs, shuffle=shuffle, seed=seed, mode=opts["age_mode"], balanced=opts["balanced"],
-        center_dataset=opts["center"])
+        center_dataset=opts["center"], target="sex" if protect == ("sex",) else "age")
+    lambda_sex = 0.0
+    if protect == ("sex", "age"):
+        a.obs[SEX_TARGET], a.obs[SEX_MASK], a.obs[SEX_WEIGHT] = age_labels(
+            a.obs, shuffle=shuffle, seed=seed, mode="regression", balanced=True, target="sex")
+        lambda_sex = lambda_age
+    elif protect in (("age",), ("sex",)):
+        a.obs[SEX_TARGET] = a.obs[SEX_MASK] = a.obs[SEX_WEIGHT] = np.zeros(a.n_obs, np.float32)
+    else:
+        raise ValueError(protect)
     a.obs[AGE_PERSON] = person_codes(a.obs)
     lambda_distill, n_groups, dist_info = 0.0, 0, {}
     if opts.get("distill"):
@@ -247,10 +289,11 @@ def run_scvi_age(adata, lambda_age: float, lambda_adv: float = 0.0, shuffle: boo
                     lambda_age=lambda_age, lambda_adv=lambda_adv, age_mode=opts["age_mode"],
                     age_head=opts["age_head"], head_l2=opts["head_l2"], pool_person=opts.get("pool_person", False),
                     mixup_sigma=opts.get("mixup_sigma", 0.0), lambda_distill=lambda_distill,
-                    n_distill_groups=n_groups)
+                    n_distill_groups=n_groups, lambda_sex=lambda_sex)
     model.train(max_epochs=1 if smoke else max_epochs, early_stopping=not smoke,
                 batch_size=128 if smoke else 512, accelerator=accelerator)
-    info = {"version": version, **opts, **dist_info, "lambda_age": lambda_age, "lambda_adv": lambda_adv, "shuffle": shuffle,
+    info = {"version": version, "protect": list(protect), "lambda_sex": lambda_sex,
+            "n_donors_sex_loss": int(a.obs.loc[a.obs[SEX_MASK] > 0, "donor_key"].nunique()), **opts, **dist_info, "lambda_age": lambda_age, "lambda_adv": lambda_adv, "shuffle": shuffle,
             "n_cells_age_loss": int(a.obs[AGE_MASK].sum()),
             "n_donors_age_loss": int(a.obs.loc[a.obs[AGE_MASK] > 0, "donor_key"].nunique()),
             "epochs": int(len(model.history["elbo_train"]))}

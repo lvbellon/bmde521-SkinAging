@@ -182,3 +182,53 @@ def test_distill_head_fits_targets():
         opt.step()
     assert loss.item() < 0.05 * first
     assert head(z, target, torch.zeros(60), ones, grp).item() == 0.0
+
+
+def _sex_obs():
+    """Two training datasets with both sexes, one test person, one person of unknown sex, Gur people (also with a
+    'train' split, to check that Gur is excluded by dataset, not only by split) and an excluded dataset."""
+    rows = []
+    spec = [("A", "train", "female", 2), ("A", "train", "male", 2), ("B", "train", "female", 1), ("B", "train", "male", 3),
+            ("A", "test", "male", 1), ("A", "train", "unknown", 1),
+            ("Gur_2022_external", "external", "male", 2), ("Gur_2022_external", "train", "female", 2),
+            (config.AGE_LABEL_EXCLUDED_DATASETS[0], "train", "male", 1)]
+    for ds, split, sex, n in spec:
+        for d in range(n):
+            for k in range(2 + d):   # unequal cells per person
+                rows.append(dict(dataset=ds, split=split, sex=sex, donor_key=f"{ds}|{split}|{sex}|{d}",
+                                 age_group="young", age_label_ok=True, age_used=30.0))
+    return pd.DataFrame(rows)
+
+
+def test_sex_labels_never_use_gur_test_unknown_or_excluded():
+    obs = _sex_obs()
+    target, mask, weight = scvi_age.age_labels(obs, mode="regression", balanced=True, target="sex")
+    used = obs[mask > 0]
+    assert "Gur_2022_external" not in set(used.dataset)            # Gur sex labels never enter training
+    assert set(used.split) == {"train"} and set(used.sex) == {"female", "male"}
+    assert config.AGE_LABEL_EXCLUDED_DATASETS[0] not in set(used.dataset)
+    assert (mask[obs.dataset.values == "Gur_2022_external"] == 0).all()
+    assert (target[mask == 0] == 0).all() and (weight[mask == 0] == 0).all()
+    men, women = target[(mask > 0) & (obs.sex.values == "male")], target[(mask > 0) & (obs.sex.values == "female")]
+    assert men.min() > women.max()                                  # men coded high, standardised
+    per_person = pd.Series(weight[mask > 0]).groupby(used.donor_key.values).sum()
+    assert np.allclose(per_person, per_person.iloc[0])             # each person counts equally
+
+
+def test_sex_labels_shuffle_within_dataset():
+    obs = _sex_obs()
+    t0, m0, _ = scvi_age.age_labels(obs, mode="regression", balanced=True, target="sex")
+    t1, m1, _ = scvi_age.age_labels(obs, mode="regression", balanced=True, target="sex", shuffle=True, seed=3)
+    assert (m0 == m1).all()
+    for ds in ("A", "B"):
+        k = (obs.dataset.values == ds) & (m0 > 0)
+        a = pd.Series(t0[k]).groupby(obs.donor_key.values[k]).first()
+        b = pd.Series(t1[k]).groupby(obs.donor_key.values[k]).first()
+        assert sorted(a.round(6)) == sorted(b.round(6))
+
+
+def test_age_target_unchanged_by_sex_option():
+    obs = _sex_obs()
+    a = scvi_age.age_labels(obs, mode="regression", balanced=True)
+    b = scvi_age.age_labels(obs, mode="regression", balanced=True, target="age")
+    assert all(np.array_equal(x, y, equal_nan=True) for x, y in zip(a, b))
