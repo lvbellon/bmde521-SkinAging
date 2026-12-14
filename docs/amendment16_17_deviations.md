@@ -10,3 +10,4 @@
 | 6 | 17 | Started on Dec 13 at 11:07 (not Dec 11): the author's run decision arrived on Dec 13. Run draw by draw; draws not complete at 23:20 are reported as not done | Author, Dec 11 (plan) and Dec 13 |
 | 7 | 17 | scCobra-adv uses no age, so one run per draw (not per fold) | Implementation choice |
 | 8 | 17 | Dec 13, 11:57–12:11: the run hung (libomp deadlock in forked DataLoader workers). Killed and restarted with `num_workers=0` (data loading only; training unchanged); finished folds kept. Under a strict reading of 17.5 ("one attempt; dropped if the wrapper fails") this is a second attempt | **Author approved continuing, Dec 13** |
+| 9 | 17 | Only draws 0 and 1 of 5 were complete at the 23:20 cut-off (draw 2 stopped at 13 of 21 models; draws 3–4 not started). Scored on 2 draws; draws 2–4 reported as not done. The partial draw-2 embeddings are kept but not scored | Deadline rule (17.5) |
