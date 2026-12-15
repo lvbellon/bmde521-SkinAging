@@ -16,3 +16,7 @@ configuration. Ridge with z-scoring scored the same to three decimals (0.892).
 Confirmation runs `scripts/tc_confirm.py` unchanged. Recorded now:
 - **A1's permutation p uses 20 permutations per draw** (the cost of 119 refits each), so its smallest possible p is 0.048. The other methods use 200.
 - For the full cohort, A1 uses 10-fold person cross-validation instead of leave-pair-out.
+
+**Amendment (before confirmation):** with 20 permutations, A1 can reach p < 0.05 only by beating all of them. Power
+and false-positive rate are therefore computed **for every method with the same 20 permutations per draw** (p < 0.05
+means beating all 20). The 200-permutation versions for TC, A2, A3 and R are reported in addition.

@@ -110,7 +110,8 @@ def small_regime(cname, sexes, scores, pb, people, rng):
                     sv = s[pick]
                     obs = auc(sv, old)
                     null = np.array([auc(sv, p) for p in perms])
-                    rec[f"{m}_auc"], rec[f"{m}_p"] = obs, ((null >= obs - 1e-12).sum() + 1) / (N_PERM + 1)
+                    rec[f"{m}_auc"], rec[f"{m}_p200"] = obs, ((null >= obs - 1e-12).sum() + 1) / (N_PERM + 1)
+                    rec[f"{m}_p"] = ((null[:20] >= obs - 1e-12).sum() + 1) / 21     # same 20 permutations as A1
                 Xd = Xall[pick]
                 obs = probe_lpo(Xd, old)
                 null = np.array([probe_lpo(Xd, p) for p in perms[:20]])        # A1 null: 20 permutations (cost)
@@ -176,6 +177,8 @@ def main():
         for m in ("TC", "A1", "A2", "A3", "R"):
             row = dict(cohort=c, sex=s, method=m, draws=len(real), mean_auc=real[f"{m}_auc"].mean(),
                        power=(real[f"{m}_p"] < 0.05).mean(), fpr=(shuf[f"{m}_p"] < 0.05).mean())
+            if m != "A1":
+                row.update(power_200perm=(real[f"{m}_p200"] < 0.05).mean(), fpr_200perm=(shuf[f"{m}_p200"] < 0.05).mean())
             if m != "A1":
                 diff = real[f"{m}_auc"] - real["A1_auc"]
                 row.update(mean_diff_vs_A1=diff.mean(), share_wins_vs_A1=(diff > 0).mean())
