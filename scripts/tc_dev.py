@@ -65,11 +65,11 @@ def main():
                 log(thr, model, std, "women", round(rec["female_auc"], 3), "men", round(rec["male_auc"], 3))
             pd.DataFrame(rows).to_csv(OUT / "tc_dev_grid.csv", index=False)
     t = pd.DataFrame(rows)
-    best = t.select.max()
+    best = t["select"].max()
     d = t[(t.threshold == DEFAULT[0]) & (t.model == DEFAULT[1]) & (t.standardise == DEFAULT[2])].iloc[0]
-    pick = d if d.select >= best - 0.01 else t.loc[t.select.idxmax()]
+    pick = d if d["select"] >= best - 0.01 else t.loc[t["select"].idxmax()]
     sel = dict(threshold=float(pick.threshold), model=pick.model, standardise=pick.standardise,
-               dev_select=float(pick.select), default_select=float(d.select), best_select=float(best))
+               dev_select=float(pick["select"]), default_select=float(d["select"]), best_select=float(best))
     clock = SourceClock(model=sel["model"]).fit(src, meta.age.values, detected(sub.X, genes, sel["threshold"]))
     sel["gtex_cv_spearman"] = clock.cv_spearman(src, meta.age.values)
     (OUT / "tc_dev_selected.json").write_text(json.dumps(sel, indent=1))
