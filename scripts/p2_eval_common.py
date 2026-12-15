@@ -83,7 +83,7 @@ def _boot(Ms, D, rng_seed):
     return out
 
 
-def evaluate(obs, embs, families, reference_family, full_tissue=None, jobs=6, prefix="p2_fibro"):
+def evaluate(obs, embs, families, reference_family, full_tissue=None, jobs=6, prefix="p2_fibro", extra_pairs=()):
     """families: {family: [embedding names]}; full_tissue: {family: [frozen names in results/tables/gur_pairs]}."""
     D = gur_design(obs)
     perms = perm_sets(D)
@@ -128,6 +128,11 @@ def evaluate(obs, embs, families, reference_family, full_tissue=None, jobs=6, pr
                 d = boots[(fam, p)] - bf
                 diffs.append(dict(comparison=f"{fam}: this setting - full tissue", probe=p, diff=d.mean(),
                                   ci_low=np.quantile(d, .025), ci_high=np.quantile(d, .975), p_le_0=(d <= 0).mean()))
+    for fa, fb in extra_pairs:          # pre-registered extra comparisons, paired over people
+        for p in ("linear", "knn"):
+            d = boots[(fa, p)] - boots[(fb, p)]
+            diffs.append(dict(comparison=f"{fa} - {fb}", probe=p, diff=d.mean(), ci_low=np.quantile(d, .025),
+                              ci_high=np.quantile(d, .975), p_le_0=(d <= 0).mean()))
     t1, t2 = pd.DataFrame(rows), pd.DataFrame(diffs)
     t1.to_csv(config.TABLE_DIR / f"{prefix}.csv", index=False)
     t2.to_csv(config.TABLE_DIR / f"{prefix}_diff.csv", index=False)
