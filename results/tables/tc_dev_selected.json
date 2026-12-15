@@ -1,0 +1,9 @@
+{
+ "threshold": 0.05,
+ "model": "ridge",
+ "standardise": "quantile",
+ "dev_select": 0.8924971779636539,
+ "default_select": 0.8824359920894563,
+ "best_select": 0.8924971779636539,
+ "gtex_cv_spearman": 0.5588472833177781
+}
