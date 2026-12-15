@@ -71,8 +71,8 @@ def clock(a, p, tissue):
     genes = [g for g in cpm_g.index[cpm_g.mean(1) >= 1] if g in gur_genes]
     Xg = np.log1p(cpm_g.loc[genes].T.values)
     Xg = (Xg - Xg.mean(0)) / (Xg.std(0) + 1e-8)
-    model = ElasticNetCV(l1_ratio=0.5, cv=5, n_alphas=50, max_iter=5000, n_jobs=-1, random_state=0)
-    cv = cross_val_predict(ElasticNetCV(l1_ratio=0.5, cv=5, n_alphas=50, max_iter=5000, n_jobs=-1, random_state=0),
+    model = ElasticNetCV(l1_ratio=0.5, cv=5, alphas=50, max_iter=5000, n_jobs=-1, random_state=0)
+    cv = cross_val_predict(ElasticNetCV(l1_ratio=0.5, cv=5, alphas=50, max_iter=5000, n_jobs=-1, random_state=0),
                            Xg, age, cv=KFold(5, shuffle=True, random_state=0))
     model.fit(Xg, age)
     rho = spearmanr(cv, age)[0]
