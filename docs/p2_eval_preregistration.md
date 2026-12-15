@@ -53,3 +53,22 @@ in `docs/p2_eval_deviations.md`.
 - **Methods:** `reference_gur_pca50`, `reference_gur_pca10`, `unintegrated_pca_d10`, Harmony, CellANOVA, scCobra, scVI, scVI-Age v2 (families as above); linear and kNN.
 - **Output:** `results/tables/p2_retrain_boot.csv` (percentile 95 % CI per method and per difference vs scVI).
 - **Reading rule:** compare the CI widths with the frozen fixed-pair CIs. A difference vs scVI "holds" only if its retrained CI excludes 0.
+
+## Amendment R (2026-12-15, 09:25): results enter the Dec 22 report
+
+Written before any summary of results was computed or read. At this time E1 had written raw arrays that nobody had opened; F and G had only produced embeddings.
+
+**What changed:** the user changed the earlier decision ("Phase 2 only"). The results now go into the Dec 22 report.
+
+**Rule:** every pre-registered result below goes in **whichever direction it points**. It is labelled "pre-registered on 2026-12-15, after the Dec 14 experiment stop".
+
+| Result | Where in the report | Wording rule |
+|---|---|---|
+| E1, 119-pair p | next to every main-endpoint AUC (text and Table 1); replaces the 30-pair p | "kept / detected" only if the frozen CI excludes 0.5 **and** the 119-pair p < 0.05 |
+| E3, retraining CI | the "Diff. vs scVI" column of Table 1 also shows the retrained CI | "lower / higher than scVI" only if **both** CIs exclude 0; otherwise "not confirmed" |
+| E2, adjusted probe | one sentence (adjusted scVI − Gur alone kNN gap; covariates-only AUC) | as pre-registered; the Limitations sentence is updated to match |
+| F, fibroblast-only | 1–2 sentences in the skin Results; the label-shift sentence becomes "supported" or "not supported" per rule F1 | as pre-registered |
+| G, scGALA | 1 sentence; "scGALA was not run" in the Methods and the proposal paragraph is replaced | as pre-registered (G1, G2) |
+| Unfinished by 2026-12-19 | reported as "not finished" | – |
+
+The 5-page limit holds: other text is cut to make room. Results are never dropped for space.

@@ -38,3 +38,22 @@ The reference family is "scVI (base)". The paired differences that matter are sc
 - **G1 (mixing):** report the Gur mixing and iLISI of the three arms. scGALA "improves alignment" if its Gur mixing is above the MNN arm's for both base methods.
 - **G2 (age):** scGALA "keeps more age than MNN" only if the scGALA − MNN CI (linear) is above 0. It "loses age" only if that CI is below 0. Otherwise: not detected (7 old women).
 - **Feasibility:** if scGALA fails to install or run on the Mac, or takes more than 2 h per alignment, record it as a deviation. That counts as a result about scale.
+
+## Amendment R (2026-12-15, 09:25): results enter the Dec 22 report
+
+Written before any summary of results was computed or read. At this time E1 had written raw arrays that nobody had opened; F and G had only produced embeddings.
+
+**What changed:** the user changed the earlier decision ("Phase 2 only"). The results now go into the Dec 22 report.
+
+**Rule:** every pre-registered result below goes in **whichever direction it points**. It is labelled "pre-registered on 2026-12-15, after the Dec 14 experiment stop".
+
+| Result | Where in the report | Wording rule |
+|---|---|---|
+| E1, 119-pair p | next to every main-endpoint AUC (text and Table 1); replaces the 30-pair p | "kept / detected" only if the frozen CI excludes 0.5 **and** the 119-pair p < 0.05 |
+| E3, retraining CI | the "Diff. vs scVI" column of Table 1 also shows the retrained CI | "lower / higher than scVI" only if **both** CIs exclude 0; otherwise "not confirmed" |
+| E2, adjusted probe | one sentence (adjusted scVI − Gur alone kNN gap; covariates-only AUC) | as pre-registered; the Limitations sentence is updated to match |
+| F, fibroblast-only | 1–2 sentences in the skin Results; the label-shift sentence becomes "supported" or "not supported" per rule F1 | as pre-registered |
+| G, scGALA | 1 sentence; "scGALA was not run" in the Methods and the proposal paragraph is replaced | as pre-registered (G1, G2) |
+| Unfinished by 2026-12-19 | reported as "not finished" | – |
+
+The 5-page limit holds: other text is cut to make room. Results are never dropped for space.
