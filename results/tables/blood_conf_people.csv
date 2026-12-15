@@ -1,0 +1,7 @@
+dataset,sex,young,middle,old
+AIDA,female,155,146,32
+AIDA,male,120,110,27
+Lupus_controls,female,71,13,13
+Lupus_controls,male,1,1,0
+OneK1K,female,60,118,386
+OneK1K,male,48,75,293
