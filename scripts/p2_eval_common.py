@@ -87,9 +87,17 @@ def evaluate(obs, embs, families, reference_family, full_tissue=None, jobs=6, pr
     """families: {family: [embedding names]}; full_tissue: {family: [frozen names in results/tables/gur_pairs]}."""
     D = gur_design(obs)
     perms = perm_sets(D)
-    batches = obs.dataset.astype(str).values
-    res = Parallel(n_jobs=jobs, verbose=5)(delayed(_one)(n, embs[n], D, perms, p)
-                                           for n in embs for p in ("linear", "knn"))
+    batches = np.asarray(obs.dataset.astype(str).to_numpy(), dtype=object)   # plain array (pandas may give Arrow strings)
+    cache = config.TABLE_DIR / "p2_cache" / prefix
+    cache.mkdir(parents=True, exist_ok=True)
+    todo = [(n, p) for n in embs for p in ("linear", "knn") if not (cache / f"{n}__{p}.npz").exists()]
+    for n, p, m, nl in Parallel(n_jobs=jobs, verbose=5)(delayed(_one)(n, embs[n], D, perms, p) for n, p in todo):
+        np.savez(cache / f"{n}__{p}.npz", M=m, NL=nl)
+    res = []
+    for n in embs:
+        for p in ("linear", "knn"):
+            f = np.load(cache / f"{n}__{p}.npz")
+            res.append((n, p, f["M"], f["NL"]))
     M = {(n, p): m for n, p, m, _ in res}
     NL = {(n, p): nl for n, p, _, nl in res}
     firsts = [v[0] for v in families.values() if v[0] in embs and not v[0].startswith("reference")]
