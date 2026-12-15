@@ -51,7 +51,7 @@ def load_skin_explorer():
                           "donor": a.obs["Donor ID"].astype(str).values,
                           "sex": a.obs["Sex"].astype(str).str.lower().values}, index=a.obs_names)
         idx = np.concatenate([rng.permutation(ix)[:PER_DONOR] for ix in o.groupby("donor").indices.values()])
-        X = a.X if a.raw is None else a.raw.X
+        X = a.layers["raw_counts"]
         parts.append(small(X[np.sort(idx)], a.var_names, o.iloc[np.sort(idx)]))
         log(Path(f).name, o.dataset.iloc[0][:40], a.shape, "donors", o.donor.nunique())
     s = ad.concat(parts)
