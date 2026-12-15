@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: transferclock
+Version: 0.1.0
+Summary: Transfer a bulk-trained age clock to single-cell cohorts, with person-level calibrated testing
+Requires-Python: >=3.10
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: scipy
+Requires-Dist: scikit-learn
+Requires-Dist: anndata
