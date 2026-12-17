@@ -39,3 +39,7 @@ tests whether the order reflects age or only noise between decades of different 
   decades it picks; if not, nothing about TEMPO enters the report and this stays Phase 2.
 - Caveat to state either way: decade means hide variation between people, and the number of old people needed comes
   from the power analysis, not from TEMPO.
+
+## Result (2026-12-16)
+No stratum beyond noise (6/6): TEMPO's validation error at the first two predicted decades was above the null median
+from shuffled ages in every tissue × sex stratum. TEMPO did not recover age order from skin decades.

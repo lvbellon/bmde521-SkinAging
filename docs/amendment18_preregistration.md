@@ -81,3 +81,7 @@ scANVI (a cell-type head on scVI), biolord, CellDISECT and scDisInFact also prot
 ## 9. Step 0 result (2026-12-13, before any training)
 
 Skin Explorer training people (split = train, Ji and Boothby excluded, Gur not included), one row per `donor_key`: **48 women, 45 men, 19 with unknown sex** (Dunlap 14, Takahashi 5). **14 of 23 datasets have both sexes** (minimum 3): the amendment runs. Table: `results/tables/a18_step0_training_sex_per_dataset.csv`. Datasets with one sex only contribute nothing to the sex head, because each dataset has its own offset.
+
+## Result (2026-12-16)
+No stratum beyond noise (6/6): TEMPO's validation error at the first two predicted decades was above the null median
+from shuffled ages in every tissue × sex stratum. TEMPO did not recover age order from skin decades.

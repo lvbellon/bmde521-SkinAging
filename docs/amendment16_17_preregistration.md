@@ -127,3 +127,7 @@ One attempt. If the wrapper fails, or one fold takes more than 1 h on the availa
 - Johnson, Li, Rabinovic 2007, ComBat (empirical Bayes batch adjustment with protected biological covariates), *Biostatistics*. From memory: check before citing.
 - Long, Cao, Wang, Jordan 2018, Conditional adversarial domain adaptation (CDAN), NeurIPS. From memory: check before citing.
 - scvi-tools `SCVI.setup_anndata(continuous_covariate_keys=...)`: check against the installed version (1.5.2) before coding.
+
+## Result (2026-12-16)
+No stratum beyond noise (6/6): TEMPO's validation error at the first two predicted decades was above the null median
+from shuffled ages in every tissue × sex stratum. TEMPO did not recover age order from skin decades.
