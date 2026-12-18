@@ -76,7 +76,8 @@ def embed(t):
         bc.log(t, "DENOISE done", f"{time.time() - t0:.0f}s", "explained", round(float(R.explained_variance_ratio_.sum()), 3))
 
     fp = p.set_index("person")
-    for fold in range(bc.FOLDS):
+    order = [int(x) for x in os.environ["Q1_FOLDS"].split(",")] if os.environ.get("Q1_FOLDS") else range(bc.FOLDS)
+    for fold in order:                       # Q1_FOLDS: scheduling only (parallel workers), same computation
         ff = Q1 / f"{t}_CELLANOVA_f{fold}.npy"
         if ff.exists() or (Q1 / f"{t}_CELLANOVA_f{fold}.FAILED").exists():
             continue
