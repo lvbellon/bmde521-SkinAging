@@ -1,0 +1,7 @@
+tissue,stratum,first_two,val_mae_2,null_q05,null_median,beyond_noise,old_in_first_two
+not_sun_exposed,all,60-69 20-29,0.085469,0.05978165,0.06565850000000001,False,True
+not_sun_exposed,female,20-29 50-59,0.122784,0.1023207,0.1151705,False,False
+not_sun_exposed,male,70-79 40-49,0.091245,0.06987565,0.0769315,False,True
+sun_exposed,all,50-59 20-29,0.072308,0.054018500000000004,0.0593345,False,False
+sun_exposed,female,70-79 40-49,0.110371,0.0848916,0.096058,False,True
+sun_exposed,male,50-59 20-29,0.087661,0.06270505,0.069965,False,False

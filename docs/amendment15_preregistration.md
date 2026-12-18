@@ -110,3 +110,7 @@ Deviations from sections 3 and 5, approved:
 ### 9.1 Drop decision (Dec 10, before any scoring)
 
 **CellANOVA dropped**, under the drop rule above (one attempt). On subsample `partial_s3`, fold 3, CellANOVA's own `calc_TE` step stopped with a numerical error from scipy `svds`: "ARPACK error 3: No shifts could be applied". Before the failure, 63 of 150 fold runs had finished: all of balanced, 3 of 5 partial subsamples, and 1 fold of strong. It was not rerun or patched. Its partial embeddings stay on disk but are not scored. No result of any method had been looked at when this was decided. Approved by the author.
+
+## Result (2026-12-16)
+No stratum beyond noise (6/6): TEMPO's validation error at the first two predicted decades was above the null median
+from shuffled ages in every tissue × sex stratum. TEMPO did not recover age order from skin decades.
