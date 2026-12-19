@@ -1,0 +1,12 @@
+collection_name,dataset_title,donors,young_f,old_f,young_m,old_m,unknown_age,fib_cells,cells,age_exact,collection_doi
+Human and mouse dermal fibroblast atlas,Human dermal fibroblast atlas,173,31,24,11,15,29,84990,84990,False,10.1101/2024.09.05.611379
+Multi-scale spatial mapping of cell populations across anatomical sites in healthy human skin and basal cell carcinoma,BCC and Normal - scRNA-seq data,20,1,3,1,12,0,14419,82259,True,10.1073/pnas.2313326120
+Single-cell transcriptomes of the human skin reveal age-related loss of fibroblast priming,Single-cell transcriptomes of the human skin reveal age-related loss of fibroblast priming,5,0,0,2,2,0,5948,15457,True,10.1038/s42003-020-0922-4
+Multimodal profiling reveals tissue-directed signatures of human immune cells altered with age,Immune aging project - all cells,8,0,1,1,0,0,0,1748,False,10.1038/s41590-025-02241-4
+Tabula Sapiens,Tabula Sapiens - All Cells,4,0,1,1,0,0,4069,17484,True,10.1126/science.abl4896
+"Differential cell composition and split epidermal differentiation in human palm, sole, and hip skin",UMAP visualization of all 12 datasets,4,0,0,1,1,0,3045,15243,True,10.1016/j.celrep.2023.111994
+Mapping the developing human immune system across organs,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),13,0,0,0,0,13,101887,180931,False,10.1126/science.abo0510
+Transcriptional Programming of Normal and Inflamed Human Epidermis at Single-Cell Resolution,Skin,9,0,0,0,0,9,0,68036,False,10.1016/j.celrep.2018.09.006
+Developmental cell programs are co-opted in inflammatory skin disease,Human healthy adult skin scRNA-seq data,5,0,0,0,0,5,17456,195739,False,10.1126/science.aba6500
+Single-nucleus cross-tissue molecular reference maps to decipher disease gene function,Single-nucleus cross-tissue molecular reference maps to decipher disease gene function,3,1,0,1,0,0,505,5327,False,10.1126/science.abl4290
+Construction of a human cell landscape at single-cell level,Construction of a human cell landscape at single-cell level,2,0,0,0,0,2,12,6991,False,10.1038/s41586-020-2157-4
