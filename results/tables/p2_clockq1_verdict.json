@@ -1,0 +1,8 @@
+{
+ "levels": {
+  "balanced": "keeps",
+  "partial": "keeps",
+  "strong": "loses"
+ },
+ "overall": "contradicted"
+}
