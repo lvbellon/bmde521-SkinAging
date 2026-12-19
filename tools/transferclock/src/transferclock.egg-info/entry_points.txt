@@ -1,0 +1,2 @@
+[console_scripts]
+transferclock = transferclock.cli:main

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transferclock"
+version = "0.1.0"
+description = "Transfer a bulk-trained age clock to single-cell cohorts, with person-level calibrated testing"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scipy", "scikit-learn", "anndata"]
+
+[project.scripts]
+transferclock = "transferclock.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
