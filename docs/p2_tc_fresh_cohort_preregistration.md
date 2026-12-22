@@ -78,3 +78,9 @@ If rules 1–2 hold but rule 3 fails, the result is reported as **"consistent bu
 
 Deviations go to `docs/p2_tc_fresh_cohort_deviations.md` before the results are read. There is one run per cell
 type. Results are reported whichever way they point.
+
+## Note added 2026-12-22, before any run
+
+The author decided that this result **may enter the report**, whichever way it points (Amendment R). It enters as a
+pre-registered follow-up, labelled with this file's date. This replaces any sentence above that says results stay out
+of the report.
