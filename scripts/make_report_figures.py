@@ -6,9 +6,11 @@
 | fig_report3_age_module.png | (a) difference to scVI with 95 % CI per age-module version; (b) person structure vs age-loss strength (v1) | gur_person_ci_diff.csv, person_structure.csv |
 | fig_report5_unagi.png | (a) UNAGI pathway scores, real vs shuffled ages; (b) agreement real-vs-shuffled vs shuffled-vs-shuffled | unagi_gur_pathways_all.csv, unagi_gur_shuffled_pathways_all.csv, unagi_null_pairs.csv |
 | fig_report4_people.png | (a) GTEx power vs number of old people (17 young); (b) person structure vs Gur cells kept next to their cell type | gtex_power.csv, person_structure.csv, scvi_age_newversions_gur.csv, gur_external.csv |
-Colours: reference categorical palette slots 1-3 (blue, orange, aqua; validated set) + grey for references; every
+| fig_report6_blood_confounding.png | A15: within-dataset person AUC (linear) per method vs designed confounding level, by sex | blood_conf.csv (eval/blood-confounding) |
+| fig_report7_protection.png | protection strategies: difference vs baseline and vs own shuffled control, skin and blood (A15, A17, A18) | values copied from the decision tables named in PROTECT |
+Colours: reference categorical palette slots 1-4 (blue, orange, aqua; validated set) + grey for references; every
 colour is paired with a marker shape, so identity never relies on colour alone.
-Usage: python scripts/make_report_figures.py [fig2 fig3 fig4 fig5]   (default: all)
+Usage: python scripts/make_report_figures.py [fig2 fig3 fig4 fig5 fig6 fig7]   (default: all)
 """
 import re
 import sys
@@ -26,6 +28,7 @@ from src import config  # noqa: E402
 
 T, F = config.TABLE_DIR, config.FIG_DIR if hasattr(config, "FIG_DIR") else Path("results/figures")
 BLUE, ORANGE, AQUA, GREY, INK, INK2 = "#257de0", "#f47230", "#00b894", "#8c8c8c", "#191919", "#666666"
+YELLOW = "#f2a600"  # categorical slot 4 of the same validated palette
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#bbbbbb", "axes.labelcolor": INK, "xtick.color": INK2,
                      "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.color": "#eeeeee", "grid.linewidth": 0.8, "axes.axisbelow": True,
@@ -198,6 +201,97 @@ def fig5():
                 color=INK, pad=22)
     fig.tight_layout()
     fig.savefig(F / "fig_report5_unagi.png")
+    plt.close(fig)
+
+
+BLOOD_CONF = Path(__file__).resolve().parents[2] / "wt-blood-conf" / "results" / "tables" / "blood_conf.csv"
+
+
+def fig6():
+    """A15: age AUC vs designed confounding level, women and men (linear probe, 5 draws)."""
+    src = T / "blood_conf.csv" if (T / "blood_conf.csv").exists() else BLOOD_CONF
+    d = pd.read_csv(src)
+    d = d[d.probe == "linear"]
+    levels = ["balanced", "partial", "strong"]
+    xlab = ["50 / 50", "75 / 25", "90 / 10"]
+    series = [("Each dataset alone (PCA 50)", "Each dataset alone", GREY, "s", "--"),
+              ("No integration (PCA)", "No integration", BLUE, "o", "-"),
+              ("Harmony", "Harmony", ORANGE, "D", "-"),
+              ("scVI", "scVI", AQUA, "^", "-"),
+              ("scCobra", "scCobra", YELLOW, "v", "-")]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.7), sharey=True)
+    for ax, sex, title in zip(axes, ["female", "male"], ["Women", "Men"]):
+        for i, (fam, lab, col, mk, ls) in enumerate(series):
+            r = d[(d.sex == sex) & (d.family == fam)].set_index("level").loc[levels]
+            x = np.arange(3) + (i - 2) * 0.07
+            ax.errorbar(x, r.auc, yerr=[r.auc - r.ci_lo, r.ci_hi - r.auc], color=col, marker=mk, ms=5, lw=1.5,
+                        ls=ls, elinewidth=1, capsize=0, mec="white", mew=0.6, label=lab)
+        ax.set_xticks(range(3), xlab)
+        ax.set_xlabel("Old people in dataset 1 / dataset 2 (%)")
+        ax.set_title(title, loc="left", fontsize=9, color=INK)
+        ax.set_xlim(-0.35, 2.35)
+    axes[0].set_ylabel("Within-dataset age AUC\n(person level, 95 % CI)")
+    axes[1].legend(loc="center left", bbox_to_anchor=(1.0, 0.5), fontsize=7.5, handlelength=2.2)
+    fig.tight_layout()
+    fig.savefig(F / "fig_report6_blood_confounding.png")
+    plt.close(fig)
+
+
+# (label, diff, lo, hi, kind, group). kind: "base" = vs scVI / plain model, "shuf" = vs own shuffled-label control.
+# Sources: skin = gur_person_ci_diff.csv (scorecard, women, linear); blood age = blood_conf_decision.md (A15, strong,
+# Bonferroni CI for vs scVI); scCobra-CA = blood_sccobra_ca_decision.md (A17, 2 draws, Bonferroni CI vs adversary);
+# sex head = a18_decision.md (A18, Gur sex AUC).
+PROTECT = [
+    ("Skin, women: scVI-Age v2", 0.04, -0.06, 0.15, "base", "Age head (scVI-Age)"),
+    ("Skin, women: scVI-Age v2", 0.18, 0.04, 0.36, "shuf", "Age head (scVI-Age)"),
+    ("Blood, women: scVI-Age v2", 0.021, -0.022, 0.067, "base", "Age head (scVI-Age)"),
+    ("Blood, women: scVI-Age v2", 0.034, 0.006, 0.068, "shuf", "Age head (scVI-Age)"),
+    ("Blood, men: scVI-Age v2", 0.075, -0.007, 0.168, "base", "Age head (scVI-Age)"),
+    ("Blood, men: scVI-Age v2", 0.074, 0.007, 0.144, "shuf", "Age head (scVI-Age)"),
+    ("Blood, women: scCobra-CA", 0.007, -0.011, 0.038, "base", "Age-conditioned adversary"),
+    ("Blood, women: scCobra-CA", 0.005, -0.003, 0.014, "shuf", "Age-conditioned adversary"),
+    ("Blood, men: scCobra-CA", 0.002, -0.027, 0.029, "base", "Age-conditioned adversary"),
+    ("Blood, men: scCobra-CA", 0.013, -0.002, 0.033, "shuf", "Age-conditioned adversary"),
+    ("Skin: scVI-Sex (sex AUC)", -0.074, -0.143, -0.023, "base", "Same head on sex (positive control)"),
+    ("Skin: scVI-Sex (sex AUC)", -0.016, -0.111, 0.074, "shuf", "Same head on sex (positive control)"),
+]
+
+
+def fig7():
+    """Forest plot: each protection strategy vs its baseline and vs its own shuffled-label control."""
+    rows = pd.DataFrame(PROTECT, columns=["label", "diff", "lo", "hi", "kind", "group"])
+    labels = list(dict.fromkeys(rows.label))
+    groups = list(dict.fromkeys(rows.group))
+    y, ypos, yt, gy = 0.0, {}, [], {}
+    for g in groups:
+        gy[g] = y
+        y += 0.9
+        for lab in dict.fromkeys(rows[rows.group == g].label):
+            ypos[lab] = y
+            yt.append((y, lab.split(": ")[0] + ": " + lab.split(": ")[1]))
+            y += 1
+        y += 0.3
+    fig, ax = plt.subplots(figsize=(7.2, 3.1))
+    off = {"base": -0.17, "shuf": 0.17}
+    sty = {"base": (BLUE, "o", "vs baseline (scVI, or plain adversary)"),
+           "shuf": (ORANGE, "D", "vs own shuffled-label control")}
+    for kind, (col, mk, lab) in sty.items():
+        r = rows[rows.kind == kind]
+        yy = [ypos[l] + off[kind] for l in r.label]
+        ax.errorbar(r["diff"], yy, xerr=[r["diff"] - r.lo, r.hi - r["diff"]], fmt=mk, color=col, ms=5,
+                    elinewidth=1.3, capsize=0, mec="white", mew=0.6, label=lab)
+    ax.axvline(0, color=INK2, lw=0.9, ls="--", zorder=0)
+    ax.set_yticks([p for p, _ in yt], [l for _, l in yt], fontsize=8)
+    for g, p in gy.items():
+        ax.text(-0.155, p, g, fontsize=8.5, fontweight="bold", color=INK, va="center", ha="left", zorder=5,
+                bbox=dict(facecolor="white", edgecolor="none", pad=1.0))
+    ax.set_ylim(y - 0.2, -0.6)
+    ax.set_xlim(-0.16, 0.38)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("Difference in person-level AUC (95 % CI)")
+    ax.legend(loc="lower right", fontsize=7.5)
+    fig.tight_layout()
+    fig.savefig(F / "fig_report7_protection.png")
     plt.close(fig)
 
 

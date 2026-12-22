@@ -10,3 +10,16 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 lightning_logs/
+
+# Local working files for the coding agent and handoff notes (kept on disk, not in the repository;
+# they hold personal context). AI-assisted commits are marked "Co-Authored-By" in the history.
+CLAUDE.md
+handoff.md
+code_agent_handoff.md
+BMDE521_final_project_handoff.md
+docs/amendment15_agent_task.md
+docs/handoff_baselines.md
+docs/notes_agents_phase2.md
+
+# macOS Finder metadata
+.DS_Store
