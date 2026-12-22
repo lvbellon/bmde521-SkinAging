@@ -107,8 +107,7 @@ def evaluate_all(jobs=6):
                       extra_pairs=[(x, y) for x, y, _ in COMPARE if y != "scVI"], jobs=jobs)
     log("\n" + t1.round(3).to_string() + "\n\n" + t2.round(3).to_string())
     # 2) retrained bootstrap, E3 draws and engine (Gur cells of the 30 young/old people)
-    pc.RAW = config.TABLE_DIR / "p2_raw_cnova_combo"
-    pc.RAW.mkdir(parents=True, exist_ok=True)
+    pc.RAW.mkdir(parents=True, exist_ok=True)   # workers re-import p2_eval_checks: use its own RAW folder
     D = _design_for_retrain(pc, embs)
     draws = pc.boot_draws(D)
     res = Parallel(n_jobs=jobs, verbose=5)(delayed(pc.boot_task)(f, m, p, D, draws)
