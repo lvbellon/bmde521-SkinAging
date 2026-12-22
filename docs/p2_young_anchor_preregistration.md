@@ -85,3 +85,9 @@ baseline, not as a candidate method.
 - **Deviations** go to `docs/p2_young_anchor_deviations.md`.
 - **Reporting:** results are reported whichever way they point (Amendment R). They are a Phase 2 follow-up and are
   not edited into the submitted report.
+
+## Note added 2026-12-22, before any run
+
+The author decided that this result **may enter the report**, whichever way it points (Amendment R). It enters as a
+pre-registered follow-up, labelled with this file's date. This replaces any sentence above that says results stay out
+of the report.
