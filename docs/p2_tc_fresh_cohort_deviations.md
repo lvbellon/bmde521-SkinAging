@@ -27,3 +27,10 @@ The other older women were 55–59 at their first visit. Both CD4 and CD8 files 
 
 Each person contributes at most 100 cells (52 people, 5,200 cells per cell type). The download log is at
 `~/bmde521_data/logs/soundlife_download.log`.
+
+## 3. Environment fix (no change to code or results)
+
+- **First launch:** it stopped at import (`ModuleNotFoundError: transferclock`). The package had been installed in
+  editable mode from a git worktree that had since been removed.
+- **Fix:** it was reinstalled from `tools/transferclock` in the main checkout. That source is identical to this
+  branch's, apart from build metadata. Nothing had been computed before the error.

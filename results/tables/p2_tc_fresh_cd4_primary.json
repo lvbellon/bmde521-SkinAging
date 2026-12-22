@@ -1,0 +1,17 @@
+{
+ "celltype": "cd4",
+ "tc_power": 0.89,
+ "a1_power": 0.005,
+ "diff": 0.885,
+ "ci": [
+  0.8405475197542365,
+  0.9294524802457635
+ ],
+ "tc_fpr": 0.04,
+ "old_sets": 1,
+ "sets_tc_ge_a1": 1,
+ "rule1": true,
+ "rule2": true,
+ "rule3": false,
+ "verdict": "CONSISTENT BUT NOT CONFIRMED"
+}
