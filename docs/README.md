@@ -26,6 +26,7 @@ result tables are in `scripts/` and `results/tables/`, and `results_summary.md` 
 | scGALA as a booster | `p2_scgala_preregistration.md` | `p2_scgala_deviations.md` | `p2_scgala*.csv` | `scripts/p2_scgala_anchors.py`, `scripts/p2_scgala_eval.py` |
 | scSemiProfiler with 4 references | `p2_ssp_multiref_preregistration.md` | `p2_ssp_multiref_deviations.md` | `p2_semiprofiler_multiref*.csv` | `scripts/ssp_multiref_*.py` |
 | TEMPO age ordering | `p2_tempo_preregistration.md` | – | `p2_tempo_*.csv` | `scripts/p2_tempo_age.py` |
+| CellANOVA recovery on scVI, scCobra and the scCobra adversary | `p2_cellanova_combo_preregistration.md` | `p2_cellanova_combo_deviations.md` | `p2_cnova_combo_skin*.csv`, `p2_cnova_combo_blood*.csv`, `p2_cnova_combo_blood.md` | `scripts/p2_cnova_combo_skin.py`, `scripts/p2_cnova_combo_blood.py` |
 
 Each `*_results.md` file holds the reading of the matching analysis.
 
