@@ -125,7 +125,7 @@ not a result.
 | `p2_cnova_combo_blood.py` | CellANOVA recovery on the scCobra adversary (blood, three levels) |
 | `p2_cnova_scvi_blood.py` | Follow-up: CellANOVA recovery on scVI (blood) |
 
-## 10. Phase 2: transfer clock (after the course, not in the report)
+## 10. Phase 2: transfer clock (a method built from the GTEx clock result; summarised in the report's Discussion)
 
 | Script | What |
 |---|---|

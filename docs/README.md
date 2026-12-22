@@ -31,7 +31,7 @@ result tables are in `scripts/` and `results/tables/`, and `results_summary.md` 
 
 Each `*_results.md` file holds the reading of the matching analysis.
 
-## Phase 2 (after the course; not in the report)
+## Phase 2 (method work started on 15 December; the transfer clock is summarised in the report's Discussion)
 
 | Topic | Files |
 |---|---|
