@@ -22,7 +22,7 @@ belongs to people and old people are few?
 | Path | Content |
 |---|---|
 | `src/` | Shared code: configuration and paths (`config.py`), data reading, donor splits, metrics (person-level AUC, leave-pair-out), simulation (binomial thinning), baselines, scVI-Age (`scvi_age.py`, `age_module.py`), scCobra-Age |
-| `scripts/` | One script per analysis; the tables below say which script makes which result |
+| `scripts/` | One script per analysis; the tables below say which script makes which result, and `scripts/README.md` groups all of them by topic |
 | `results/tables/` | Every result table (CSV / JSON / Markdown decision files) |
 | `results/figures/` | Figures, including the report figures (`fig_report*.png`) |
 | `docs/` | Pre-registrations, deviations and result notes; **index in `docs/README.md`** |
