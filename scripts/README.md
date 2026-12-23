@@ -124,6 +124,8 @@ not a result.
 | `p2_cnova_combo_skin.py` | CellANOVA recovery on scVI and scCobra (Gur) |
 | `p2_cnova_combo_blood.py` | CellANOVA recovery on the scCobra adversary (blood, three levels) |
 | `p2_cnova_scvi_blood.py` | Follow-up: CellANOVA recovery on scVI (blood) |
+| `p2_combo_cd4.py` | Replication of the scCobra-adversary combination in CD4 T cells (strong level) |
+| `p2_young_anchor.py` | MNN correction anchored on young, all or random people (blood) |
 
 ## 10. Phase 2: transfer clock (a method built from the GTEx clock result; summarised in the report's Discussion)
 
@@ -131,6 +133,7 @@ not a result.
 |---|---|
 | `tc_dev.py`, `tc_confirm.py` | Development grid on OneK1K; confirmation on AIDA and lupus controls (`tools/transferclock`) |
 | `tc_small_old.py`, `tc_celltypes.py` | Follow-ups: few old people; CD4 T cells and monocytes |
+| `p2_blood_cohort_search.py`, `soundlife_download.py`, `p2_tc_fresh.py` | Fresh-cohort test: Census search for blood cohorts, Sound Life download, power test |
 
 ## 11. Figures, notebooks and run queues
 

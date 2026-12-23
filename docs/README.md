@@ -28,6 +28,8 @@ result tables are in `scripts/` and `results/tables/`, and `results_summary.md` 
 | TEMPO age ordering | `p2_tempo_preregistration.md` | – | `p2_tempo_*.csv` | `scripts/p2_tempo_age.py` |
 | CellANOVA recovery on scVI, scCobra and the scCobra adversary | `p2_cellanova_combo_preregistration.md` | `p2_cellanova_combo_deviations.md` | `p2_cnova_combo_skin*.csv`, `p2_cnova_combo_blood*.csv`, `p2_cnova_combo_blood.md` | `scripts/p2_cnova_combo_skin.py`, `scripts/p2_cnova_combo_blood.py` |
 | Follow-up: CellANOVA recovery on scVI in blood | `p2_cnova_scvi_blood_preregistration.md` | `p2_cnova_scvi_blood_deviations.md` | `p2_cnova_scvi_blood*.csv`, `p2_cnova_scvi_blood.md` | `scripts/p2_cnova_scvi_blood.py` |
+| Replication in CD4 T cells: CellANOVA recovery on the scCobra adversary | `p2_combo_cd4_preregistration.md` | – | `p2_combo_cd4*.csv`, `p2_combo_cd4.md` | `scripts/p2_combo_cd4.py` |
+| MNN correction anchored on young people (blood) | `p2_young_anchor_preregistration.md` | `p2_young_anchor_deviations.md` | `p2_young_anchor*.csv`, `p2_young_anchor.md` | `scripts/p2_young_anchor.py` |
 
 Each `*_results.md` file holds the reading of the matching analysis.
 
@@ -38,6 +40,7 @@ Each `*_results.md` file holds the reading of the matching analysis.
 | Plan and skin-cohort search | `phase2_plan.md` |
 | Transfer clock (`tools/transferclock`) | `p2_transfer_clock_design.md`, `p2_transfer_clock_frozen.md`, `p2_transfer_clock_deviations.md`, `p2_transfer_clock_results.md` |
 | Transfer clock, follow-ups | `p2_tc_small_old_*`, `p2_tc_celltypes_*` |
+| Transfer clock on a fresh cohort (Sound Life) | `p2_tc_fresh_cohort_preregistration.md`, `p2_tc_fresh_cohort_deviations.md`, `p2_tc_fresh_cohort_results.md` |
 
 ## Notes
 
